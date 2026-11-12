@@ -257,28 +257,47 @@ const peliculasAppendix: PrivacyAppendix = {
   hasAppendix: true,
   dataCategories: {
     account: {
-      collected: ['No se recopilan datos de cuenta (sin registro)'],
-      stored: ['N/A'],
-      access: ['N/A'],
+      collected: [
+        'Correo electrónico (registro con email o Google Sign-In)',
+        'Nombre (solo si iniciás sesión con Google)',
+        'ID de usuario interno asociado a tu cuenta',
+      ],
+      stored: [
+        'En el dispositivo: sesión cifrada (EncryptedSharedPreferences)',
+        'En la nube: backend propio de Creapolis (api-peliculas.creapolis.dev)',
+      ],
+      access: ['Creapolis (operación del servicio)'],
     },
     operational: {
       collected: [
-        'Listas de películas guardadas (local)',
-        'Preferencias de visualización (local)',
+        'Listas personalizadas, favoritos y watchlist',
+        'Reseñas personales y notas de películas y series',
+        'Progreso de series (episodios vistos) y logros',
+        'Preferencias de la app',
       ],
-      stored: ['Solo en el dispositivo (Room数据库)'],
-      access: ['Solo el usuario'],
+      stored: [
+        'En el dispositivo (Room)',
+        'En la nube: backend propio para sincronizar entre dispositivos',
+      ],
+      access: ['Solo el usuario', 'Creapolis (soporte, bajo consentimiento)'],
     },
     technical: {
       collected: [
-        'Modelo de dispositivo, SO, versión',
         'Sin analytics ni crash reporting',
+        'Sin ID de publicidad',
       ],
-      stored: ['Solo en el dispositivo'],
+      stored: ['No aplica'],
       access: ['Ninguno'],
     },
   },
   thirdParties: [
+    {
+      name: 'Google Sign-In',
+      purpose: 'Autenticación opcional',
+      dataShared: ['Nombre y correo verificado (si elegís esta opción)'],
+      privacyUrl: 'https://policies.google.com/privacy',
+      leavesDevice: true,
+    },
     {
       name: 'TMDB (The Movie Database)',
       purpose: 'Catálogo de películas, pósters, sinopsis',
@@ -286,28 +305,36 @@ const peliculasAppendix: PrivacyAppendix = {
       privacyUrl: 'https://www.themoviedb.org/documentation/api',
       leavesDevice: false,
     },
+    {
+      name: 'Google Play Billing',
+      purpose: 'Procesamiento de compras y suscripciones Pro (cuando esté disponible)',
+      dataShared: ['Datos de transacción (procesados por la plataforma)'],
+      privacyUrl: 'https://policies.google.com/privacy',
+      leavesDevice: true,
+    },
   ],
   deletion: {
     methods: [
-      'Desinstalar la app elimina todos los datos locales',
-      'No hay cuenta que eliminar',
+      'Desde la app: Configuración → Cuenta → Eliminar cuenta',
+      'Desde la web: creapolis.dev/eliminar-cuenta',
+      'Por email: hola@creapolis.dev con asunto "Eliminar mi cuenta"',
     ],
-    afterDeletion: 'Todos los datos se eliminan con la app',
-    timeline: 'Inmediato al desinstalar',
+    afterDeletion: 'Se eliminan cuenta, listas, reseñas, progreso y logros asociados',
+    timeline: 'Dentro de los 30 días calendario de la solicitud',
   },
   specificClaims: [
-    'No requiere cuenta ni registro',
-    'Sin analytics, sin crash reporting',
+    'Cuenta opcional: podés usar la app sin registrarte (solo catálogo local)',
+    'Sin analytics, sin crash reporting, sin ID de publicidad',
     'TMDB solo recibe requests HTTP anónimos (sin identificación)',
-    '100% offline después de la carga inicial',
+    'La sincronización requiere cuenta y solo guarda tu contenido de la app',
   ],
   exclusions: [
-    'No hay sincronización cloud',
-    'No hay cuenta de usuario',
-    'No hay datos personales recopilados',
-    'No hay terceros que procesen datos personales',
+    'No hay anuncios ni redes publicitarias',
+    'No se recopila ubicación, contactos ni fotos',
+    'No hay datos de salud, financieros ni mensajes',
+    'No vendemos ni compartimos datos personales con terceros',
   ],
-  legalNote: null, // No unique compliance concerns — no PII collected
+  legalNote: null,
 };
 
 // ─── Subscription Guardian ──────────────────────────────────────
