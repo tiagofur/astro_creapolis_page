@@ -5,7 +5,7 @@
  * Localized for ES, EN, PT.
  */
 import type { Lang } from '../i18n/ui';
-import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
+import { getLangFromUrl } from '../i18n/utils';
 
 interface Props {
   lang?: Lang;
@@ -19,21 +19,21 @@ const labels = {
     more: 'Política de privacidad',
     accept: 'Aceptar',
     deny: 'Rechazar',
-    privacyHref: getLocalizedPath('es', '/privacidad'),
+    privacyHref: '/privacidad',
   },
   en: {
     text: '🍪 We use anonymous analytics to understand how this site is used. No personal data or invasive trackers are used.',
     more: 'Privacy policy',
     accept: 'Accept',
     deny: 'Decline',
-    privacyHref: getLocalizedPath('en', '/privacy-policy'),
+    privacyHref: '/privacy-policy',
   },
   pt: {
     text: '🍪 Usamos análises anônimas para entender o uso do site. Nenhum dado pessoal ou rastreador invasivo é coletado.',
     more: 'Política de privacidade',
     accept: 'Aceitar',
     deny: 'Recusar',
-    privacyHref: getLocalizedPath('pt', '/privacidade'),
+    privacyHref: '/privacidad', // aún no hay versión en portugués
   },
 }[lang];
 ---

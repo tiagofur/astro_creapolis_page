@@ -70,8 +70,6 @@ const WEB3FORMS_KEY =
     <div class="form-card reveal reveal-delay-1"
       data-msg-wait={t('contact.cta.form.error.wait')}
       data-msg-conn={t('contact.cta.form.error.conn')}
-      data-msg-hp={t('contact.form.ok')}
-      data-msg-ok={t('contact.cta.form.success.hp')}
       data-calendar-url="https://calendly.com/creapolis/30min"
     >
       {/* --- FORM STATE --- */}
@@ -284,7 +282,6 @@ const WEB3FORMS_KEY =
     e.preventDefault();
     if (submitting) return;
 
-    const msgHp = formCard?.dataset.msgHp || '';
     const msgWait = formCard?.dataset.msgWait || '';
     const msgConn = formCard?.dataset.msgConn || '';
 

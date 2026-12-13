@@ -1,5 +1,4 @@
 ---
-import { getSGSupportData } from '../../i18n/data/subscription-guardian-support';
 import type { Lang } from '../../i18n/ui';
 import SupportLayout from './SupportLayout.astro';
 
@@ -7,7 +6,6 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const d = getSGSupportData(lang);
 ---
 
 <SupportLayout lang={lang} accent="sky"><slot /></SupportLayout>

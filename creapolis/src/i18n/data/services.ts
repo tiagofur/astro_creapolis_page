@@ -40,7 +40,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'ai-agents',
       title: 'Agentes de IA, Citas & CRM',
-      tagline: 'Atención 24/7, calificación de prospectos y agendamiento automático en tu calendario',
+      tagline:
+        'Atención 24/7, calificación de prospectos y agendamiento automático en tu calendario',
       price: 'Desde $2,500 USD',
       timeline: '2 a 4 semanas',
       audience:
@@ -66,7 +67,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Consulta de documentos internos/inventario y escalado inmediato a tu equipo cuando un caso requiere atención humana.',
         },
       ],
-      tech: ['OpenAI / Claude / Gemini', 'WhatsApp Business API', 'Google Calendar / Cal.com', 'RAG & Vector DB', 'Webhooks & CRM API'],
+      tech: [
+        'OpenAI / Claude / Gemini',
+        'WhatsApp Business API',
+        'Google Calendar / Cal.com',
+        'RAG & Vector DB',
+        'Webhooks & CRM API',
+      ],
       proof: {
         label: 'Demo interactiva en vivo',
         text: 'Puedes probar ahora mismo el asistente de Creapolis en la esquina inferior derecha de esta web para ver cómo califica y muestra horarios de calendario en tiempo real.',
@@ -79,7 +86,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'discovery',
       title: 'Discovery & AI Architecture Sprint',
-      tagline: 'Valida tu idea o audita tus procesos con un plan técnico y presupuesto exacto',
+      tagline:
+        'Valida tu idea o audita tus procesos con un plan técnico y presupuesto exacto',
       price: '$1,200 – $2,000 USD',
       timeline: '1 a 2 semanas · 100% acreditable al desarrollo',
       audience:
@@ -105,7 +113,12 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Cálculo claro de horas ahorradas, costos de infraestructura y viabilidad real.',
         },
       ],
-      tech: ['Figma', 'Arquitectura de Sistemas', 'Auditoría de Procesos', 'Modelado de Datos'],
+      tech: [
+        'Figma',
+        'Arquitectura de Sistemas',
+        'Auditoría de Procesos',
+        'Modelado de Datos',
+      ],
       proof: {
         label: 'Caso real',
         text: 'Discovery para Solennix: se validó la arquitectura de CRM + inventario en tiempo real antes de escribir código, ahorrando meses de retrabajo.',
@@ -118,7 +131,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'mvp',
       title: 'Software, CRMs & Apps a Medida (MVP Build)',
-      tagline: 'De concepto a plataforma en producción (Web, iOS, Android) en semanas',
+      tagline:
+        'De concepto a plataforma en producción (Web, iOS, Android) en semanas',
       price: 'Desde $6,500 USD',
       timeline: '6 a 10 semanas',
       audience:
@@ -144,7 +158,15 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Despliegues automatizados, manual de arquitectura y soporte post-lanzamiento incluido.',
         },
       ],
-      tech: ['Astro', 'Next.js', 'Flutter', 'React Native', 'Swift / Kotlin', 'Go / Node.js', 'PostgreSQL'],
+      tech: [
+        'Astro',
+        'Next.js',
+        'Flutter',
+        'React Native',
+        'Swift / Kotlin',
+        'Go / Node.js',
+        'PostgreSQL',
+      ],
       proof: {
         label: 'Producto en producción',
         text: 'Solennix y Pepinillo: aplicaciones multiplataforma reales publicadas en App Store y Google Play con sincronización en la nube y operación offline.',
@@ -157,7 +179,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'rescue',
       title: 'Codebase Rescue & Modernización',
-      tagline: 'Estabiliza proyectos estancados, lentos o con deuda técnica crítica',
+      tagline:
+        'Estabiliza proyectos estancados, lentos o con deuda técnica crítica',
       price: 'Desde $2,000 USD',
       timeline: '2 a 4 semanas',
       audience:
@@ -183,7 +206,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Guía clara de arquitectura y handover técnico.',
         },
       ],
-      tech: ['TypeScript', 'React / Flutter', 'Node.js / Go', 'PostgreSQL / SQL', 'Docker & CI/CD'],
+      tech: [
+        'TypeScript',
+        'React / Flutter',
+        'Node.js / Go',
+        'PostgreSQL / SQL',
+        'Docker & CI/CD',
+      ],
       proof: {
         label: 'Resultado comprobado',
         text: 'Transformación de sistemas con despliegues manuales rotos a pipelines automatizados con tiempos de respuesta óptimos.',
@@ -196,7 +225,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'continuous',
       title: 'Desarrollo Continuo & AI Ops',
-      tagline: 'Ingeniería senior dedicada mes a mes sin el costo fijo de agrandar tu nómina',
+      tagline:
+        'Ingeniería senior dedicada mes a mes sin el costo fijo de agrandar tu nómina',
       price: '$1,200 – $2,500 USD / mes',
       timeline: 'Mensual · Sin plazos forzosos',
       audience:
@@ -222,7 +252,12 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Acceso directo sin tickets burocráticos y respuesta prioritaria.',
         },
       ],
-      tech: ['Full-Stack', 'AI Ops & LLMs', 'Cloud & DevOps', 'App Store & Play Store Ops'],
+      tech: [
+        'Full-Stack',
+        'AI Ops & LLMs',
+        'Cloud & DevOps',
+        'App Store & Play Store Ops',
+      ],
       proof: {
         label: 'Operación continua',
         text: 'Mantenimiento y evolución multi-anual del ecosistema de productos de Creapolis con cero caídas críticas.',
@@ -235,7 +270,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'web-desktop',
       title: 'Web & Escritorio a Medida',
-      tagline: 'Plataformas web, paneles internos y apps de escritorio que se adaptan a tu operación',
+      tagline:
+        'Plataformas web, paneles internos y apps de escritorio que se adaptan a tu operación',
       price: 'Desde $4,000 USD',
       timeline: '4 a 8 semanas',
       audience:
@@ -261,7 +297,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Mudamos tus datos actuales y dejamos a tu equipo trabajando con documentación y sesiones de apoyo.',
         },
       ],
-      tech: ['React / Astro', 'Node / NestJS', 'PostgreSQL / MariaDB', 'Electron / Tauri', 'APIs & Webhooks'],
+      tech: [
+        'React / Astro',
+        'Node / NestJS',
+        'PostgreSQL / MariaDB',
+        'Electron / Tauri',
+        'APIs & Webhooks',
+      ],
       proof: {
         label: 'Caso real en producción',
         text: 'Solennix, nuestra plataforma de gestión de eventos, nació exactamente así: un sistema web propio con cotizaciones, contratos, inventario y finanzas.',
@@ -276,7 +318,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'ai-agents',
       title: 'AI Agents, Automated Scheduling & CRM',
-      tagline: '24/7 lead response, qualification, and automatic calendar booking',
+      tagline:
+        '24/7 lead response, qualification, and automatic calendar booking',
       price: 'From $2,500 USD',
       timeline: '2 to 4 weeks',
       audience:
@@ -302,7 +345,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Queries internal docs/inventory and seamlessly escalates complex cases to your human team.',
         },
       ],
-      tech: ['OpenAI / Claude / Gemini', 'WhatsApp Business API', 'Google Calendar / Cal.com', 'RAG & Vector DB', 'Webhooks & CRM API'],
+      tech: [
+        'OpenAI / Claude / Gemini',
+        'WhatsApp Business API',
+        'Google Calendar / Cal.com',
+        'RAG & Vector DB',
+        'Webhooks & CRM API',
+      ],
       proof: {
         label: 'Live interactive demo',
         text: 'Test the Creapolis AI Concierge right now in the bottom-right corner of this site to experience live qualification and calendar slot selection.',
@@ -315,7 +364,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'discovery',
       title: 'Discovery & AI Architecture Sprint',
-      tagline: 'Validate your product or audit workflows with a fixed technical roadmap',
+      tagline:
+        'Validate your product or audit workflows with a fixed technical roadmap',
       price: '$1,200 – $2,000 USD',
       timeline: '1 to 2 weeks · 100% credited toward build',
       audience:
@@ -354,7 +404,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'mvp',
       title: 'Custom Software, CRMs & Apps (MVP Build)',
-      tagline: 'From concept to production platform (Web, iOS, Android) in weeks',
+      tagline:
+        'From concept to production platform (Web, iOS, Android) in weeks',
       price: 'From $6,500 USD',
       timeline: '6 to 10 weeks',
       audience:
@@ -380,7 +431,15 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Automated deployment pipelines, architecture guide, and included post-launch support.',
         },
       ],
-      tech: ['Astro', 'Next.js', 'Flutter', 'React Native', 'Swift / Kotlin', 'Go / Node.js', 'PostgreSQL'],
+      tech: [
+        'Astro',
+        'Next.js',
+        'Flutter',
+        'React Native',
+        'Swift / Kotlin',
+        'Go / Node.js',
+        'PostgreSQL',
+      ],
       proof: {
         label: 'Live production proof',
         text: 'Solennix & Pepinillo: cross-platform production apps published on App Store and Google Play.',
@@ -393,7 +452,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'rescue',
       title: 'Codebase Rescue & Modernization',
-      tagline: 'Stabilize stalled, slow, or broken software projects without starting over',
+      tagline:
+        'Stabilize stalled, slow, or broken software projects without starting over',
       price: 'From $2,000 USD',
       timeline: '2 to 4 weeks',
       audience:
@@ -419,7 +479,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Clear technical documentation and team handover.',
         },
       ],
-      tech: ['TypeScript', 'React / Flutter', 'Node.js / Go', 'PostgreSQL / SQL', 'Docker & CI/CD'],
+      tech: [
+        'TypeScript',
+        'React / Flutter',
+        'Node.js / Go',
+        'PostgreSQL / SQL',
+        'Docker & CI/CD',
+      ],
       proof: {
         label: 'Proven outcome',
         text: 'Legacy web and mobile projects stabilized with automated CI/CD and 80%+ test coverage.',
@@ -432,7 +498,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'continuous',
       title: 'Continuous Development & AI Ops',
-      tagline: 'Dedicated monthly senior engineering without full-time hiring overhead',
+      tagline:
+        'Dedicated monthly senior engineering without full-time hiring overhead',
       price: '$1,200 – $2,500 USD / mo',
       timeline: 'Monthly · No long-term lock-in',
       audience:
@@ -458,7 +525,12 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Zero agency bureaucracy with priority response SLA.',
         },
       ],
-      tech: ['Full-Stack', 'AI Ops & LLMs', 'Cloud & DevOps', 'App Store & Play Store Ops'],
+      tech: [
+        'Full-Stack',
+        'AI Ops & LLMs',
+        'Cloud & DevOps',
+        'App Store & Play Store Ops',
+      ],
       proof: {
         label: 'Continuous operation',
         text: 'Multi-year continuous evolution across the Creapolis product suite with zero critical downtime.',
@@ -471,7 +543,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'web-desktop',
       title: 'Custom Web & Desktop',
-      tagline: 'Web platforms, internal dashboards, and desktop apps tailored to your operation',
+      tagline:
+        'Web platforms, internal dashboards, and desktop apps tailored to your operation',
       price: 'From $4,000 USD',
       timeline: '4 to 8 weeks',
       audience:
@@ -497,7 +570,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'We migrate your current data and get your team working with documentation and support sessions.',
         },
       ],
-      tech: ['React / Astro', 'Node / NestJS', 'PostgreSQL / MariaDB', 'Electron / Tauri', 'APIs & Webhooks'],
+      tech: [
+        'React / Astro',
+        'Node / NestJS',
+        'PostgreSQL / MariaDB',
+        'Electron / Tauri',
+        'APIs & Webhooks',
+      ],
       proof: {
         label: 'Real case in production',
         text: 'Solennix, our event-management platform, started exactly this way: an owned web system with quotes, contracts, inventory, and billing.',
@@ -512,7 +591,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'ai-agents',
       title: 'Agentes de IA, Agendamento & CRM',
-      tagline: 'Atendimento 24/7, qualificação de leads e agendamento automático no calendário',
+      tagline:
+        'Atendimento 24/7, qualificação de leads e agendamento automático no calendário',
       price: 'A partir de $2,500 USD',
       timeline: '2 a 4 semanas',
       audience:
@@ -538,7 +618,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Consulta a documentos internos/estoque e encaminhamento inteligente para sua equipe.',
         },
       ],
-      tech: ['OpenAI / Claude / Gemini', 'WhatsApp Business API', 'Google Calendar / Cal.com', 'RAG & Vector DB', 'Webhooks & CRM API'],
+      tech: [
+        'OpenAI / Claude / Gemini',
+        'WhatsApp Business API',
+        'Google Calendar / Cal.com',
+        'RAG & Vector DB',
+        'Webhooks & CRM API',
+      ],
       proof: {
         label: 'Demo interativa ao vivo',
         text: 'Teste agora mesmo o assistente da Creapolis no canto inferior direito do site para ver o agendamento em tempo real.',
@@ -551,7 +637,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'discovery',
       title: 'Discovery & AI Architecture Sprint',
-      tagline: 'Valide sua ideia ou audite processos com plano técnico e orçamento fechado',
+      tagline:
+        'Valide sua ideia ou audite processos com plano técnico e orçamento fechado',
       price: '$1,200 – $2,000 USD',
       timeline: '1 a 2 semanas · 100% creditável ao build',
       audience:
@@ -577,7 +664,12 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Estimativa clara de horas economizadas e viabilidade técnica.',
         },
       ],
-      tech: ['Figma', 'Arquitetura de Sistemas', 'Auditoria de Processos', 'Modelagem de Dados'],
+      tech: [
+        'Figma',
+        'Arquitetura de Sistemas',
+        'Auditoria de Processos',
+        'Modelagem de Dados',
+      ],
       proof: {
         label: 'Caso real',
         text: 'Discovery para Solennix: validou o CRM + inventário antes do código, economizando meses de retrabalho.',
@@ -590,7 +682,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'mvp',
       title: 'Software, CRMs & Apps sob Medida (MVP Build)',
-      tagline: 'Do conceito à plataforma em produção (Web, iOS, Android) em semanas',
+      tagline:
+        'Do conceito à plataforma em produção (Web, iOS, Android) em semanas',
       price: 'A partir de $6,500 USD',
       timeline: '6 a 10 semanas',
       audience:
@@ -616,7 +709,15 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Deploy automático, documentação de arquitetura e suporte pós-lançamento.',
         },
       ],
-      tech: ['Astro', 'Next.js', 'Flutter', 'React Native', 'Swift / Kotlin', 'Go / Node.js', 'PostgreSQL'],
+      tech: [
+        'Astro',
+        'Next.js',
+        'Flutter',
+        'React Native',
+        'Swift / Kotlin',
+        'Go / Node.js',
+        'PostgreSQL',
+      ],
       proof: {
         label: 'Produto em produção',
         text: 'Solennix e Pepinillo: apps multiplataforma publicados na App Store e Google Play.',
@@ -629,7 +730,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'rescue',
       title: 'Codebase Rescue & Modernização',
-      tagline: 'Estabilize projetos travados, lentos ou com dívida técnica crítica',
+      tagline:
+        'Estabilize projetos travados, lentos ou com dívida técnica crítica',
       price: 'A partir de $2,000 USD',
       timeline: '2 a 4 semanas',
       audience:
@@ -655,7 +757,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Guia claro de manutenção e handover.',
         },
       ],
-      tech: ['TypeScript', 'React / Flutter', 'Node.js / Go', 'PostgreSQL / SQL', 'Docker & CI/CD'],
+      tech: [
+        'TypeScript',
+        'React / Flutter',
+        'Node.js / Go',
+        'PostgreSQL / SQL',
+        'Docker & CI/CD',
+      ],
       proof: {
         label: 'Exemplo real',
         text: 'Resgate de sistemas legados transformados em pipelines CI/CD automatizados e estáveis.',
@@ -668,7 +776,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'continuous',
       title: 'Desenvolvimento Contínuo & AI Ops',
-      tagline: 'Engenharia sênior dedicada mês a mês sem custos fixos de contratação',
+      tagline:
+        'Engenharia sênior dedicada mês a mês sem custos fixos de contratação',
       price: '$1,200 – $2,500 USD / mês',
       timeline: 'Mensal · Sem fidelidade forçada',
       audience:
@@ -694,7 +803,12 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Acesso direto sem burocracia.',
         },
       ],
-      tech: ['Full-Stack', 'AI Ops & LLMs', 'Cloud & DevOps', 'App Store & Play Store Ops'],
+      tech: [
+        'Full-Stack',
+        'AI Ops & LLMs',
+        'Cloud & DevOps',
+        'App Store & Play Store Ops',
+      ],
       proof: {
         label: 'Operação contínua',
         text: 'Evolução contínua da suíte de aplicativos Creapolis com zero downtime.',
@@ -707,7 +821,8 @@ const services: Record<Lang, ServiceItem[]> = {
     {
       id: 'web-desktop',
       title: 'Web & Desktop sob Medida',
-      tagline: 'Plataformas web, painéis internos e apps de desktop adaptados à sua operação',
+      tagline:
+        'Plataformas web, painéis internos e apps de desktop adaptados à sua operação',
       price: 'A partir de $4,000 USD',
       timeline: '4 a 8 semanas',
       audience:
@@ -733,7 +848,13 @@ const services: Record<Lang, ServiceItem[]> = {
           desc: 'Migramos seus dados atuais e deixamos sua equipe trabalhando com documentação e sessões de apoio.',
         },
       ],
-      tech: ['React / Astro', 'Node / NestJS', 'PostgreSQL / MariaDB', 'Electron / Tauri', 'APIs & Webhooks'],
+      tech: [
+        'React / Astro',
+        'Node / NestJS',
+        'PostgreSQL / MariaDB',
+        'Electron / Tauri',
+        'APIs & Webhooks',
+      ],
       proof: {
         label: 'Caso real em produção',
         text: 'A Solennix, nossa plataforma de gestão de eventos, nasceu exatamente assim: um sistema web próprio com orçamentos, contratos, inventário e finanças.',

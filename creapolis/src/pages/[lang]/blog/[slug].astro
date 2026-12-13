@@ -38,13 +38,29 @@ function formatDate(date: Date) {
 const tagColors: Record<string, { bg: string; color: string; icon: string }> = {
   // device / platform
   mobile: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '📱' },
-  desktop: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '💻' },
-  nativo: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '📲' },
+  desktop: {
+    bg: 'var(--c-magenta-soft)',
+    color: 'var(--c-magenta)',
+    icon: '💻',
+  },
+  nativo: {
+    bg: 'var(--c-magenta-soft)',
+    color: 'var(--c-magenta)',
+    icon: '📲',
+  },
   // tech
-  flutter: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '💙' },
+  flutter: {
+    bg: 'var(--c-magenta-soft)',
+    color: 'var(--c-magenta)',
+    icon: '💙',
+  },
   dart: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '🎯' },
   react: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '⚛️' },
-  'react-native': { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '⚛️' },
+  'react-native': {
+    bg: 'var(--c-magenta-soft)',
+    color: 'var(--c-magenta)',
+    icon: '⚛️',
+  },
   nextjs: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '▲' },
   astro: { bg: 'var(--c-yellow-soft)', color: 'var(--c-yellow)', icon: '🚀' },
   // web / backend / ops
@@ -56,8 +72,16 @@ const tagColors: Record<string, { bg: string; color: string; icon: string }> = {
   estado: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '↻' },
   arquitectura: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '🏛' },
   testing: { bg: 'var(--c-yellow-soft)', color: 'var(--c-yellow)', icon: '✓' },
-  performance: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '⚡' },
-  seguridad: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '🔒' },
+  performance: {
+    bg: 'var(--c-magenta-soft)',
+    color: 'var(--c-magenta)',
+    icon: '⚡',
+  },
+  seguridad: {
+    bg: 'var(--c-magenta-soft)',
+    color: 'var(--c-magenta)',
+    icon: '🔒',
+  },
   datos: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '📊' },
   // AI / automation
   ia: { bg: 'var(--c-magenta-soft)', color: 'var(--c-magenta)', icon: '🤖' },
@@ -69,13 +93,25 @@ const tagColors: Record<string, { bg: string; color: string; icon: string }> = {
   // meta
   desarrollo: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '⚙️' },
   tutorial: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '📖' },
-  herramientas: { bg: 'var(--c-yellow-soft)', color: 'var(--c-yellow)', icon: '🛠️' },
+  herramientas: {
+    bg: 'var(--c-yellow-soft)',
+    color: 'var(--c-yellow)',
+    icon: '🛠️',
+  },
   // business
   pricing: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '💰' },
   mvp: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '🎯' },
   startup: { bg: 'var(--c-cyan-soft)', color: 'var(--c-cyan)', icon: '🚀' },
-  wordpress: { bg: 'var(--c-yellow-soft)', color: 'var(--c-yellow)', icon: '📝' },
-  jamstack: { bg: 'var(--c-yellow-soft)', color: 'var(--c-yellow)', icon: '⚡' },
+  wordpress: {
+    bg: 'var(--c-yellow-soft)',
+    color: 'var(--c-yellow)',
+    icon: '📝',
+  },
+  jamstack: {
+    bg: 'var(--c-yellow-soft)',
+    color: 'var(--c-yellow)',
+    icon: '⚡',
+  },
 };
 
 const mainTag = post.data.tags[0] || 'desarrollo';
@@ -93,7 +129,6 @@ const readingMinutes = Math.max(1, Math.round(wordCount / 200));
 
 // Build URL for sharing
 const shareUrl = Astro.url.href;
-const shareTitle = post.data.title;
 
 // ─── OG image: use cover, seo.ogImage, or default ─────────────
 const blogOgImage =
@@ -268,7 +303,7 @@ const ctaService = t(`blog.cta.${ctaSlug}.service` as any);
             <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" class="share-btn" title="Twitter">𝕏</a>
             <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" class="share-btn" title="LinkedIn">in</a>
             <a href={`https://wa.me/?text=${encodeURIComponent(post.data.title + ' ' + shareUrl)}`} target="_blank" rel="noopener" class="share-btn" title="WhatsApp">💬</a>
-            <button type="button" class="share-btn share-btn--copy" id="share-copy" title="Copy link" data-url="{shareUrl}">
+            <button type="button" class="share-btn share-btn--copy" id="share-copy" title="Copy link" data-url={shareUrl}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>

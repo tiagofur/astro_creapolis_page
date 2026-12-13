@@ -48,16 +48,16 @@ let warnings = 0;
 
 function check(name, condition, detail = '') {
   if (condition) {
-    console.log(`  ✓ ${name}${detail ? ' — ' + detail : ''}`);
+    console.log(`  ✓ ${name}${detail ? ` — ${detail}` : ''}`);
     passed++;
   } else {
-    console.log(`  ✗ ${name}${detail ? ' — ' + detail : ''}`);
+    console.log(`  ✗ ${name}${detail ? ` — ${detail}` : ''}`);
     failed++;
   }
 }
 
 function warn(name, detail = '') {
-  console.log(`  ! ${name}${detail ? ' — ' + detail : ''}`);
+  console.log(`  ! ${name}${detail ? ` — ${detail}` : ''}`);
   warnings++;
 }
 
@@ -69,21 +69,15 @@ console.log('══════════════════════�
 
 // 1. Font Loading (LCP impact)
 console.log('▸ 1. Font Loading (LCP Impact)');
-let totalFonts = 0;
 let nonBlockingFonts = 0;
-let fontDisplayOk = 0;
 
 for (const page of pages) {
   const html = readHTML(page.path);
   if (!html) continue;
 
-  const fonts = count(html, 'font-family');
   const nonBlocking = count(html, 'media="print" onload');
-  const display = count(html, 'font-display');
 
-  totalFonts += fonts;
   nonBlockingFonts += nonBlocking;
-  fontDisplayOk += display;
 }
 
 check(
@@ -98,7 +92,7 @@ if (nonBlockingFonts === 0) {
 // 2. Image Optimization (LCP/CLS impact)
 console.log('\n▸ 2. Image Optimization (LCP/CLS Impact)');
 let lazyImages = 0;
-let eagerImages = 0;
+let totalImages = 0;
 let webpImages = 0;
 let avifImages = 0;
 let svgImages = 0;
@@ -107,8 +101,8 @@ for (const page of pages) {
   const html = readHTML(page.path);
   if (!html) continue;
 
+  totalImages += count(html, '<img');
   lazyImages += count(html, 'loading="lazy"');
-  eagerImages += count(html, 'loading="eager"');
   webpImages += count(html, '.webp');
   avifImages += count(html, '.avif');
   svgImages += count(html, '.svg');
@@ -116,8 +110,10 @@ for (const page of pages) {
 
 check(
   'Lazy loading enabled',
-  lazyImages > 0,
-  `${lazyImages} images lazy-loaded`,
+  totalImages === 0 || lazyImages > 0,
+  totalImages === 0
+    ? 'no <img> elements on sampled pages'
+    : `${lazyImages}/${totalImages} images lazy-loaded`,
 );
 const optimizedFormats = webpImages + avifImages + svgImages;
 check(
@@ -126,7 +122,7 @@ check(
   `${webpImages} WebP, ${avifImages} AVIF, ${svgImages} SVG`,
 );
 
-if (lazyImages === 0) {
+if (totalImages > 0 && lazyImages === 0) {
   warn('No lazy-loaded images — may impact LCP/CLS');
 }
 
@@ -135,7 +131,6 @@ console.log('\n▸ 3. JavaScript Impact (INP/CLS)');
 let totalScripts = 0;
 let moduleScripts = 0;
 let inlineScripts = 0;
-let deferScripts = 0;
 let ldJsonScripts = 0;
 
 for (const page of pages) {
@@ -145,7 +140,6 @@ for (const page of pages) {
   totalScripts += (html.match(/<script[\s>]/g) || []).length;
   moduleScripts += (html.match(/type="module"/g) || []).length;
   inlineScripts += (html.match(/<script>\s*[^<]+\s*<\/script>/g) || []).length;
-  deferScripts += (html.match(/ defer/g) || []).length;
   ldJsonScripts += (html.match(/type="application\/ld\+json"/g) || []).length;
 }
 
@@ -200,14 +194,12 @@ if (fontMetrics > 0) {
 
 // 5. Third-Party Impact
 console.log('\n▸ 5. Third-Party Impact');
-let externalResources = 0;
 let preconnects = 0;
 
 for (const page of pages) {
   const html = readHTML(page.path);
   if (!html) continue;
 
-  externalResources += count(html, 'https?://[^"\']+');
   preconnects += count(html, 'rel="preconnect"');
 }
 

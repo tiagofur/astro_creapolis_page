@@ -1,5 +1,4 @@
 ---
-import { getSolennixSupportData } from '../../i18n/data/solennix-support';
 import type { Lang } from '../../i18n/ui';
 import SupportLayout from './SupportLayout.astro';
 
@@ -7,7 +6,6 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const d = getSolennixSupportData(lang);
 ---
 
 <SupportLayout lang={lang} accent="iris"><slot /></SupportLayout>

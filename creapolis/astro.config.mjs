@@ -15,7 +15,7 @@ export default defineConfig({
     locales: ['es', 'en', 'pt'],
     routing: {
       prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
+      redirectToDefaultLocale: false, // / lo resuelve public/index.html (detección de idioma)
     },
   },
   redirects: {
@@ -45,15 +45,19 @@ export default defineConfig({
     '/proyectos/solennix/guide': '/es/proyectos/solennix/guide',
     '/proyectos/solennix/tips': '/es/proyectos/solennix/tips',
     '/proyectos/solennix/feedback': '/es/proyectos/solennix/feedback',
+    '/proyectos/subscription-guardian': '/es/proyectos/subscription-guardian',
+    '/proyectos/subscription-guardian/guide': '/es/proyectos/subscription-guardian/guide',
+    '/proyectos/subscription-guardian/tips': '/es/proyectos/subscription-guardian/tips',
+    '/proyectos/subscription-guardian/feedback': '/es/proyectos/subscription-guardian/feedback',
     // EN/PT translated product routes → canonical /proyectos/ routes
     '/en/projects/solennix': '/en/proyectos/solennix',
-    '/en/projects/solennix/guide': '/en/proyectos/solennix/guide',
-    '/en/projects/solennix/tips': '/en/proyectos/solennix/tips',
-    '/en/projects/solennix/feedback': '/en/proyectos/solennix/feedback',
+    '/en/projects/solennix/guide': '/es/proyectos/solennix/guide', // solo existe en español
+    '/en/projects/solennix/tips': '/es/proyectos/solennix/tips', // solo existe en español
+    '/en/projects/solennix/feedback': '/es/proyectos/solennix/feedback', // solo existe en español
     '/pt/projetos/solennix': '/pt/proyectos/solennix',
-    '/pt/projetos/solennix/guide': '/pt/proyectos/solennix/guide',
-    '/pt/projetos/solennix/tips': '/pt/proyectos/solennix/tips',
-    '/pt/projetos/solennix/feedback': '/pt/proyectos/solennix/feedback',
+    '/pt/projetos/solennix/guide': '/es/proyectos/solennix/guide', // solo existe en español
+    '/pt/projetos/solennix/tips': '/es/proyectos/solennix/tips', // solo existe en español
+    '/pt/projetos/solennix/feedback': '/es/proyectos/solennix/feedback', // solo existe en español
   },
   integrations: [
     sitemap({

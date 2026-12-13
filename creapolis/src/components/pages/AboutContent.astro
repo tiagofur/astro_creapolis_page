@@ -13,7 +13,12 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const { timeline, values, stack, heroChips, ops } = getAboutData(lang);
 
-const ACCENTS = ['var(--c-cyan)', 'var(--c-magenta)', 'var(--c-yellow)', 'var(--key)'] as const;
+const ACCENTS = [
+  'var(--c-cyan)',
+  'var(--c-magenta)',
+  'var(--c-yellow)',
+  'var(--key)',
+] as const;
 
 const links = {
   linkedin: null as string | null,

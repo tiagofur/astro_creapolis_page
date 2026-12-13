@@ -282,10 +282,7 @@ const peliculasAppendix: PrivacyAppendix = {
       access: ['Solo el usuario', 'Creapolis (soporte, bajo consentimiento)'],
     },
     technical: {
-      collected: [
-        'Sin analytics ni crash reporting',
-        'Sin ID de publicidad',
-      ],
+      collected: ['Sin analytics ni crash reporting', 'Sin ID de publicidad'],
       stored: ['No aplica'],
       access: ['Ninguno'],
     },
@@ -307,7 +304,8 @@ const peliculasAppendix: PrivacyAppendix = {
     },
     {
       name: 'Google Play Billing',
-      purpose: 'Procesamiento de compras y suscripciones Pro (cuando esté disponible)',
+      purpose:
+        'Procesamiento de compras y suscripciones Pro (cuando esté disponible)',
       dataShared: ['Datos de transacción (procesados por la plataforma)'],
       privacyUrl: 'https://policies.google.com/privacy',
       leavesDevice: true,
@@ -319,7 +317,8 @@ const peliculasAppendix: PrivacyAppendix = {
       'Desde la web: creapolis.dev/eliminar-cuenta',
       'Por email: hola@creapolis.dev con asunto "Eliminar mi cuenta"',
     ],
-    afterDeletion: 'Se eliminan cuenta, listas, reseñas, progreso y logros asociados',
+    afterDeletion:
+      'Se eliminan cuenta, listas, reseñas, progreso y logros asociados',
     timeline: 'Dentro de los 30 días calendario de la solicitud',
   },
   specificClaims: [

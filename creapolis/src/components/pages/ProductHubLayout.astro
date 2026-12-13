@@ -3,7 +3,11 @@ import '../../styles/tokens.css';
 import '../../styles/global.css';
 import { getProduct } from '../../i18n/data/products';
 import type { Lang } from '../../i18n/ui';
-import { getLocalizedPath, getAlternateLink, useTranslations } from '../../i18n/utils';
+import {
+  getAlternateLink,
+  getLocalizedPath,
+  useTranslations,
+} from '../../i18n/utils';
 import CookieConsent from '../CookieConsent.astro';
 import Footer from '../Footer.astro';
 import Nav from '../Nav.astro';
@@ -26,7 +30,8 @@ interface Props {
   ogImage?: string;
 }
 
-const { lang, slug, currentPage, accent, title, description, ogImage } = Astro.props;
+const { lang, slug, currentPage, accent, title, description, ogImage } =
+  Astro.props;
 const t = useTranslations(lang);
 const product = getProduct(slug);
 
@@ -38,27 +43,53 @@ if (!product) {
 // One accent per product: solennix=cyan, pepinillo=yellow,
 // peliculas=magenta, subscription-guardian=key(ink).
 // `deep` is the text-safe shade for small text/glyphs on white.
-const productAccent: Record<string, { css: string; soft: string; deep: string }> = {
-  solennix: { css: 'var(--sol-accent)', soft: 'var(--sol-soft)', deep: 'var(--c-cyan-3)' },
-  pepinillo: { css: 'var(--pep-accent)', soft: 'var(--pep-soft)', deep: 'var(--c-yellow-3)' },
-  peliculas: { css: 'var(--pel-accent)', soft: 'var(--pel-soft)', deep: 'var(--c-magenta-3)' },
-  'subscription-guardian': { css: 'var(--sg-accent)', soft: 'var(--sg-soft)', deep: 'var(--ink-2)' },
+const productAccent: Record<
+  string,
+  { css: string; soft: string; deep: string }
+> = {
+  solennix: {
+    css: 'var(--sol-accent)',
+    soft: 'var(--sol-soft)',
+    deep: 'var(--c-cyan-3)',
+  },
+  pepinillo: {
+    css: 'var(--pep-accent)',
+    soft: 'var(--pep-soft)',
+    deep: 'var(--c-yellow-3)',
+  },
+  peliculas: {
+    css: 'var(--pel-accent)',
+    soft: 'var(--pel-soft)',
+    deep: 'var(--c-magenta-3)',
+  },
+  'subscription-guardian': {
+    css: 'var(--sg-accent)',
+    soft: 'var(--sg-soft)',
+    deep: 'var(--ink-2)',
+  },
 };
 
 // Legacy accent prop names → same V3 product accents
-const legacyAccent: Record<Accent, { css: string; soft: string; deep: string }> = {
+const legacyAccent: Record<
+  Accent,
+  { css: string; soft: string; deep: string }
+> = {
   iris: productAccent.solennix,
   lime: productAccent.pepinillo,
   sky: productAccent['subscription-guardian'],
   coral: productAccent.peliculas,
 };
 
-const resolvedAccent = (accent && legacyAccent[accent]) || productAccent[slug] || legacyAccent.iris;
+const resolvedAccent =
+  (accent && legacyAccent[accent]) || productAccent[slug] || legacyAccent.iris;
 
 // SEO
 const pageLabel = currentPage === 'overview' ? '' : t(`hub.nav.${currentPage}`);
-const fullTitle = title
-  || (pageLabel ? `${pageLabel} — ${product.name}` : `${product.name} — Creapolis`);
+const fullTitle =
+  title ||
+  (pageLabel
+    ? `${pageLabel} — ${product.name}`
+    : `${product.name} — Creapolis`);
 const fullDescription = description || product.seo.description;
 const fullOgImage = ogImage || product.seo.ogImage;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -201,9 +232,9 @@ const visibleItems = sidebarItems.filter((item) => item.available);
           </ol>
         </nav>
 
-        <div class="hub-content" id="hub-content">
+        <main class="hub-content" id="hub-content">
           <slot />
-        </div>
+        </main>
       </div>
     </div>
 

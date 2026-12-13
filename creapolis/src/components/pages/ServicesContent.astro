@@ -18,7 +18,11 @@ const WEB3FORMS_KEY =
 const { services, process } = getServicesData(lang);
 
 /* ─── CMYK accent cycle: cyan → magenta → yellow ─── */
-const ACCENTS = ['var(--c-cyan)', 'var(--c-magenta)', 'var(--c-yellow)'] as const;
+const ACCENTS = [
+  'var(--c-cyan)',
+  'var(--c-magenta)',
+  'var(--c-yellow)',
+] as const;
 ---
 
 <Nav lang={lang} />

@@ -1,10 +1,10 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
+import AgentWidget from '../components/ai/AgentWidget.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import LanguageBanner from '../components/LanguageBanner.astro';
-import AgentWidget from '../components/ai/AgentWidget.astro';
-import { defaultLang, type Lang } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 import { getAlternateLink, getLangFromUrl } from '../i18n/utils';
 
 interface Props {
@@ -21,14 +21,32 @@ interface Props {
   extraJsonLd?: Record<string, unknown>;
 }
 
+const defaultMeta: Record<Lang, { title: string; description: string }> = {
+  es: {
+    title: 'Creapolis — Software que transforma ideas en productos',
+    description:
+      'Estudio de desarrollo en Monterrey. Diseño y construcción de apps móviles, web y de escritorio, con consultoría de IA práctica.',
+  },
+  en: {
+    title: 'Creapolis — Software that turns ideas into products',
+    description:
+      'Software studio in Monterrey. We design and build mobile, web and desktop apps, with practical AI consulting.',
+  },
+  pt: {
+    title: 'Creapolis — Software que transforma ideias em produtos',
+    description:
+      'Estúdio de desenvolvimento em Monterrey. Design e construção de apps móveis, web e desktop, com consultoria prática de IA.',
+  },
+};
+
 const {
-  title = 'Creapolis — Software que transforma ideas en productos',
-  description = 'Estudio de desarrollo en Monterrey. Diseño y construcción de apps móviles, web y de escritorio, con consultoría de IA práctica.',
   ogImage = '/og-default.webp',
   lang = getLangFromUrl(Astro.url),
   article,
   extraJsonLd,
 } = Astro.props;
+const title = Astro.props.title ?? defaultMeta[lang].title;
+const description = Astro.props.description ?? defaultMeta[lang].description;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title.includes('Creapolis') ? title : `${title} — Creapolis`;

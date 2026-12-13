@@ -11,8 +11,6 @@ import {
 } from '../../i18n/data/privacy';
 import { getProduct } from '../../i18n/data/products';
 import type { Lang } from '../../i18n/ui';
-import { useTranslations } from '../../i18n/utils';
-import ProductHubLayout from './ProductHubLayout.astro';
 
 interface Props {
   lang: Lang;
@@ -20,14 +18,9 @@ interface Props {
 }
 
 const { lang, slug } = Astro.props;
-const t = useTranslations(lang);
 const product = getProduct(slug);
 const appendix = getPrivacyAppendix(slug);
 const hasData = hasPrivacyAppendix(slug);
-
-function localLabel(l: Lang): string {
-  return l === 'es' ? 'es-MX' : l === 'pt' ? 'pt-BR' : 'en-US';
-}
 
 const l10n = {
   es: {
@@ -111,143 +104,141 @@ const l10n = {
 }[lang];
 ---
 
-<ProductHubLayout lang={lang} slug={slug} currentPage="privacy">
-  <header class="pa-header">
-    <h1>{l10n.title}</h1>
-    {hasData && product ? (
-      <p class="pa-subtitle">{l10n.subtitle(product.name)}</p>
-    ) : product ? (
-      <p class="pa-subtitle pa-empty-note">{l10n.noAppendixDesc(product.name)}</p>
-    ) : null}
-  </header>
+<header class="pa-header">
+  <h1>{l10n.title}</h1>
+  {hasData && product ? (
+    <p class="pa-subtitle">{l10n.subtitle(product.name)}</p>
+  ) : product ? (
+    <p class="pa-subtitle pa-empty-note">{l10n.noAppendixDesc(product.name)}</p>
+  ) : null}
+</header>
 
-  {hasData && appendix ? (
-    <div class="pa-content">
-      <!-- Data Categories -->
-      <section class="pa-section">
-        <h2>{lang === 'es' ? 'Qué datos maneja esta app' : lang === 'pt' ? 'Quais dados este app manipula' : 'What data this app handles'}</h2>
+{hasData && appendix ? (
+  <div class="pa-content">
+    <!-- Data Categories -->
+    <section class="pa-section">
+      <h2>{lang === 'es' ? 'Qué datos maneja esta app' : lang === 'pt' ? 'Quais dados este app manipula' : 'What data this app handles'}</h2>
 
-        {(['account', 'operational', 'technical'] as const).map((cat) => {
-          const data = appendix.dataCategories[cat];
-          return (
-            <div class="pa-category">
-              <h3>{l10n[cat]}</h3>
-              <div class="pa-grid">
-                <div class="pa-field">
-                  <span class="pa-field-label">{l10n.collected}</span>
-                  <ul>
-                    {data.collected.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
-                <div class="pa-field">
-                  <span class="pa-field-label">{l10n.stored}</span>
-                  <ul>
-                    {data.stored.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
-                <div class="pa-field">
-                  <span class="pa-field-label">{l10n.access}</span>
-                  <ul>
-                    {data.access.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
+      {(['account', 'operational', 'technical'] as const).map((cat) => {
+        const data = appendix.dataCategories[cat];
+        return (
+          <div class="pa-category">
+            <h3>{l10n[cat]}</h3>
+            <div class="pa-grid">
+              <div class="pa-field">
+                <span class="pa-field-label">{l10n.collected}</span>
+                <ul>
+                  {data.collected.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <div class="pa-field">
+                <span class="pa-field-label">{l10n.stored}</span>
+                <ul>
+                  {data.stored.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <div class="pa-field">
+                <span class="pa-field-label">{l10n.access}</span>
+                <ul>
+                  {data.access.map((item) => <li>{item}</li>)}
+                </ul>
               </div>
             </div>
-          );
-        })}
-      </section>
+          </div>
+        );
+      })}
+    </section>
 
-      <!-- Third Parties -->
-      {appendix.thirdParties.length > 0 && (
-        <section class="pa-section">
-          <h2>{l10n.thirdParties}</h2>
-          <div class="pa-parties">
-            {appendix.thirdParties.map((party) => (
-              <div class="pa-party">
-                <div class="pa-party-header">
-                  <strong>{party.name}</strong>
-                  <span class={`pa-party-badge ${party.leavesDevice ? 'leaves' : 'local'}`}>
-                    {party.leavesDevice ? l10n.leavesDevice : l10n.staysLocal}
-                  </span>
-                </div>
-                <p class="pa-party-purpose">{l10n.purpose}: {party.purpose}</p>
-                <p class="pa-party-data">{l10n.dataShared}: {party.dataShared.join(', ')}</p>
-                <a href={party.privacyUrl} target="_blank" rel="noopener" class="pa-party-link">
-                  {l10n.privacyPolicy} →
-                </a>
+    <!-- Third Parties -->
+    {appendix.thirdParties.length > 0 && (
+      <section class="pa-section">
+        <h2>{l10n.thirdParties}</h2>
+        <div class="pa-parties">
+          {appendix.thirdParties.map((party) => (
+            <div class="pa-party">
+              <div class="pa-party-header">
+                <strong>{party.name}</strong>
+                <span class={`pa-party-badge ${party.leavesDevice ? 'leaves' : 'local'}`}>
+                  {party.leavesDevice ? l10n.leavesDevice : l10n.staysLocal}
+                </span>
               </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <!-- Deletion -->
-      <section class="pa-section">
-        <h2>{l10n.deletion}</h2>
-        <div class="pa-deletion">
-          <div class="pa-field">
-            <span class="pa-field-label">{l10n.methods}</span>
-            <ul>
-              {appendix.deletion.methods.map((m) => <li>{m}</li>)}
-            </ul>
-          </div>
-          <div class="pa-field">
-            <span class="pa-field-label">{l10n.afterDeletion}</span>
-            <p>{appendix.deletion.afterDeletion}</p>
-          </div>
-          <div class="pa-field">
-            <span class="pa-field-label">{l10n.timeline}</span>
-            <p>{appendix.deletion.timeline}</p>
-          </div>
+              <p class="pa-party-purpose">{l10n.purpose}: {party.purpose}</p>
+              <p class="pa-party-data">{l10n.dataShared}: {party.dataShared.join(', ')}</p>
+              <a href={party.privacyUrl} target="_blank" rel="noopener" class="pa-party-link">
+                {l10n.privacyPolicy} →
+              </a>
+            </div>
+          ))}
         </div>
       </section>
+    )}
 
-      <!-- Specific Claims -->
-      <section class="pa-section">
-        <h2>{l10n.specificClaims}</h2>
-        <ul class="pa-claims">
-          {appendix.specificClaims.map((claim) => (
-            <li>{claim}</li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- Exclusions -->
-      <section class="pa-section">
-        <h2>{l10n.exclusions}</h2>
-        <ul class="pa-exclusions">
-          {appendix.exclusions.map((excl) => (
-            <li>{excl}</li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- Legal Note -->
-      {appendix.legalNote && (
-        <div class="pa-legal-note">
-          <strong>⚠️ {l10n.legalNote}:</strong> {appendix.legalNote}
+    <!-- Deletion -->
+    <section class="pa-section">
+      <h2>{l10n.deletion}</h2>
+      <div class="pa-deletion">
+        <div class="pa-field">
+          <span class="pa-field-label">{l10n.methods}</span>
+          <ul>
+            {appendix.deletion.methods.map((m) => <li>{m}</li>)}
+          </ul>
         </div>
-      )}
-    </div>
-  ) : (
-    <div class="pa-empty-state">
-      <div class="pa-empty-icon">📋</div>
-      <h3>{l10n.noAppendix}</h3>
-      <p>{product ? l10n.noAppendixDesc(product.name) : ''}</p>
-      <p class="pa-global-link">
-        {lang === 'es'
-          ? 'Consultá la '
-          : lang === 'pt'
-            ? 'Consulte a '
-            : 'See the '}
-        <a href={lang === 'es' ? '/privacidad' : lang === 'pt' ? '/privacidade' : '/privacy'}>
-          {lang === 'es' ? 'política de privacidad global' : lang === 'pt' ? 'política de privacidade global' : 'global privacy policy'}
-        </a>
-        {lang === 'es' ? ' para información completa.' : lang === 'pt' ? ' para informações completas.' : ' for complete information.'}
-      </p>
-    </div>
-  )}
-</ProductHubLayout>
+        <div class="pa-field">
+          <span class="pa-field-label">{l10n.afterDeletion}</span>
+          <p>{appendix.deletion.afterDeletion}</p>
+        </div>
+        <div class="pa-field">
+          <span class="pa-field-label">{l10n.timeline}</span>
+          <p>{appendix.deletion.timeline}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specific Claims -->
+    <section class="pa-section">
+      <h2>{l10n.specificClaims}</h2>
+      <ul class="pa-claims">
+        {appendix.specificClaims.map((claim) => (
+          <li>{claim}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Exclusions -->
+    <section class="pa-section">
+      <h2>{l10n.exclusions}</h2>
+      <ul class="pa-exclusions">
+        {appendix.exclusions.map((excl) => (
+          <li>{excl}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Legal Note -->
+    {appendix.legalNote && (
+      <div class="pa-legal-note">
+        <strong>⚠️ {l10n.legalNote}:</strong> {appendix.legalNote}
+      </div>
+    )}
+  </div>
+) : (
+  <div class="pa-empty-state">
+    <div class="pa-empty-icon">📋</div>
+    <h3>{l10n.noAppendix}</h3>
+    <p>{product ? l10n.noAppendixDesc(product.name) : ''}</p>
+    <p class="pa-global-link">
+      {lang === 'es'
+        ? 'Consultá la '
+        : lang === 'pt'
+          ? 'Consulte a '
+          : 'See the '}
+      <a href={lang === 'es' ? '/privacidad' : lang === 'pt' ? '/privacidade' : '/privacy'}>
+        {lang === 'es' ? 'política de privacidad global' : lang === 'pt' ? 'política de privacidade global' : 'global privacy policy'}
+      </a>
+      {lang === 'es' ? ' para información completa.' : lang === 'pt' ? ' para informações completas.' : ' for complete information.'}
+    </p>
+  </div>
+)}
 
 <style>
   .pa-header {

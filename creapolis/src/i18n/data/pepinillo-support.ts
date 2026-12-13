@@ -251,7 +251,7 @@ const data: Record<Lang, PepinilloSupportData> = {
         {
           num: '02',
           title: 'Link a Task',
-          desc: 'Choose what you\'re working on to track where your time goes. Tasks sync automatically across your Mac, iPhone, and iPad via iCloud.',
+          desc: "Choose what you're working on to track where your time goes. Tasks sync automatically across your Mac, iPhone, and iPad via iCloud.",
         },
         {
           num: '03',
@@ -266,7 +266,7 @@ const data: Record<Lang, PepinilloSupportData> = {
       ],
       tipTitle: 'Pro Tip: Menu Bar on Mac & Live Activities on iOS',
       tipText:
-        "On macOS, Pepinillo lives quietly in your menu bar with quick keyboard shortcuts and real-time iCloud sync. On iOS, your session shows on the Lock Screen and Dynamic Island; on Android, it runs in the background with notifications. Start your block and work distraction-free.",
+        'On macOS, Pepinillo lives quietly in your menu bar with quick keyboard shortcuts and real-time iCloud sync. On iOS, your session shows on the Lock Screen and Dynamic Island; on Android, it runs in the background with notifications. Start your block and work distraction-free.',
       lockScreen: 'Lock Screen',
       dynamicIsland: 'Dynamic Island',
       nextTitle: "What's next?",

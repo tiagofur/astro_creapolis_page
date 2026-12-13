@@ -2,23 +2,37 @@
  * AgentWidget client — loaded lazily on first interaction with the widget.
  * Keeps ~6KB of agent logic off the critical path of every page.
  */
-import { sendAgentMessage, type AgentMessage, type AgentSessionPayload } from '../../lib/ai-agent/connector';
+import {
+  type AgentMessage,
+  type AgentSessionPayload,
+  sendAgentMessage,
+} from '../../lib/ai-agent/connector';
 
 function initAgentWidgets() {
-  const widgets = document.querySelectorAll<HTMLElement>('[data-agent-widget]:not([data-agent-init])');
+  const widgets = document.querySelectorAll<HTMLElement>(
+    '[data-agent-widget]:not([data-agent-init])',
+  );
   widgets.forEach((widget) => {
     widget.setAttribute('data-agent-init', 'true');
-    const lang = (widget.getAttribute('data-lang') || 'es') as 'es' | 'en' | 'pt';
+    const lang = (widget.getAttribute('data-lang') || 'es') as
+      | 'es'
+      | 'en'
+      | 'pt';
     const toggleBtn = widget.querySelector('[data-agent-toggle]');
     const closeBtn = widget.querySelector('[data-agent-close]');
     const form = widget.querySelector<HTMLFormElement>('[data-agent-form]');
     const input = widget.querySelector<HTMLInputElement>('[data-agent-input]');
-    const msgContainer = widget.querySelector<HTMLElement>('[data-agent-messages]');
-    const chipBtns = widget.querySelectorAll<HTMLButtonElement>('[data-chip-text]');
+    const msgContainer = widget.querySelector<HTMLElement>(
+      '[data-agent-messages]',
+    );
+    const chipBtns =
+      widget.querySelectorAll<HTMLButtonElement>('[data-chip-text]');
 
     const sessionId = `sess-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
     const messages: AgentMessage[] = [];
-    const sendBtn = widget.querySelector<HTMLButtonElement>('[data-agent-form] .agent-send-btn');
+    const sendBtn = widget.querySelector<HTMLButtonElement>(
+      '[data-agent-form] .agent-send-btn',
+    );
     const chipsBar = widget.querySelector<HTMLElement>('[data-agent-chips]');
     let isBusy = false;
     let cmyIndex = 0;
@@ -27,7 +41,17 @@ function initAgentWidgets() {
     let typingTimers: number[] = [];
 
     function escapeHtml(text: string) {
-      return text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+      return text.replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;',
+          })[c] as string,
+      );
     }
 
     function renderMessageText(text: string) {
@@ -41,8 +65,12 @@ function initAgentWidgets() {
       toggleBtn.addEventListener('click', () => {
         const isActive = widget.classList.toggle('active');
         toggleBtn.setAttribute('aria-expanded', String(isActive));
-        const openIcon = toggleBtn.querySelector('.launcher-icon-open') as HTMLElement;
-        const closeIcon = toggleBtn.querySelector('.launcher-icon-close') as HTMLElement;
+        const openIcon = toggleBtn.querySelector(
+          '.launcher-icon-open',
+        ) as HTMLElement;
+        const closeIcon = toggleBtn.querySelector(
+          '.launcher-icon-close',
+        ) as HTMLElement;
         if (openIcon && closeIcon) {
           openIcon.style.display = isActive ? 'none' : 'block';
           closeIcon.style.display = isActive ? 'block' : 'none';
@@ -60,7 +88,11 @@ function initAgentWidgets() {
       });
     }
 
-    function appendMessage(role: 'user' | 'assistant', text: string, actionCard?: any) {
+    function appendMessage(
+      role: 'user' | 'assistant',
+      text: string,
+      actionCard?: any,
+    ) {
       if (!msgContainer) return;
       const msgDiv = document.createElement('div');
       msgDiv.className = `agent-msg ${role}`;
@@ -71,13 +103,21 @@ function initAgentWidgets() {
       }
 
       let cardHtml = '';
-      if (actionCard && actionCard.type === 'calendar_slots' && actionCard.slots) {
-        const slotsHtml = actionCard.slots.map((s: any) => `
+      if (
+        actionCard &&
+        actionCard.type === 'calendar_slots' &&
+        actionCard.slots
+      ) {
+        const slotsHtml = actionCard.slots
+          .map(
+            (s: any) => `
           <button type="button" class="slot-btn" data-slot-iso="${s.iso}">
             <span>${s.label}</span>
             <span>${s.time}</span>
           </button>
-        `).join('');
+        `,
+          )
+          .join('');
         cardHtml = `
           <div class="agent-action-card">
             <strong style="font-size:0.75rem; color:#18181b;">Horarios disponibles en tiempo real:</strong>
@@ -101,13 +141,16 @@ function initAgentWidgets() {
       slotButtons.forEach((sBtn) => {
         sBtn.addEventListener('click', () => {
           const slotIso = sBtn.getAttribute('data-slot-iso') || '';
-          submitMessage(`He seleccionado el horario: ${slotIso}. Por favor confirma mi llamada.`);
+          submitMessage(
+            `He seleccionado el horario: ${slotIso}. Por favor confirma mi llamada.`,
+          );
         });
       });
     }
 
     function showTypingIndicator() {
-      if (!msgContainer || msgContainer.querySelector('.agent-msg.typing')) return;
+      if (!msgContainer || msgContainer.querySelector('.agent-msg.typing'))
+        return;
       const typingDiv = document.createElement('div');
       typingDiv.className = 'agent-msg assistant typing';
       typingDiv.setAttribute('role', 'status');
@@ -124,21 +167,25 @@ function initAgentWidgets() {
       msgContainer.scrollTop = msgContainer.scrollHeight;
       // Reassure the visitor on slower turns (the agent routinely needs ~15s).
       if (typingSoonText) {
-        typingTimers.push(window.setTimeout(() => {
-          const label = typingDiv.querySelector('.typing-label');
-          if (label) label.textContent = typingSoonText;
-        }, 4000));
+        typingTimers.push(
+          window.setTimeout(() => {
+            const label = typingDiv.querySelector('.typing-label');
+            if (label) label.textContent = typingSoonText;
+          }, 4000),
+        );
       }
       if (typingLongText) {
-        typingTimers.push(window.setTimeout(() => {
-          const label = typingDiv.querySelector('.typing-label');
-          if (label) label.textContent = typingLongText;
-        }, 10000));
+        typingTimers.push(
+          window.setTimeout(() => {
+            const label = typingDiv.querySelector('.typing-label');
+            if (label) label.textContent = typingLongText;
+          }, 10000),
+        );
       }
     }
 
     function removeTypingIndicator() {
-      typingTimers.forEach((t) => clearTimeout(t));
+      for (const t of typingTimers) clearTimeout(t);
       typingTimers = [];
       msgContainer?.querySelector('.agent-msg.typing')?.remove();
     }
@@ -191,7 +238,8 @@ function initAgentWidgets() {
 
     chipBtns.forEach((chip) => {
       chip.addEventListener('click', () => {
-        const text = chip.getAttribute('data-chip-text') || chip.innerText;
+        const text =
+          chip.getAttribute('data-chip-text') || chip.textContent?.trim() || '';
         submitMessage(text);
       });
     });
@@ -201,5 +249,3 @@ function initAgentWidgets() {
 // Init on lazy load and after view transitions (guarded by data-agent-init)
 initAgentWidgets();
 document.addEventListener('astro:page-load', initAgentWidgets);
-
-export {};
