@@ -427,9 +427,9 @@ ShaderMask(
 
 La documentación oficial de Flutter es un excelente recurso para aprender más sobre los gradientes y sus propiedades. También puedes encontrar ejemplos de código y tutoriales en línea. Algunos recursos útiles son:
 
-- Documentación de `LinearGradient`: [enlace a la documentación de Flutter]
-- Documentación de `RadialGradient`: [enlace a la documentación de Flutter]
-- Documentación de `SweepGradient`: [enlace a la documentación de Flutter]
+- Documentación de `LinearGradient`: [api.flutter.dev](https://api.flutter.dev/flutter/painting/LinearGradient-class.html)
+- Documentación de `RadialGradient`: [api.flutter.dev](https://api.flutter.dev/flutter/painting/RadialGradient-class.html)
+- Documentación de `SweepGradient`: [api.flutter.dev](https://api.flutter.dev/flutter/painting/SweepGradient-class.html)
 
 ¡Espero que estas respuestas te sean útiles! Continúa explorando y experimentando con los gradientes para crear interfaces únicas y atractivas en tus aplicaciones Flutter.
 
@@ -466,15 +466,11 @@ Su objetivo es ayudar a otros desarrolladores a dominar Flutter y crear aplicaci
 Para profundizar en el tema de los gradientes en Flutter, te recomiendo los siguientes recursos:
 
 - **Documentación oficial de Flutter:**
-  - [Enlace a la documentación de `LinearGradient`](https://www.google.com/url?sa=E&source=gmail&q=%5Bhttps://api.flutter.dev/flutter/painting/LinearGradient-class.html%5D(https://api.flutter.dev/flutter/painting/LinearGradient-class.html))
-  - [Enlace a la documentación de `RadialGradient`](https://www.google.com/url?sa=E&source=gmail&q=%5Bhttps://api.flutter.dev/flutter/painting/RadialGradient-class.html%5D(https://api.flutter.dev/flutter/painting/RadialGradient-class.html))
-  - [Enlace a la documentación de `SweepGradient`](https://www.google.com/url?sa=E&source=gmail&q=%5Bhttps://api.flutter.dev/flutter/painting/SweepGradient-class.html%5D(https://api.flutter.dev/flutter/painting/SweepGradient-class.html))
+  - [Enlace a la documentación de `LinearGradient`](https://api.flutter.dev/flutter/painting/LinearGradient-class.html)
+  - [Enlace a la documentación de `RadialGradient`](https://api.flutter.dev/flutter/painting/RadialGradient-class.html)
+  - [Enlace a la documentación de `SweepGradient`](https://api.flutter.dev/flutter/painting/SweepGradient-class.html)
 - **Ejemplos de código en GitHub:**
-  - Repositorio de ejemplos de Flutter [se quitó una URL no válida]
-  - Repositorio de ejemplos de gradientes [se quitó una URL no válida] (Este repositorio es ficticio, deberías buscar uno real o crear el tuyo propio)
-- **Artículos y tutoriales:**
-  - Artículo sobre animaciones con gradientes en Flutter [se quitó una URL no válida]
-  - Tutorial sobre shaders personalizados en Flutter [se quitó una URL no válida]
+  - [Repositorio oficial de ejemplos de Flutter](https://github.com/flutter/samples)
 
 ### 10. Sugerencias de siguientes pasos
 

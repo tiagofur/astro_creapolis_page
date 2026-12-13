@@ -599,8 +599,8 @@ En este artículo, hemos explorado a fondo `CustomPainter` en Flutter, desde sus
 
 ## **Recursos Adicionales**
 
-- Documentación oficial de Flutter sobre `CustomPainter`: [https://api.flutter.dev/flutter/rendering/CustomPainter-class.html](https://www.google.com/url?sa=E&source=gmail&q=https://api.flutter.dev/flutter/rendering/CustomPainter-class.html)
-- Ejemplos de `CustomPainter` en Flutter Gallery: [https://gallery.flutter.dev/](https://www.google.com/url?sa=E&source=gmail&q=https://gallery.flutter.dev/)
+- Documentación oficial de Flutter sobre `CustomPainter`: [https://api.flutter.dev/flutter/rendering/CustomPainter-class.html](https://api.flutter.dev/flutter/rendering/CustomPainter-class.html)
+- Ejemplos de `CustomPainter` en Flutter Gallery: [https://gallery.flutter.dev/](https://gallery.flutter.dev/)
 - Artículo sobre optimización de `CustomPainter`: [https://flutter.dev/docs/perf/rendering/custom-paint](https://www.google.com/search?q=https://flutter.dev/docs/perf/rendering/custom-paint)
 
 ## **Sugerencias de Siguientes Pasos**

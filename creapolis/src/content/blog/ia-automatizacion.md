@@ -82,7 +82,7 @@ Lo que funciona en un departamento, replicated a otros. Pero cada implementació
 
 ## Herramientas que usamos
 
-No siempre necesitas desarrollar from scratch. Dependiendo del caso:
+No siempre necesitas desarrollar desde cero. Dependiendo del caso:
 
 - **Zapier/Make** — Integraciones sin código
 - **n8n** — Automatización open-source

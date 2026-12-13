@@ -924,7 +924,7 @@ Next.js 15 adopta un enfoque **intencional**: cacheas solo lo que tiene sentido 
 **Estrategia de migración gradual propuesta:**
 
 1. **Week 1-2:** Auditoría de fetch y clasificación (static/dynamic/personalized)
-2. **Week 3-4:** Migración de features non-critical (blog, about pages)
+2. **Week 3-4:** Migración de features no críticas (blog, about pages)
 3. **Week 5-8:** Migración de core features con shadow testing (v14 y v15 en paralelo)
 4. **Week 9:** Cutover completo con rollback plan preparado
 

@@ -82,7 +82,7 @@ No basta con "funciona". Mide:
 
 - Consultas muy complejas que requieren juicio humano
 - Situaciones emocionales (quejas, emergencias)
-- Когда la interacción debe ser empática per se
+- Cuando la interacción debe ser empática per se
 - Regulaciones que requieren intervención humana
 
 ---

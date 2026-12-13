@@ -223,17 +223,15 @@ A medida que Flutter continúa evolucionando, es crucial que los desarrolladores
 Para aquellos que deseen profundizar en el conocimiento de `RepaintBoundary`, `AnimatedModalBarrier` y `FittedBox`, así como explorar otros conceptos relacionados con el rendimiento y la interfaz de usuario en Flutter, recomendamos los siguientes recursos:
 
 - **Documentación oficial de Flutter:**
-  - RepaintBoundary]([se quitó una URL no válida])
-  - [AnimatedModalBarrier [se quitó una URL no válida]
-  - [FittedBox](https://www.google.com/url?sa=E&source=gmail&q=https://api.flutter.dev/flutter/widgets/FittedBox-class.html)
-  - Performance Optimization]([se quitó una URL no válida])
+  - [RepaintBoundary](https://api.flutter.dev/flutter/widgets/RepaintBoundary-class.html)
+  - [AnimatedModalBarrier](https://api.flutter.dev/flutter/widgets/AnimatedModalBarrier-class.html)
+  - [FittedBox](https://api.flutter.dev/flutter/widgets/FittedBox-class.html)
+  - [Performance Optimization](https://docs.flutter.dev/perf)
 - **Artículos y tutoriales:**
-  - [Flutter Performance Tips [se quitó una URL no válida]
-  - [Understanding Flutter Rendering](https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/watch?v=UUfXWzp0-DU)
-  - Creating Beautiful Modals in Flutter [se quitó una URL no válida]
+  - [Understanding Flutter Rendering](https://www.youtube.com/watch?v=UUfXWzp0-DU)
 - **Ejemplos de código:**
-  - [Flutter Gallery](https://www.google.com/url?sa=E&source=gmail&q=https://github.com/flutter/gallery)
-  - [Flutter Samples](https://www.google.com/url?sa=E&source=gmail&q=https://github.com/flutter/samples)
+  - [Flutter Gallery](https://github.com/flutter/gallery)
+  - [Flutter Samples](https://github.com/flutter/samples)
 
 Estos recursos proporcionan información detallada, ejemplos prácticos y consejos útiles para dominar el uso de estos widgets y mejorar tus habilidades de desarrollo en Flutter.
 

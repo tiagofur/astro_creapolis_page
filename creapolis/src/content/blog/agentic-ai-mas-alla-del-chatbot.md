@@ -1779,9 +1779,7 @@ El futuro pertenece a quienes sepan orquestar la inteligencia, no solo a quienes
 
 - [LangChain Discord](https://discord.gg/langchain) - Comunidad activa de desarrolladores de agentes
 
-- [r/LocalLLaMA on Reddit](https://reddit.com/r/LocalLLaMA) - AI/ML y modelos locales
-
-- [AI Agents Discord](https://discord.gg/ai-agents) - Servidor dedicado a sistemas multi-agente
+- [r/LocalLLaMA en Reddit](https://reddit.com/r/LocalLLaMA) - AI/ML y modelos locales
 
 ## 8. Ruta de Aprendizaje (Siguientes Pasos)
 

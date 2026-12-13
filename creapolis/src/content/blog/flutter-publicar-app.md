@@ -224,7 +224,7 @@ App Store Connect es la plataforma equivalente a Google Play Console para el mun
 
 **Pasos para crear una cuenta:**
 
-1. Visita la página de App Store Connect: [https://appstoreconnect.apple.com/](https://www.google.com/url?sa=E&source=gmail&q=https://appstoreconnect.apple.com/)
+1. Visita la página de App Store Connect: [https://appstoreconnect.apple.com/](https://appstoreconnect.apple.com/)
 2. Inicia sesión con tu ID de Apple. Si no tienes uno, puedes crearlo en la página web de Apple.
 3. Inscríbete en el Programa para Desarrolladores de Apple. Existen diferentes programas según tus necesidades: individual, organización, etc.
 4. Paga la cuota anual del programa para desarrolladores. La cuota varía según el tipo de programa que elijas.
@@ -335,11 +335,11 @@ Recuerda que el lanzamiento es solo el comienzo. Sigue aprendiendo, mejorando tu
 
 ### 9. Recursos adicionales:
 
-- Documentación oficial de Flutter: [https://flutter.dev/docs](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/docs)
-- Google Play Console: [https://play.google.com/console/](https://www.google.com/url?sa=E&source=gmail&q=https://play.google.com/console/)
-- App Store Connect: [https://appstoreconnect.apple.com/](https://www.google.com/url?sa=E&source=gmail&q=https://appstoreconnect.apple.com/)
-- Flutter Launcher Icons: [https://pub.dev/packages/flutter\_launcher\_icons](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/flutter_launcher_icons)
-- Flutter Native Splash: [https://pub.dev/packages/flutter\_native\_splash](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/flutter_native_splash)
+- Documentación oficial de Flutter: [https://flutter.dev/docs](https://flutter.dev/docs)
+- Google Play Console: [https://play.google.com/console/](https://play.google.com/console/)
+- App Store Connect: [https://appstoreconnect.apple.com/](https://appstoreconnect.apple.com/)
+- Flutter Launcher Icons: [https://pub.dev/packages/flutter\_launcher\_icons](https://pub.dev/packages/flutter_launcher_icons)
+- Flutter Native Splash: [https://pub.dev/packages/flutter\_native\_splash](https://pub.dev/packages/flutter_native_splash)
 
 ### 10. Sugerencias de siguientes pasos:
 

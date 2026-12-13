@@ -596,7 +596,7 @@ Unattended-Upgrade::Automatic-Reboot "false";
 Después del incidente y de implementar todo este hardening, surge la pregunta
 lógica: \_¿Realmente vale la pena todo este mantenimiento?\_
 
-Esta no es una decisión trivial. Implica权衡 (trade-offs) importantes en
+Esta no es una decisión trivial. Implica compromisos (trade-offs) importantes en
 términos de tiempo, dinero, seguridad y control. Aquí es donde entra el debate
 entre tener tu propio VPS (usando herramientas como **Dokploy** o
 **Coolify**) frente a usar plataformas gestionadas como

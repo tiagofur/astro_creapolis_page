@@ -87,7 +87,7 @@ El desarrollo no termina en el lanzamiento.
 **Ofrecemos:**
 - Soporte por 30 días incluido
 - Monitoreo de crashes y errores
--迭代 rápida de bugs críticos
+- Iteración rápida sobre bugs críticos
 - Planes de mantenimiento disponibles
 
 ---

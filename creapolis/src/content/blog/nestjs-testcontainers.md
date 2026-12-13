@@ -1456,7 +1456,7 @@ Testcontainers:
 - Falsos negativos en prod: 0 bugs ✅
 ```
 
-> **💡 Pro Tip:** La inversión de ~10 segundos extra por suite de tests se paga sola al evitar UN solo bug en producción. El costo de un incidente de producción promedio es $10,000-$50,000 según调查研究。
+> **💡 Pro Tip:** La inversión de ~10 segundos extra por suite de tests se paga sola al evitar UN solo bug en producción. El costo de un incidente de producción promedio es $10,000-$50,000 según estimaciones de la industria.
 
 ---
 

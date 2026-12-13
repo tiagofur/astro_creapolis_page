@@ -35,7 +35,7 @@ Y esto es solo la punta del iceberg. Flame te permite dar rienda suelta a tu cre
 
 **1. Instala Flutter:**
 
-Si aún no lo has hecho, descarga e instala Flutter desde la página oficial: [https://flutter.dev/docs/get-started/install](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/docs/get-started/install). Sigue las instrucciones de instalación para tu sistema operativo.
+Si aún no lo has hecho, descarga e instala Flutter desde la página oficial: [https://flutter.dev/docs/get-started/install](https://flutter.dev/docs/get-started/install). Sigue las instrucciones de instalación para tu sistema operativo.
 
 **2. Configura un editor de código:**
 
@@ -265,7 +265,7 @@ En este código, se carga un tilemap llamado `tilemap.tmx` con tiles de 16x16 p�
 
 **Diseño del jugador:**
 
-Para este tutorial, utilizaremos un sprite sheet con diferentes animaciones para el jugador. Puedes descargar el sprite sheet que usaremos desde este enlace: [enlace al sprite sheet].
+Para este tutorial, utilizaremos un sprite sheet con diferentes animaciones para el jugador. Puedes usar el que prefieras; si no tienes uno, los packs gratuitos de [Kenney](https://kenney.nl/assets) (licencia CC0) son una excelente opción.
 
 Este sprite sheet incluye animaciones para:
 
@@ -555,7 +555,7 @@ Un juego no es un juego sin desafíos, y en nuestro juego de plataformas, esos d
 
 **Diseño del enemigo:**
 
-Al igual que con el jugador, utilizaremos un sprite para representar al enemigo. Puedes descargar el sprite que usaremos desde este enlace: [enlace al sprite del enemigo].
+Al igual que con el jugador, utilizaremos un sprite para representar al enemigo. Igual que antes, sirve cualquier sprite, por ejemplo uno de los packs gratuitos de [Kenney](https://kenney.nl/assets).
 
 **Movimiento del enemigo en línea recta:**
 
@@ -955,9 +955,8 @@ Para empezar a desarrollar juegos con Flame, necesitas:
 
 Puedes encontrar más información sobre Flame en los siguientes recursos:
 
-- **Documentación oficial:** [enlace a la documentación de Flame]
-- **Repositorio de GitHub:** [enlace al repositorio de GitHub de Flame]
-- **Comunidad de Discord:** [enlace a la comunidad de Discord de Flame]
+- **Documentación oficial:** [docs.flame-engine.org](https://docs.flame-engine.org/)
+- **Repositorio de GitHub:** [github.com/flame-engine/flame](https://github.com/flame-engine/flame)
 - **Tutoriales y ejemplos:** Puedes encontrar tutoriales y ejemplos de juegos con Flame en sitios web como YouTube, Medium y GitHub.
 
 **4. ¿Cómo puedo contribuir al desarrollo de Flame?**
@@ -1000,11 +999,10 @@ Recuerda que la comunidad de Flame está a tu disposición para apoyarte en tu c
 
 Para profundizar en el desarrollo de juegos con Flame y continuar aprendiendo, te recomendamos los siguientes recursos:
 
-- **Documentación oficial de Flame:** [https://docs.flame-engine.org/](https://www.google.com/url?sa=E&source=gmail&q=https://docs.flame-engine.org/)
-- **Repositorio de GitHub de Flame:** [https://github.com/flame-engine/flame](https://www.google.com/url?sa=E&source=gmail&q=https://github.com/flame-engine/flame)
-- **Ejemplos de juegos con Flame:** [https://examples.flame-engine.org/](https://www.google.com/url?sa=E&source=gmail&q=https://examples.flame-engine.org/)
+- **Documentación oficial de Flame:** [https://docs.flame-engine.org/](https://docs.flame-engine.org/)
+- **Repositorio de GitHub de Flame:** [https://github.com/flame-engine/flame](https://github.com/flame-engine/flame)
+- **Ejemplos de juegos con Flame:** [https://examples.flame-engine.org/](https://examples.flame-engine.org/)
 - **Tutoriales de Flame en YouTube:** Busca "Flame Engine tutorial" en YouTube para encontrar una gran variedad de tutoriales.
-- **Comunidad de Discord de Flame:** [se quitó una URL no válida]
 
 ## 14. Sugerencias de siguientes pasos
 

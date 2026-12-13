@@ -418,11 +418,11 @@ El futuro del diseño UI/UX en Flutter es prometedor, lleno de posibilidades y d
 
 ## Recursos adicionales:
 
-- Documentación oficial de Flutter: [https://docs.flutter.dev/](https://www.google.com/url?sa=E&source=gmail&q=https://docs.flutter.dev/)
-- Paquete `local_auth`: [https://pub.dev/packages/local\_auth](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/local_auth)
-- Paquete `arcore_flutter`: [se quitó una URL no válida]
-- Paquete `speech_to_text`: [https://pub.dev/packages/speech\_to\_text](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/speech_to_text)
-- Paquete `flutter_tts`: [https://pub.dev/packages/flutter\_tts](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/flutter_tts)
+- Documentación oficial de Flutter: [https://docs.flutter.dev/](https://docs.flutter.dev/)
+- Paquete `local_auth`: [https://pub.dev/packages/local\_auth](https://pub.dev/packages/local_auth)
+- Paquete `arcore_flutter_plugin`: [https://pub.dev/packages/arcore\_flutter\_plugin](https://pub.dev/packages/arcore_flutter_plugin)
+- Paquete `speech_to_text`: [https://pub.dev/packages/speech\_to\_text](https://pub.dev/packages/speech_to_text)
+- Paquete `flutter_tts`: [https://pub.dev/packages/flutter\_tts](https://pub.dev/packages/flutter_tts)
 - Artículo "The Latest UI/UX Design Trends for 2024": <https://blog.flutter.wtf/the-latest-ui-ux-design-trends-for-2024/>
 
 ## Sugerencias de siguientes pasos:

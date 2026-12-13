@@ -656,10 +656,9 @@ Recuerda que la clave para dominar cualquier lenguaje de programación es la pr�
 
 ### Recursos adicionales
 
-- Documentación oficial de Dart: [https://dart.dev/guides](https://www.google.com/url?sa=E&source=gmail&q=https://dart.dev/guides)
-- DartPad: [https://dartpad.dev/](https://www.google.com/url?sa=E&source=gmail&q=https://dartpad.dev/)
-- Pub.dev (repositorio de paquetes): [https://pub.dev/](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/)
-- Tutoriales de Dart en YouTube: buscar tutoriales de Dart en YouTube [se quitó una URL no válida]
+- Documentación oficial de Dart: [https://dart.dev/guides](https://dart.dev/guides)
+- DartPad: [https://dartpad.dev/](https://dartpad.dev/)
+- Pub.dev (repositorio de paquetes): [https://pub.dev/](https://pub.dev/)
 
 ### Invitación a la acción
 

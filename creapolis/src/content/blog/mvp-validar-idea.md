@@ -33,11 +33,11 @@ Esto pasa porque no validaste. Y el MVP existe para solves eso.
 
 **No es:**
 - Un producto incompleto
-- Algo to "probar suerte"
-- Lo mínimo que puedes hacer para	callarte a投资人
+- Algo para "probar suerte"
+- Lo mínimo que puedes hacer para conformar a los inversionistas
 
 **Es:**
-- Un experimentos diseñado
+- Un experimento diseñado
 - Algo que resuelve un problema específico
 - Suficiente para que alguien lo use y te dé feedback
 
@@ -46,17 +46,17 @@ Esto pasa porque no validaste. Y el MVP existe para solves eso.
 ### 1. Concierge MVP
 Haces el trabajo manualmente antes de automatizarlo.
 
-*Ejemplo:* Airbnb一开始 no tenía página web. Los founders tomaron fotos de departamentos y publicaron en Craigslist.
+*Ejemplo:* Airbnb al principio no tenía página web. Los founders tomaron fotos de departamentos y publicaron en Craigslist.
 
 ### 2. Wizard of Oz
 El usuario ve una interfaz funcional, pero detrás hay humanos haciendo el trabajo.
 
-*Ejemplo:* Zappos最开始 showed zapatos en su sitio, pero cuando alguien compraba, el founder iba a la tienda y compraba el zapato physically.
+*Ejemplo:* Zappos al principio mostraba zapatos en su sitio, pero cuando alguien compraba, el fundador iba a la tienda y compraba el zapato en persona.
 
 ### 3. Prototype MVP
 Landing page que describe el producto y captura emails de interesados.
 
-*Ejemplo:* Todos los "coming soon" que usan等待 list.
+*Ejemplo:* Todos los "coming soon" que usan lista de espera.
 
 ### 4. Feature MVP
 La app con las features just enough para resolver el problema core.

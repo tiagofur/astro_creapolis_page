@@ -471,7 +471,7 @@ Puedes crear animaciones de transición personalizadas utilizando `PageRouteBuil
 
 **5. ¿Dónde puedo encontrar más información sobre la navegación en Flutter?**
 
-Puedes encontrar más información en la documentación oficial de Flutter sobre navegación: [enlace a la documentación oficial de Flutter sobre navegación].
+Puedes encontrar más información en la [documentación oficial de Flutter sobre navegación](https://docs.flutter.dev/ui/navigation).
 
 ## Puntos Relevantes
 
@@ -491,10 +491,8 @@ Te invitamos a seguir explorando las posibilidades de la navegación en Flutter.
 
 ## Recursos adicionales
 
-- Documentación oficial de Flutter sobre navegación: [enlace a la documentación oficial de Flutter sobre navegación]
-- Ejemplos de código en GitHub: [enlace a un repositorio de GitHub con ejemplos de navegación en Flutter]
-- Artículo sobre animaciones de transición en Flutter: [enlace a un artículo sobre animaciones de transición en Flutter]
-- Tutorial sobre `Navigator` 2.0: [enlace a un tutorial sobre `Navigator` 2.0]
+- Documentación oficial de Flutter sobre navegación: [docs.flutter.dev/ui/navigation](https://docs.flutter.dev/ui/navigation)
+- Ejemplos de código en GitHub: [github.com/flutter/samples](https://github.com/flutter/samples)
 
 ## Sugerencias de siguientes pasos
 

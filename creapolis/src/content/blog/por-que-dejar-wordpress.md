@@ -10,7 +10,7 @@ draft: false
 
 # Por qué dejar de usar WordPress para tu sitio web
 
-WordPress推动了 la revolución del cms durante 15 años. Pero en 2025, hay mejores opciones para la mayoría de los casos.
+WordPress impulsó la revolución de los CMS durante 15 años. Pero en 2025, hay mejores opciones para la mayoría de los casos.
 
 ## El problema con WordPress
 
@@ -20,7 +20,7 @@ WordPress es el CMS más hackeado del mundo. Cada año miles de sitios son compr
 
 ### Rendimiento
 
-Un sitio WordPress típico carga cientos de запросos, usa base de datos para cada cosa, y el tiempo de carga refleja eso.
+Un sitio WordPress típico carga cientos de solicitudes, usa base de datos para cada cosa, y el tiempo de carga refleja eso.
 
 ### Mantenimiento
 
