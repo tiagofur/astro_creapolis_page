@@ -55,7 +55,7 @@ const langNames: Record<Lang, string> = {
   <nav class="nav" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
     <div class="nav-inner">
       {/* Logo */}
-      <a href={homeHref} class="nav-logo" aria-label="Creapolis home">
+      <a href={homeHref} class="nav-logo" aria-label={lang === 'en' ? 'Creapolis — home' : lang === 'pt' ? 'Creapolis — início' : 'Creapolis — inicio'}>
         <CubePyramid size={26} class="nav-cube" />
         <span class="nav-brand-name">Creapolis</span>
         <CmyDots size={4} class="nav-dots" />
@@ -408,10 +408,26 @@ const langNames: Record<Lang, string> = {
     font-size: 0.875rem;
     font-weight: var(--fw-medium);
     text-decoration: none;
+    white-space: nowrap;
     transition:
       background 0.2s,
       box-shadow 0.2s,
       transform 0.15s;
+  }
+
+  /* On narrow phones the CTA lives in the mobile menu (.mobile-cta). */
+  @media (max-width: 479px) {
+    .nav-cta {
+      display: none;
+    }
+  }
+
+  /* Tablet: keep the CTA next to the menu toggle instead of mid-bar. */
+  @media (min-width: 480px) and (max-width: 879px) {
+    .nav-cta {
+      margin-left: auto;
+      margin-right: 8px;
+    }
   }
 
   .nav-cta:hover {

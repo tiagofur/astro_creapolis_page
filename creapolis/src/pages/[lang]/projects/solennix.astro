@@ -1,0 +1,9 @@
+---
+import SolennixOverview from '../../../components/pages/SolennixOverview.astro';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }];
+}
+---
+
+<SolennixOverview lang="en" />

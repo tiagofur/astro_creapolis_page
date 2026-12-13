@@ -11,6 +11,7 @@ import {
 } from '../../i18n/data/privacy';
 import { getProduct } from '../../i18n/data/products';
 import type { Lang } from '../../i18n/ui';
+import { getLegalPath } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -19,7 +20,7 @@ interface Props {
 
 const { lang, slug } = Astro.props;
 const product = getProduct(slug);
-const appendix = getPrivacyAppendix(slug);
+const appendix = getPrivacyAppendix(slug, lang);
 const hasData = hasPrivacyAppendix(slug);
 
 const l10n = {
@@ -41,7 +42,7 @@ const l10n = {
     methods: 'Cómo eliminar',
     afterDeletion: 'Después de la eliminación',
     timeline: 'Plazo',
-    specificClaims: 'Claims verificables',
+    specificClaims: 'Afirmaciones verificables',
     exclusions: 'Qué NO hacemos',
     legalNote: 'Nota legal',
     account: 'Datos de cuenta',
@@ -232,7 +233,7 @@ const l10n = {
         : lang === 'pt'
           ? 'Consulte a '
           : 'See the '}
-      <a href={lang === 'es' ? '/privacidad' : lang === 'pt' ? '/privacidade' : '/privacy'}>
+      <a href={getLegalPath('privacy', lang)}>
         {lang === 'es' ? 'política de privacidad global' : lang === 'pt' ? 'política de privacidade global' : 'global privacy policy'}
       </a>
       {lang === 'es' ? ' para información completa.' : lang === 'pt' ? ' para informações completas.' : ' for complete information.'}

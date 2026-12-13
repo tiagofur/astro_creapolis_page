@@ -6,7 +6,7 @@
  */
 
 import type { Lang } from '../ui';
-import { getLocalizedPath } from '../utils';
+import { getLegalPath, getLocalizedPath, type LegalDoc } from '../utils';
 
 // ─── Types ──────────────────────────────────────────────────────
 
@@ -127,27 +127,29 @@ export interface LegalLink {
   href: string;
 }
 
+const legalLabels: Record<Lang, Record<LegalDoc, string>> = {
+  es: {
+    privacy: 'Privacidad',
+    terms: 'Términos',
+    deleteAccount: 'Eliminar cuenta',
+  },
+  en: {
+    privacy: 'Privacy Policy',
+    terms: 'Terms',
+    deleteAccount: 'Delete Account',
+  },
+  pt: {
+    privacy: 'Privacidade',
+    terms: 'Termos',
+    deleteAccount: 'Excluir conta',
+  },
+};
+
 export function getLegalLinks(lang: Lang): LegalLink[] {
-  if (lang === 'en') {
-    return [
-      { label: 'Privacy Policy', href: '/privacy-policy' },
-      { label: 'Terms', href: '/terms-of-use' },
-      { label: 'Delete Account', href: '/delete-account' },
-    ];
-  }
-  if (lang === 'pt') {
-    return [
-      { label: 'Política de Privacidade', href: '/privacy-policy' },
-      { label: 'Termos', href: '/terms-of-use' },
-      { label: 'Excluir conta', href: '/delete-account' },
-    ];
-  }
-  // ES
-  return [
-    { label: 'Privacidad', href: '/privacidad' },
-    { label: 'Términos', href: '/terminos' },
-    { label: 'Eliminar cuenta', href: '/eliminar-cuenta' },
-  ];
+  return (['privacy', 'terms', 'deleteAccount'] as const).map((doc) => ({
+    label: legalLabels[lang][doc],
+    href: getLegalPath(doc, lang),
+  }));
 }
 
 // ─── Social Links ───────────────────────────────────────────────

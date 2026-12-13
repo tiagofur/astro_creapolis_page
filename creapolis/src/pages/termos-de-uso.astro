@@ -1,0 +1,210 @@
+---
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Layout from '../layouts/Layout.astro';
+
+const lastUpdated = '22 de abril de 2026';
+---
+
+<Layout
+  lang="pt"
+  title="Termos de uso — Creapolis"
+  description="Termos e condições de uso do site e dos aplicativos móveis da Creapolis."
+>
+  <Nav lang="pt" />
+
+  <section class="legal-page">
+    <div class="legal-inner">
+      <div class="legal-head">
+        <p class="eyebrow" style="--accent-color: var(--c-magenta); margin-bottom: 14px;">Legal</p>
+        <h1>Termos de <span class="tone">uso</span></h1>
+        <p class="last-updated">Última atualização: {lastUpdated}</p>
+      </div>
+
+      <p class="intro">Estes termos regulam o uso do site <strong>creapolis.dev</strong> e de todos os aplicativos móveis publicados pela Creapolis (Solennix, Pikle, Películas e futuros apps). Ao usar qualquer um dos nossos produtos, você aceita estes termos. Se não concordar, por favor não os utilize.</p>
+
+      <h2>1. Aceitação</h2>
+      <p>Ao acessar o site, baixar ou usar qualquer um dos nossos apps, você aceita estes termos e o nosso <a href="/privacidade">Aviso de privacidade</a>. Se não concordar com algum deles, não use nossos produtos.</p>
+
+      <h2>2. Sobre a Creapolis</h2>
+      <p>
+        A Creapolis é um estúdio de desenvolvimento de software operado por <strong>Tiago David Furtado</strong>, com sede em Monterrey, Nuevo León, México.
+        O site tem fins informativos e comerciais. Os apps são produtos de software que oferecem funcionalidades específicas, conforme descrito em cada loja de aplicativos.
+      </p>
+
+      <h2>3. Contas de usuário</h2>
+      <p>Alguns dos nossos apps exigem que você crie uma conta. Ao fazer isso:</p>
+      <ul>
+        <li>Você deve fornecer informações verdadeiras e atualizadas.</li>
+        <li>Você é responsável por manter a confidencialidade das suas credenciais.</li>
+        <li>Você é responsável por toda atividade realizada com a sua conta.</li>
+        <li>Você deve nos avisar imediatamente em <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a> se detectar uso não autorizado.</li>
+      </ul>
+      <p>Você pode excluir sua conta a qualquer momento. Veja <a href="/excluir-conta">Excluir conta</a>.</p>
+
+      <h2>4. Assinaturas e pagamentos</h2>
+      <p>Alguns dos nossos apps oferecem planos de assinatura pagos. Os termos específicos:</p>
+      <ul>
+        <li><strong>Processamento de pagamentos:</strong> todas as transações são processadas pelo Google Play Billing ou pela Apple App Store (StoreKit). A Creapolis não armazena nem tem acesso aos dados completos do seu cartão de crédito.</li>
+        <li><strong>Planos:</strong> cada app descreve seus planos disponíveis (gratuito, Pro, Business etc.) com as funcionalidades incluídas. Os preços são exibidos claramente na loja correspondente antes da compra.</li>
+        <li><strong>Compras únicas:</strong> alguns apps são vendidos com um pagamento único em vez de uma assinatura. Esse pagamento é processado na loja correspondente e não se renova nem gera cobranças recorrentes.</li>
+        <li><strong>Renovação automática:</strong> as assinaturas são renovadas automaticamente ao fim de cada período (mensal ou anual), a menos que você as cancele antes da data de renovação.</li>
+        <li><strong>Teste gratuito:</strong> se oferecermos um teste gratuito, isso será indicado claramente antes da assinatura. Ao fim do teste, o plano selecionado é cobrado automaticamente, a menos que você cancele antes. Você não perde o acesso às funcionalidades gratuitas.</li>
+        <li><strong>Mudanças de preço:</strong> se alterarmos o preço de uma assinatura, avisaremos você com pelo menos 30 dias de antecedência. Você pode cancelar antes que o novo preço entre em vigor.</li>
+        <li><strong>Cancelamento:</strong> você pode cancelar sua assinatura a qualquer momento pela Google Play Store ou pela App Store. O cancelamento vale ao fim do período de faturamento atual — você mantém o acesso até lá.</li>
+        <li><strong>Reembolsos:</strong> os reembolsos seguem as políticas do Google Play ou da App Store. A Creapolis não processa reembolsos diretamente; você deve solicitá-los pela loja onde fez a compra.</li>
+      </ul>
+
+      <h2>5. Conteúdo do usuário</h2>
+      <p>O conteúdo que você cria nos nossos apps (eventos, tarefas, contatos, orçamentos, notas, fotos) é seu. A Creapolis não acessa o seu conteúdo, exceto para:</p>
+      <ul>
+        <li>Prestar o serviço solicitado (armazenamento, sincronização, processamento).</li>
+        <li>Atender a solicitações legais válidas.</li>
+        <li>Prevenir fraudes ou atividades ilícitas.</li>
+      </ul>
+      <p>Não usamos o seu conteúdo para fins publicitários nem para treinar modelos, e não o compartilhamos com terceiros.</p>
+
+      <h2>6. Uso aceitável</h2>
+      <p>Ao usar nossos produtos, você se compromete a:</p>
+      <ul>
+        <li>Não usar os apps para atividades ilegais, fraudulentas ou que prejudiquem terceiros.</li>
+        <li>Não tentar acessar sem autorização os nossos sistemas ou as contas de outros usuários.</li>
+        <li>Não fazer engenharia reversa, descompilar ou modificar o código dos nossos apps.</li>
+        <li>Não usar automação (bots, scraping) para interagir com os nossos serviços.</li>
+        <li>Não enviar conteúdo malicioso, vírus ou código nocivo.</li>
+      </ul>
+      <p>O descumprimento pode resultar na suspensão ou no encerramento da sua conta, sem reembolso.</p>
+
+      <h2>7. Propriedade intelectual</h2>
+      <p>Todo o conteúdo do site — textos, imagens, código, logotipo, design e artigos do blog — é propriedade da Creapolis e/ou de Tiago David Furtado, protegido pela legislação mexicana e internacional.</p>
+      <p>O software dos nossos apps, seu design, ícones, marcas e elementos visuais são propriedade da Creapolis. Sua licença de uso é pessoal, não exclusiva e revogável.</p>
+      <p>Você pode compartilhar links para o conteúdo do site com atribuição. Não pode reproduzi-lo integralmente sem autorização por escrito, nem usar a nossa marca nos seus produtos.</p>
+
+      <h2>8. Serviços de consultoria (site)</h2>
+      <p>Os serviços descritos em creapolis.dev (desenvolvimento de apps, web e desktop, consultoria de IA) têm caráter informativo. Os termos específicos de cada projeto são definidos em um <strong>contrato separado</strong>, assinado antes do início do trabalho. Nenhum conteúdo do site constitui uma oferta vinculante.</p>
+
+      <h2>9. Formulário de contato (site)</h2>
+      <p>Ao enviar um formulário ou mensagem pelo site:</p>
+      <ul>
+        <li>Você aceita o tratamento dos seus dados conforme o <a href="/privacidade">Aviso de privacidade</a>.</li>
+        <li>Você se compromete a fornecer informações verdadeiras.</li>
+        <li>Você entende que receber uma resposta não implica obrigação de contratar.</li>
+      </ul>
+
+      <h2>10. Conteúdo do blog</h2>
+      <p>Os artigos do blog são opinião técnica baseada em experiência real. Não constituem assessoria profissional, jurídica ou financeira, nem garantem resultados específicos.</p>
+
+      <h2>11. Disponibilidade do serviço</h2>
+      <p>
+        Nos esforçamos para manter nossos produtos disponíveis e funcionando corretamente. No entanto:
+      </p>
+      <ul>
+        <li>Não garantimos disponibilidade ininterrupta. Podemos realizar manutenções programadas, que avisaremos sempre que possível.</li>
+        <li>As funcionalidades podem mudar, ser adicionadas ou removidas com atualizações do app.</li>
+        <li>Algumas funções exigem conexão com a internet. Sem conexão, alguns recursos podem não estar disponíveis.</li>
+      </ul>
+
+      <h2>12. Limitação de responsabilidade</h2>
+      <p>
+        Nossos produtos são fornecidos "no estado em que se encontram", sem garantias de disponibilidade ininterrupta, exatidão absoluta ou ausência de erros. Na máxima extensão permitida por lei:
+      </p>
+      <ul>
+        <li>A Creapolis não será responsável por danos indiretos, incidentais ou consequentes, nem por perdas de dados decorrentes do uso ou da impossibilidade de uso dos nossos produtos.</li>
+        <li>A responsabilidade total da Creapolis perante você não excederá o valor que você pagou nos últimos 12 meses pelo serviço específico em questão.</li>
+      </ul>
+      <p>Esta limitação se aplica ao USO DO SITE E DOS APPS. Os projetos de consultoria contratados têm seu próprio regime de responsabilidade, definido no contrato específico.</p>
+
+      <h2>13. Suspensão e encerramento</h2>
+      <p>Podemos suspender ou encerrar a sua conta se:</p>
+      <ul>
+        <li>Você descumprir estes termos de uso.</li>
+        <li>Você realizar atividades fraudulentas ou ilegais.</li>
+        <li>Você não usar a conta por mais de 24 meses consecutivos (inatividade).</li>
+      </ul>
+      <p>Em caso de encerramento por descumprimento, não há reembolso. Em caso de inatividade, avisaremos você por e-mail antes da exclusão.</p>
+
+      <h2>14. Links para terceiros</h2>
+      <p>Nossos produtos contêm links para plataformas externas (lojas de apps, GitHub, ferramentas mencionadas no blog). Não somos responsáveis pelos termos ou políticas delas.</p>
+
+      <h2>15. Alterações</h2>
+      <p>Estes termos podem ser alterados a qualquer momento. A versão vigente é sempre a publicada nesta página. Mudanças significativas serão comunicadas pelo app ou por e-mail. O uso continuado após uma alteração implica aceitação.</p>
+
+      <h2>16. Legislação aplicável e foro</h2>
+      <p>
+        Estes termos são regidos pelas leis dos <strong>Estados Unidos Mexicanos</strong>. Controvérsias: tribunais competentes de <strong>Monterrey, Nuevo León</strong>. Para usuários na União Europeia ou na Califórnia, aplicam-se as proteções locais correspondentes, sem prejuízo desta cláusula.
+      </p>
+
+      <h2>17. Contato</h2>
+      <p>Para dúvidas sobre estes termos: <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a>.</p>
+      <ul>
+        <li><strong>Aviso de privacidade:</strong> <a href="/privacidade">creapolis.dev/privacidade</a></li>
+        <li><strong>Excluir conta:</strong> <a href="/excluir-conta">creapolis.dev/excluir-conta</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Footer lang="pt" />
+</Layout>
+
+<style>
+  .legal-page {
+    padding: 140px var(--gutter) 100px;
+    background: var(--paper);
+    min-height: 80vh;
+  }
+  .legal-inner {
+    max-width: min(72ch, 100%);
+    margin: 0 auto;
+  }
+  .legal-head { margin-bottom: 48px; }
+  .legal-head h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    font-weight: var(--fw-semibold);
+    color: var(--ink); margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .legal-head h1 .tone {
+    color: var(--ink-4);
+  }
+  .last-updated {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--ink-4); text-transform: uppercase; letter-spacing: var(--ls-mono);
+    margin: 0;
+  }
+
+  .legal-page p.intro {
+    font-size: 1.05rem; line-height: 1.65;
+    color: var(--ink-2);
+    padding: 20px 24px;
+    background: var(--chalk);
+    border-left: 3px solid var(--c-magenta);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    margin: 0 0 40px;
+  }
+  .legal-page h2 {
+    font-size: 1.4rem; line-height: 1.25;
+    font-weight: var(--fw-semibold); letter-spacing: -0.02em;
+    margin: 44px 0 14px;
+    color: var(--ink);
+    padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .legal-page p, .legal-page li {
+    font-size: 1rem; line-height: 1.7;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+  }
+  .legal-page ul {
+    padding-left: 24px; margin-bottom: 18px;
+  }
+  .legal-page ul li { margin-bottom: 10px; }
+  .legal-page strong { color: var(--ink); font-weight: var(--fw-semibold); }
+  .legal-page a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-thickness 0.15s;
+  }
+  .legal-page a:hover { text-decoration-thickness: 2px; }
+</style>

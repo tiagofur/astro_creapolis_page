@@ -1,5 +1,5 @@
 export interface AgentActionCard {
-  type: 'calendar_slots' | 'lead_captured' | 'handoff';
+  type: 'calendar_slots' | 'booking_link' | 'lead_captured' | 'handoff';
   slots?: Array<{ iso: string; label: string; time: string }>;
   bookingUrl?: string;
   summary?: string;
@@ -45,8 +45,8 @@ export const defaultAgentConfig: AgentConnectorConfig = {
 const AGENT_TIMEOUT_MS = 45_000;
 
 /**
- * Sends a message to the agent webhook or returns an interactive fallback simulation
- * with calendar slot options and CRM sync simulation.
+ * Sends a message to the agent webhook. If it is unreachable, answers locally
+ * with static information and a link to the real booking calendar.
  */
 export async function sendAgentMessage(
   payload: AgentSessionPayload,
@@ -136,35 +136,19 @@ export async function sendAgentMessage(
     fallbackMsg.includes('schedule') ||
     fallbackMsg.includes('reuni')
   ) {
-    const slots = [
-      {
-        iso: '2026-10-26T15:00:00Z',
-        label: isEn ? 'Mon Oct 26' : 'Lun 26 Oct',
-        time: '10:00 AM CST',
-      },
-      {
-        iso: '2026-10-27T16:30:00Z',
-        label: isEn ? 'Tue Oct 27' : 'Mar 27 Oct',
-        time: '11:30 AM CST',
-      },
-      {
-        iso: '2026-10-28T18:00:00Z',
-        label: isEn ? 'Wed Oct 28' : 'Mié 28 Oct',
-        time: '01:00 PM CST',
-      },
-    ];
+    // Without the live agent we cannot see Tiago's real availability, so we
+    // never invent time slots: we hand the visitor the real booking calendar.
     return {
       id: `agent-${Date.now()}`,
       role: 'assistant',
       content: isEn
-        ? 'Great! I checked real-time availability on Tiago’s calendar. Select a slot below to confirm your discovery call instantly, or leave your email to sync:'
+        ? 'You can book a 30-minute discovery call directly on Tiago’s calendar — pick whatever time suits you best:'
         : isPt
-          ? 'Excelente! Verifiquei a disponibilidade em tempo real no calendário do Tiago. Escolha um horário abaixo para confirmar sua chamada ou deixe seu email:'
-          : '¡Excelente! He consultado la disponibilidad en tiempo real en el calendario de Tiago. Elige un horario para agendar tu llamada de diagnóstico (o compárteme tu email):',
+          ? 'Você pode agendar uma chamada de diagnóstico de 30 minutos direto na agenda do Tiago — escolha o horário que for melhor para você:'
+          : 'Puedes agendar una llamada de diagnóstico de 30 minutos directamente en el calendario de Tiago — elige el horario que mejor te quede:',
       timestamp: new Date().toISOString(),
       actionCard: {
-        type: 'calendar_slots',
-        slots,
+        type: 'booking_link',
         bookingUrl: config.calendarBookingUrl,
       },
     };
@@ -173,7 +157,11 @@ export async function sendAgentMessage(
   if (
     fallbackMsg.includes('precio') ||
     fallbackMsg.includes('cost') ||
+    fallbackMsg.includes('price') ||
     fallbackMsg.includes('cuanto') ||
+    fallbackMsg.includes('cuánto') ||
+    fallbackMsg.includes('quanto') ||
+    fallbackMsg.includes('custo') ||
     fallbackMsg.includes('preço')
   ) {
     return {

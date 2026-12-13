@@ -106,6 +106,9 @@ const criticalRoutes = [
   { path: 'privacy-policy/index.html', name: 'Privacy Policy (EN)' },
   { path: 'eliminar-cuenta/index.html', name: 'Delete Account (ES)' },
   { path: 'delete-account/index.html', name: 'Delete Account (EN)' },
+  { path: 'termos-de-uso/index.html', name: 'Terms (PT)' },
+  { path: 'privacidade/index.html', name: 'Privacy (PT)' },
+  { path: 'excluir-conta/index.html', name: 'Delete Account (PT)' },
   // 404
   { path: 'es/404/index.html', name: 'ES 404' },
   { path: 'en/404/index.html', name: 'EN 404' },

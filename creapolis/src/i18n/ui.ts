@@ -1672,7 +1672,75 @@ export const ui = {
     'blog.cat.building': 'Building Creapolis',
     'blog.featured.badge': 'Artigo destaque',
     'blog.spanish.notice': 'Este conteúdo está em espanhol',
+    // Contact form (complemento)
+    'contact.cta.email.hint': 'ou escreva para',
+    'contact.cta.sent': 'Enviado — respondo em breve',
+    'contact.form.company': 'Empresa',
+    'contact.form.company.placeholder': 'Nome da sua empresa',
+    'contact.form.company.optional': '· opcional',
+    'contact.form.type.design': 'Design / UI',
+    'contact.form.type.unknown': 'Ainda não sei',
+    'contact.form.budget': 'Orçamento aproximado',
+    'contact.form.budget.under': '< $10k',
+    'contact.form.budget.mid': '$10–25k',
+    'contact.form.budget.high': '$25–50k',
+    'contact.form.budget.higher': '$50–100k',
+    'contact.form.budget.top': '$100k+',
+    'contact.form.budget.unknown': 'Ainda não sei',
+    'contact.form.message.placeholder':
+      'Duas linhas bastam: o que você quer construir, para quem e qualquer data importante.',
+
+    // FAQ
+    'faq.title': 'O que costumam nos perguntar',
+    'faq.title.serif': 'antes',
+    'faq.q1': 'Quanto custa desenvolver um app?',
+    'faq.a1':
+      'Depende do escopo. Um app simples começa em $5–10k USD; uma plataforma complexa pode ir de $25k a $100k+. Depois da fase de descoberta, te passo um orçamento fechado com datas.',
+    'faq.q2': 'Quanto tempo leva?',
+    'faq.a2':
+      '4–8 semanas para um app simples; 3–6 meses para projetos grandes. Faço demos toda sexta-feira, assim você sabe exatamente em que ponto estamos.',
+    'faq.q3': 'Vocês oferecem suporte depois do lançamento?',
+    'faq.a3':
+      'Sim. Os primeiros 30 dias após o lançamento ficam por minha conta, sem custo. Depois, você pode contratar um retainer mensal ou pagar por hora — você decide.',
+    'faq.q4': 'Vocês trabalham com código existente?',
+    'faq.a4':
+      'Sim. Faço auditorias técnicas, refatorações e continuidade de projetos. Primeiro avalio o código atual para você saber o que vale manter e o que substituir.',
+    'faq.q5': 'Vocês assinam NDA?',
+    'faq.a5':
+      'Sem problema. Tenho um modelo padrão mútuo, ou posso assinar o seu. Você me envia por e-mail e devolvo assinado no mesmo dia.',
+
+    'legal.eyebrow': 'Legal',
+
+    // 404
+    'notfound.title.p1': 'Não tem nada aqui.',
+    'notfound.title.serif': 'Ainda',
+    'notfound.lead':
+      'A URL que você pediu não existe, ou mudamos algo de lugar e esquecemos de deixar sinalização. O certo é que você não quer ficar olhando para este 404 — aqui vão três caminhos.',
+    'notfound.opt1.title': 'Para o início',
+    'notfound.opt1.desc': 'Ver apps, serviços, blog e todo o resto.',
+    'notfound.opt1.cta': 'Ir para o início',
+    'notfound.opt2.title': 'Notas de oficina',
+    'notfound.opt2.desc': 'O que aprendo construindo apps reais.',
+    'notfound.opt2.cta': 'Ver o blog',
+    'notfound.opt3.title': 'Me conta o que aconteceu',
+    'notfound.opt3.desc':
+      'Se você chegou aqui por um link quebrado, me avisa que eu corrijo.',
+    'notfound.opt3.cta': 'Escrever',
+
+    // Solennix
+    'solennix.hero.chip1': 'Em produção',
+    'solennix.hero.chip2': 'Pela Creapolis',
+    'solennix.pricing.free': 'Grátis',
+    'solennix.pricing.pro': 'Pro',
+    'solennix.pricing.business': 'Business',
+    'solennix.pricing.custom': 'Custom',
   },
 } as const;
 
 export type UIKey = keyof (typeof ui)[typeof defaultLang];
+
+// Garantía en tiempo de compilación: cada idioma debe tener TODAS las claves
+// del español. Si falta alguna, `astro check` / `tsc` falla con su nombre.
+type MissingKeys<L extends Lang> = Exclude<UIKey, keyof (typeof ui)[L]>;
+type AssertNone<T extends never> = T;
+export type UICompleteness = AssertNone<MissingKeys<'en'> | MissingKeys<'pt'>>;

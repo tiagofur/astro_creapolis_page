@@ -26,8 +26,33 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const description = getPostDescription(post);
 
+const shareLabels = {
+  es: {
+    toc: 'Tabla de contenido',
+    tags: 'Etiquetas',
+    share: 'Compartir',
+    copy: 'Copiar enlace',
+    copied: '¡Enlace copiado!',
+  },
+  en: {
+    toc: 'Table of contents',
+    tags: 'Tags',
+    share: 'Share',
+    copy: 'Copy link',
+    copied: 'Link copied!',
+  },
+  pt: {
+    toc: 'Sumário',
+    tags: 'Tags',
+    share: 'Compartilhar',
+    copy: 'Copiar link',
+    copied: 'Link copiado!',
+  },
+}[lang];
+
+const dateLocale = lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-MX';
 function formatDate(date: Date) {
-  return new Intl.DateTimeFormat('es-MX', {
+  return new Intl.DateTimeFormat(dateLocale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -235,14 +260,14 @@ const ctaService = t(`blog.cta.${ctaSlug}.service` as any);
           <!-- TOC card -->
           <div class="sidebar-card sidebar-card--toc" id="toc-sidebar">
             <h4 class="sidebar-title">{t('blog.toc.title')}</h4>
-            <nav class="toc-nav" aria-label="Tabla de contenido">
+            <nav class="toc-nav" aria-label={shareLabels.toc}>
               <ol class="toc-list" id="toc-list"></ol>
             </nav>
           </div>
 
           <!-- Tags card -->
           <div class="sidebar-card">
-            <h4 class="sidebar-title">Tags</h4>
+            <h4 class="sidebar-title">{shareLabels.tags}</h4>
             <div class="sidebar-tags">
               {post.data.tags.map((tag) => {
                 const style = tagColors[tag] || { bg: 'var(--chalk)', color: 'var(--ink-3)', icon: '📌' };
@@ -297,13 +322,13 @@ const ctaService = t(`blog.cta.${ctaSlug}.service` as any);
           </a>
           <div class="footer-share">
             <span class="footer-label">{t('blog.sidebar.share')}</span>
-            <button type="button" class="share-btn share-btn--native" id="share-native" title="Share">
+            <button type="button" class="share-btn share-btn--native" id="share-native" title={shareLabels.share} aria-label={shareLabels.share}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
             <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" class="share-btn" title="Twitter">𝕏</a>
             <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" class="share-btn" title="LinkedIn">in</a>
             <a href={`https://wa.me/?text=${encodeURIComponent(post.data.title + ' ' + shareUrl)}`} target="_blank" rel="noopener" class="share-btn" title="WhatsApp">💬</a>
-            <button type="button" class="share-btn share-btn--copy" id="share-copy" title="Copy link" data-url={shareUrl}>
+            <button type="button" class="share-btn share-btn--copy" id="share-copy" title={shareLabels.copy} aria-label={shareLabels.copy} data-label-copy={shareLabels.copy} data-label-copied={shareLabels.copied} data-url={shareUrl}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
@@ -376,25 +401,20 @@ const ctaService = t(`blog.cta.${ctaSlug}.service` as any);
     // Copy link button
     const copyBtn = document.getElementById('share-copy');
     if (copyBtn) {
+      const labelCopy = copyBtn.dataset.labelCopy || copyBtn.title;
+      const labelCopied = copyBtn.dataset.labelCopied || labelCopy;
       copyBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(shareUrl);
           copyBtn.classList.add('copied');
-          copyBtn.title = 'Copied!';
+          copyBtn.title = labelCopied;
           setTimeout(() => {
             copyBtn.classList.remove('copied');
-            copyBtn.title = 'Copy link';
+            copyBtn.title = labelCopy;
           }, 2000);
         } catch {
-          // Fallback: select text
-          const input = document.createElement('input');
-          input.value = shareUrl;
-          document.body.appendChild(input);
-          input.select();
-          document.execCommand('copy');
-          document.body.removeChild(input);
-          copyBtn.classList.add('copied');
-          setTimeout(() => copyBtn.classList.remove('copied'), 2000);
+          // Clipboard API unavailable (e.g. permissions): let the reader copy it.
+          window.prompt(labelCopy, shareUrl);
         }
       });
     }

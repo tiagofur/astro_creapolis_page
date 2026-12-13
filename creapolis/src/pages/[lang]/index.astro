@@ -163,7 +163,7 @@ const ownApps = [
   {
     slug: 'peliculas',
     num: '03',
-    name: lang === 'es' ? 'Películas' : 'Movies',
+    name: 'Películas',
     category:
       lang === 'es'
         ? 'Catálogo & Entretenimiento'
@@ -492,7 +492,7 @@ const heroCta2 =
     <!-- ═══════════════════════════════════════════════════════════════
          2. CAPABILITIES — discrete hairline rows (what we build)
          ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-tight" aria-label={lang === 'es' ? 'Qué construimos' : 'What we build'}>
+    <section class="section-tight" aria-label={lang === 'es' ? 'Qué construimos' : lang === 'pt' ? 'O que construímos' : 'What we build'}>
       <div class="wrap">
         <div class="cap-rows reveal">
           {capabilities.map((cap, i) => (
@@ -551,7 +551,7 @@ const heroCta2 =
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" style="--accent-color: var(--c-cyan);">
-            {lang === 'es' ? 'Servicios' : 'Services'}
+            {lang === 'es' ? 'Servicios' : lang === 'pt' ? 'Serviços' : 'Services'}
           </p>
           <h2 class="section-title">
             {lang === 'es' && <>Cómo podemos trabajar <span class="tone">juntos.</span></>}
@@ -559,7 +559,7 @@ const heroCta2 =
             {lang === 'pt' && <>Como podemos trabalhar <span class="tone">juntos.</span></>}
           </h2>
           <a href={getLocalizedPath(lang, '/servicios')} class="head-link">
-            {lang === 'es' ? 'Servicios completos y precios →' : 'Full services & pricing →'}
+            {lang === 'es' ? 'Servicios completos y precios →' : lang === 'pt' ? 'Serviços completos e preços →' : 'Full services & pricing →'}
           </a>
         </div>
 
@@ -578,7 +578,7 @@ const heroCta2 =
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
               <span class="service-more">
-                {lang === 'es' ? 'Entregables y alcance →' : 'Deliverables & scope →'}
+                {lang === 'es' ? 'Entregables y alcance →' : lang === 'pt' ? 'Entregáveis e escopo →' : 'Deliverables & scope →'}
               </span>
             </a>
           ))}
@@ -609,7 +609,7 @@ const heroCta2 =
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" style="--accent-color: var(--c-magenta);">
-            {lang === 'es' ? 'Proyectos propios' : 'Our own products'}
+            {lang === 'es' ? 'Proyectos propios' : lang === 'pt' ? 'Projetos próprios' : 'Our own products'}
           </p>
           <h2 class="section-title">
             {lang === 'es' && <>Software real, publicado <span class="tone">y en producción.</span></>}
@@ -617,7 +617,7 @@ const heroCta2 =
             {lang === 'pt' && <>Software real, publicado <span class="tone">e em produção.</span></>}
           </h2>
           <a href={getLocalizedPath(lang, '/proyectos')} class="head-link">
-            {lang === 'es' ? 'Ver portafolio →' : 'View portfolio →'}
+            {lang === 'es' ? 'Ver portafolio →' : lang === 'pt' ? 'Ver portfólio →' : 'View portfolio →'}
           </a>
         </div>
 
@@ -654,7 +654,7 @@ const heroCta2 =
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" style="--accent-color: var(--c-yellow);">
-            {lang === 'es' ? 'Proceso' : 'Process'}
+            {lang === 'es' ? 'Proceso' : lang === 'pt' ? 'Processo' : 'Process'}
           </p>
           <h2 class="section-title">
             {lang === 'es' && <>Un proceso simple, <span class="tone">de principio a fin.</span></>}
@@ -778,7 +778,7 @@ const heroCta2 =
           </p>
           <div class="cta-actions">
             <a href={getLocalizedPath(lang, '/contacto')} class="cta-btn-primary" data-track-event="start_project_click">
-              {lang === 'es' ? 'Ir a Contacto' : 'Contact us'}
+              {lang === 'es' ? 'Ir a Contacto' : lang === 'pt' ? 'Fale conosco' : 'Contact us'}
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </a>
             <a href="mailto:hola@creapolis.dev" class="cta-btn-email">hola@creapolis.dev</a>

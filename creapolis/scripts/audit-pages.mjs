@@ -464,11 +464,15 @@ const specialPages = [
   'dist/es/404/index.html',
   'dist/en/404/index.html',
   'dist/pt/404/index.html',
+  'dist/privacidad/index.html',
   'dist/privacy-policy/index.html',
   'dist/terminos/index.html',
   'dist/terms-of-use/index.html',
   'dist/eliminar-cuenta/index.html',
   'dist/delete-account/index.html',
+  'dist/privacidade/index.html',
+  'dist/termos-de-uso/index.html',
+  'dist/excluir-conta/index.html',
 ];
 
 for (const f of specialPages) {

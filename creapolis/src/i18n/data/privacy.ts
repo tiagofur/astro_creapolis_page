@@ -11,6 +11,10 @@
  *   - Empty appendices = product has no unique data practices beyond the global policy.
  */
 
+import type { Lang } from '../ui';
+import { privacyAppendicesEn } from './privacy-en';
+import { privacyAppendicesPt } from './privacy-pt';
+
 export interface DataCategory {
   /** What data is collected. */
   collected: string[];
@@ -407,20 +411,32 @@ const sgAppendix: PrivacyAppendix = {
 
 // ─── Database ───────────────────────────────────────────────────
 
-export const privacyAppendices: Record<string, PrivacyAppendix> = {
+const privacyAppendicesEs: Record<string, PrivacyAppendix> = {
   solennix: solennixAppendix,
   pepinillo: pepinilloAppendix,
   peliculas: peliculasAppendix,
   'subscription-guardian': sgAppendix,
 };
 
-/** Get privacy appendix for a product. */
-export function getPrivacyAppendix(slug: string): PrivacyAppendix | undefined {
-  return privacyAppendices[slug];
+export const privacyAppendices: Record<
+  Lang,
+  Record<string, PrivacyAppendix>
+> = {
+  es: privacyAppendicesEs,
+  en: privacyAppendicesEn,
+  pt: privacyAppendicesPt,
+};
+
+/** Get the privacy appendix for a product in the given language. */
+export function getPrivacyAppendix(
+  slug: string,
+  lang: Lang,
+): PrivacyAppendix | undefined {
+  return privacyAppendices[lang][slug];
 }
 
 /** Check if a product has a privacy appendix. */
 export function hasPrivacyAppendix(slug: string): boolean {
-  const appendix = privacyAppendices[slug];
+  const appendix = privacyAppendicesEs[slug];
   return !!appendix && appendix.hasAppendix;
 }

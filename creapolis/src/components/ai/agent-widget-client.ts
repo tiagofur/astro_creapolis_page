@@ -8,6 +8,33 @@ import {
   sendAgentMessage,
 } from '../../lib/ai-agent/connector';
 
+const strings = {
+  es: {
+    slotsTitle: 'Horarios disponibles:',
+    fullCalendar: 'O abre el calendario completo de Tiago →',
+    bookNow: 'Abrir el calendario de Tiago →',
+    slotChosen: (slot: string) =>
+      `He seleccionado el horario: ${slot}. Por favor confirma mi llamada.`,
+    typing: 'El agente está escribiendo',
+  },
+  en: {
+    slotsTitle: 'Available times:',
+    fullCalendar: 'Or open Tiago’s full calendar →',
+    bookNow: 'Open Tiago’s calendar →',
+    slotChosen: (slot: string) =>
+      `I picked this time: ${slot}. Please confirm my call.`,
+    typing: 'The agent is typing',
+  },
+  pt: {
+    slotsTitle: 'Horários disponíveis:',
+    fullCalendar: 'Ou abra o calendário completo do Tiago →',
+    bookNow: 'Abrir a agenda do Tiago →',
+    slotChosen: (slot: string) =>
+      `Escolhi o horário: ${slot}. Por favor, confirme minha chamada.`,
+    typing: 'O agente está digitando',
+  },
+};
+
 function initAgentWidgets() {
   const widgets = document.querySelectorAll<HTMLElement>(
     '[data-agent-widget]:not([data-agent-init])',
@@ -18,6 +45,7 @@ function initAgentWidgets() {
       | 'es'
       | 'en'
       | 'pt';
+    const l10n = strings[lang] ?? strings.es;
     const toggleBtn = widget.querySelector('[data-agent-toggle]');
     const closeBtn = widget.querySelector('[data-agent-close]');
     const form = widget.querySelector<HTMLFormElement>('[data-agent-form]');
@@ -111,18 +139,24 @@ function initAgentWidgets() {
         const slotsHtml = actionCard.slots
           .map(
             (s: any) => `
-          <button type="button" class="slot-btn" data-slot-iso="${s.iso}">
-            <span>${s.label}</span>
-            <span>${s.time}</span>
+          <button type="button" class="slot-btn" data-slot-iso="${escapeHtml(String(s.iso))}">
+            <span>${escapeHtml(String(s.label))}</span>
+            <span>${escapeHtml(String(s.time))}</span>
           </button>
         `,
           )
           .join('');
         cardHtml = `
           <div class="agent-action-card">
-            <strong style="font-size:0.75rem; color:#18181b;">Horarios disponibles en tiempo real:</strong>
+            <strong style="font-size:0.75rem; color:#18181b;">${l10n.slotsTitle}</strong>
             <div class="agent-slots-grid">${slotsHtml}</div>
-            ${actionCard.bookingUrl ? `<a href="${actionCard.bookingUrl}" target="_blank" rel="noopener" class="action-calendar-link">O abre el calendario completo de Tiago →</a>` : ''}
+            ${actionCard.bookingUrl ? `<a href="${escapeHtml(actionCard.bookingUrl)}" target="_blank" rel="noopener" class="action-calendar-link">${l10n.fullCalendar}</a>` : ''}
+          </div>
+        `;
+      } else if (actionCard?.type === 'booking_link' && actionCard.bookingUrl) {
+        cardHtml = `
+          <div class="agent-action-card">
+            <a href="${escapeHtml(actionCard.bookingUrl)}" target="_blank" rel="noopener" class="action-calendar-link">${l10n.bookNow}</a>
           </div>
         `;
       }
@@ -141,9 +175,7 @@ function initAgentWidgets() {
       slotButtons.forEach((sBtn) => {
         sBtn.addEventListener('click', () => {
           const slotIso = sBtn.getAttribute('data-slot-iso') || '';
-          submitMessage(
-            `He seleccionado el horario: ${slotIso}. Por favor confirma mi llamada.`,
-          );
+          submitMessage(l10n.slotChosen(slotIso));
         });
       });
     }
@@ -154,7 +186,7 @@ function initAgentWidgets() {
       const typingDiv = document.createElement('div');
       typingDiv.className = 'agent-msg assistant typing';
       typingDiv.setAttribute('role', 'status');
-      typingDiv.setAttribute('aria-label', 'El agente está escribiendo');
+      typingDiv.setAttribute('aria-label', l10n.typing);
       typingDiv.innerHTML = `
         <div class="msg-bubble">
           <span class="typing-dot"></span>

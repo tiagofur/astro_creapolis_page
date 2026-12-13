@@ -21,7 +21,43 @@ for (const [canonical, translations] of Object.entries(slugMap)) {
   }
 }
 
+/**
+ * Legal pages live at the site root (no /es|/en|/pt prefix) because their
+ * URLs are registered in the App Store / Google Play listings. Each document
+ * has one URL per language.
+ */
+export type LegalDoc = 'privacy' | 'terms' | 'deleteAccount';
+
+export const legalPaths: Record<LegalDoc, Record<Lang, string>> = {
+  privacy: { es: '/privacidad', en: '/privacy-policy', pt: '/privacidade' },
+  terms: { es: '/terminos', en: '/terms-of-use', pt: '/termos-de-uso' },
+  deleteAccount: {
+    es: '/eliminar-cuenta',
+    en: '/delete-account',
+    pt: '/excluir-conta',
+  },
+};
+
+export function getLegalPath(doc: LegalDoc, lang: Lang): string {
+  return legalPaths[doc][lang];
+}
+
+/** Finds the legal document (and its language) served at `pathname`. */
+function matchLegalPath(
+  pathname: string,
+): { doc: LegalDoc; lang: Lang } | undefined {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  for (const [doc, byLang] of Object.entries(legalPaths)) {
+    for (const [lang, path] of Object.entries(byLang)) {
+      if (path === clean) return { doc: doc as LegalDoc, lang: lang as Lang };
+    }
+  }
+  return undefined;
+}
+
 export function getLangFromUrl(url: URL): Lang {
+  const legal = matchLegalPath(url.pathname);
+  if (legal) return legal.lang;
   const [, lang] = url.pathname.split('/');
   if (lang in ui) return lang as Lang;
   return defaultLang;
@@ -78,6 +114,13 @@ export function getLocalizedPath(lang: Lang, path: string): string {
  * Translates slugs between languages.
  */
 export function getAlternateLink(url: URL): { lang: Lang; href: string }[] {
+  const legal = matchLegalPath(url.pathname);
+  if (legal) {
+    return (Object.keys(ui) as Lang[]).map((lang) => ({
+      lang,
+      href: legalPaths[legal.doc][lang],
+    }));
+  }
   const currentLang = getLangFromUrl(url);
   const segments = url.pathname.split('/').filter(Boolean).slice(1); // remove lang prefix
 

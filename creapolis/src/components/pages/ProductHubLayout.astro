@@ -90,7 +90,7 @@ const fullTitle =
   (pageLabel
     ? `${pageLabel} — ${product.name}`
     : `${product.name} — Creapolis`);
-const fullDescription = description || product.seo.description;
+const fullDescription = description || product.seo.description[lang];
 const fullOgImage = ogImage || product.seo.ogImage;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const htmlLang = lang === 'en' ? 'en' : lang === 'pt' ? 'pt' : 'es';
@@ -184,7 +184,7 @@ const visibleItems = sidebarItems.filter((item) => item.available);
 
     <div class="hub-shell" style={`--hub-accent: ${resolvedAccent.css}; --hub-accent-soft: ${resolvedAccent.soft}; --hub-accent-3: ${resolvedAccent.deep};`}>
       <!-- Sidebar -->
-      <aside class="hub-sidebar" aria-label="Product navigation">
+      <aside class="hub-sidebar" aria-label={lang === 'en' ? 'Product navigation' : lang === 'pt' ? 'Navegação do produto' : 'Navegación del producto'}>
         <div class="hub-sidebar-inner">
           <a href={getLocalizedPath(lang, `/proyectos/${slug}`)} class="hub-product-link">
             <span class="hub-product-icon">
@@ -211,7 +211,7 @@ const visibleItems = sidebarItems.filter((item) => item.available);
       <!-- Main content -->
       <div class="hub-main">
         <!-- Breadcrumbs -->
-        <nav class="hub-breadcrumbs" aria-label="Breadcrumb">
+        <nav class="hub-breadcrumbs" aria-label={lang === 'en' ? 'Breadcrumb' : lang === 'pt' ? 'Trilha de navegação' : 'Ruta de navegación'}>
           <ol>
             <li>
               <a href={getLocalizedPath(lang, '/proyectos')}>{t('hub.breadcrumb.projects')}</a>

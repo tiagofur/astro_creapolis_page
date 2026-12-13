@@ -22,8 +22,9 @@ const sortedPosts = posts.sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
+const dateLocale = lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-MX';
 function formatDate(date: Date) {
-  return new Intl.DateTimeFormat('es-MX', {
+  return new Intl.DateTimeFormat(dateLocale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -71,9 +72,27 @@ for (const post of sortedPosts) {
 }
 
 const totalPosts = sortedPosts.length;
+
+const blogMeta: Record<Lang, { title: string; description: string }> = {
+  es: {
+    title: 'Notas — Creapolis',
+    description:
+      'Notas de producto, tecnología y aprendizajes construyendo software. Escritas desde Creapolis.',
+  },
+  en: {
+    title: 'Notes — Creapolis',
+    description:
+      'Notes on product, technology and lessons learned building software. Written from Creapolis (in Spanish).',
+  },
+  pt: {
+    title: 'Notas — Creapolis',
+    description:
+      'Notas sobre produto, tecnologia e aprendizados construindo software. Escritas na Creapolis (em espanhol).',
+  },
+};
 ---
 
-<Layout lang={lang} title="Notas — Creapolis" description="Notas de producto, tecnología y aprendizajes construyendo software. Escritas desde Creapolis." ogImage="/og/blog.svg">
+<Layout lang={lang} title={blogMeta[lang].title} description={blogMeta[lang].description} ogImage="/og/blog.svg">
   <Nav lang={lang} />
   <BlogSpanishNotice lang={lang} currentPath={Astro.url.pathname} />
 
