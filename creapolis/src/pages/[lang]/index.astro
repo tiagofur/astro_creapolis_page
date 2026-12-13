@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Footer from '../../components/Footer.astro';
 import Nav from '../../components/Nav.astro';
 import CmyDots from '../../components/brand/CmyDots.astro';
@@ -12,7 +11,7 @@ import {
   useTranslations,
 } from '../../i18n/utils';
 import Layout from '../../layouts/Layout.astro';
-import { getPostDescription } from '../../utils/post';
+import { getPostDescription, getPublishedPosts } from '../../utils/post';
 
 export function getStaticPaths() {
   return [
@@ -25,7 +24,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getPublishedPosts();
 const latestPosts = allPosts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
@@ -630,7 +629,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
 
         <div class="notes-grid reveal">
           {latestPosts.map((post) => (
-            <a href={getLocalizedPath(lang, `/blog/${post.slug}`)} class="note-card">
+            <a href={getLocalizedPath(lang, `/blog/${post.id}`)} class="note-card">
               <div class="note-meta">
                 <span class="note-date">{formatDate(post.data.pubDate, lang)}</span>
                 {post.data.tags?.[0] && <span class="note-tag">{post.data.tags[0]}</span>}

@@ -232,55 +232,55 @@ const jsonLd = article
     <LanguageBanner lang={lang} />
     <CookieConsent lang={lang} />
     <AgentWidget lang={lang} variant="floating" />
+
+    <script>
+      // ─── Analytics event tracking ───
+      import '../lib/track-events.ts';
+    </script>
+
+    <script>
+      // ─── Scroll Reveal ───
+      // Supports .visible (legacy) and .in (v2) class names
+      // Auto-staggers children of .reveal-stagger containers
+      // threshold 0 + rootMargin negativo = dispara cuando cualquier pixel
+      // cruza 40px arriba del fondo del viewport. Threshold 0.1 rompía con
+      // elementos muy altos (ej: artículos del blog enteros dentro de .reveal)
+      // porque un elemento más grande que 10× el viewport nunca llega al 10%.
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              entry.target.classList.add('in');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // Auto-stagger: elements inside .reveal-stagger get incremental delays
+      document.querySelectorAll('.reveal-stagger').forEach((container) => {
+        const children = container.children;
+        Array.from(children).forEach((child, i) => {
+          (child as HTMLElement).style.transitionDelay = `${i * 0.08}s`;
+        });
+      });
+
+      // ─── Smooth scroll for anchor links ───
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = (anchor as HTMLAnchorElement).getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    </script>
   </body>
 </html>
-
-<script>
-  // ─── Analytics event tracking ───
-  import '../lib/track-events.ts';
-</script>
-
-<script>
-  // ─── Scroll Reveal ───
-  // Supports .visible (legacy) and .in (v2) class names
-  // Auto-staggers children of .reveal-stagger containers
-  // threshold 0 + rootMargin negativo = dispara cuando cualquier pixel
-  // cruza 40px arriba del fondo del viewport. Threshold 0.1 rompía con
-  // elementos muy altos (ej: artículos del blog enteros dentro de .reveal)
-  // porque un elemento más grande que 10× el viewport nunca llega al 10%.
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          entry.target.classList.add('in');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0, rootMargin: '0px 0px -40px 0px' }
-  );
-
-  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-  // Auto-stagger: elements inside .reveal-stagger get incremental delays
-  document.querySelectorAll('.reveal-stagger').forEach((container) => {
-    const children = container.children;
-    Array.from(children).forEach((child, i) => {
-      (child as HTMLElement).style.transitionDelay = `${i * 0.08}s`;
-    });
-  });
-
-  // ─── Smooth scroll for anchor links ───
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const href = (anchor as HTMLAnchorElement).getAttribute('href');
-      if (!href || href === '#') return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-</script>

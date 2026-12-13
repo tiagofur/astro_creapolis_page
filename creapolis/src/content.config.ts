@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string().default(''),
@@ -21,7 +23,7 @@ const blog = defineCollection({
       })
       .optional(),
     // Canonical URL — set when content was originally published elsewhere.
-    canonical: z.string().url().optional(),
+    canonical: z.url().optional(),
     // Locale — the language this post was written in.
     // All existing posts are 'es'. EN/PT pages show a notice.
     locale: z.enum(['es', 'en', 'pt']).default('es'),
@@ -39,7 +41,7 @@ const blog = defineCollection({
 // Build Notes — short-form updates, changelogs, lab experiments.
 // Only create pages when there's real content to show.
 const buildNotes = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/build-notes' }),
   schema: z.object({
     title: z.string(),
     description: z.string().default(''),

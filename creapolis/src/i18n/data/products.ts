@@ -15,10 +15,7 @@
 // ─── Enums ──────────────────────────────────────────────────────
 
 export type ProductStatus =
-  | 'live'
-  | 'pre_production'
-  | 'coming_soon'
-  | 'archived';
+  'live' | 'pre_production' | 'coming_soon' | 'archived';
 export type Platform =
   | 'ios'
   | 'android'
@@ -29,11 +26,7 @@ export type Platform =
   | 'watchos'
   | 'wearos';
 export type PricingType =
-  | 'free'
-  | 'freemium'
-  | 'one_time'
-  | 'subscription'
-  | 'custom';
+  'free' | 'freemium' | 'one_time' | 'subscription' | 'custom';
 export type PricingCurrency = 'USD' | 'MXN' | 'EUR';
 
 // ─── Core Types ─────────────────────────────────────────────────

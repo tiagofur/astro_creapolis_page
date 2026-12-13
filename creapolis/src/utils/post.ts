@@ -1,6 +1,19 @@
-import type { CollectionEntry } from 'astro:content';
+import { type CollectionEntry, getCollection } from 'astro:content';
 
 type BlogPost = CollectionEntry<'blog'>;
+
+/**
+ * Devuelve los posts publicados (no draft) ordenados por ruta de archivo.
+ * El orden de `getCollection()` con el loader `glob()` no está garantizado;
+ * fijarlo por nombre de archivo mantiene estables los desempates en los
+ * `.sort()` posteriores (posts con la misma fecha, artículos relacionados).
+ */
+export async function getPublishedPosts(): Promise<BlogPost[]> {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.sort((a, b) =>
+    (a.filePath ?? a.id).localeCompare(b.filePath ?? b.id),
+  );
+}
 
 const MAX_DESCRIPTION_LENGTH = 180;
 

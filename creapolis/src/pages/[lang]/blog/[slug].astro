@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BlogSpanishNotice from '../../../components/BlogSpanishNotice.astro';
 import Footer from '../../../components/Footer.astro';
 import Nav from '../../../components/Nav.astro';
@@ -7,14 +7,14 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
 import type { Lang } from '../../../i18n/ui';
 import { getLocalizedPath, useTranslations } from '../../../i18n/utils';
 import Layout from '../../../layouts/Layout.astro';
-import { getPostDescription } from '../../../utils/post';
+import { getPostDescription, getPublishedPosts } from '../../../utils/post';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
   const langs: Lang[] = ['es', 'en', 'pt'];
   return langs.flatMap((lang) =>
     posts.map((post) => ({
-      params: { lang, slug: post.slug },
+      params: { lang, slug: post.id },
       props: { post },
     })),
   );
@@ -247,7 +247,7 @@ const ctaService = t(`blog.cta.${ctaSlug}.service` as any);
       <!-- Related articles -->
       <RelatedArticles
         lang={lang}
-        currentSlug={post.slug}
+        currentSlug={post.id}
         currentTags={post.data.tags}
         currentCategories={(post.data as any).categories || []}
       />
@@ -278,7 +278,121 @@ const ctaService = t(`blog.cta.${ctaSlug}.service` as any);
   </article>
 
   <Footer lang={lang} />
-  <div data-track-pageview="blog_read" data-track-slug={post.data.slug} hidden></div>
+  <div data-track-pageview="blog_read" data-track-slug={post.id} hidden></div>
+
+  <script>
+    // ─── TOC: Generate from headings ──────────────────────────────
+    const articleContent = document.querySelector('.article-content');
+    const tocList = document.getElementById('toc-list');
+    if (articleContent && tocList) {
+      const headings = articleContent.querySelectorAll('h2, h3');
+      headings.forEach((heading, i) => {
+        // Ensure heading has an id
+        if (!heading.id) {
+          heading.id = heading.textContent
+            ?.toLowerCase()
+            .replace(/[^a-z0-9áéíóúñü]+/g, '-')
+            .replace(/^-|-$/g, '') || `section-${i}`;
+        }
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${heading.id}`;
+        a.textContent = heading.textContent;
+        if (heading.tagName === 'H3') a.classList.add('toc-h3');
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', `#${heading.id}`);
+        });
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+
+      // Active heading tracking via IntersectionObserver
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocList.querySelectorAll('a').forEach((a) => {
+                a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+      );
+      headings.forEach((h) => observer.observe(h));
+    }
+
+    // ─── Share: Web Share API + copy fallback ────────────────────
+    const shareUrl = window.location.href;
+    const shareTitle = document.querySelector('h1')?.textContent || document.title;
+
+    // Native share button
+    const nativeBtn = document.getElementById('share-native');
+    if (nativeBtn && navigator.share) {
+      nativeBtn.classList.add('is-available');
+      nativeBtn.addEventListener('click', () => {
+        navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
+      });
+    }
+
+    // Copy link button
+    const copyBtn = document.getElementById('share-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copyBtn.classList.add('copied');
+          copyBtn.title = 'Copied!';
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.title = 'Copy link';
+          }, 2000);
+        } catch {
+          // Fallback: select text
+          const input = document.createElement('input');
+          input.value = shareUrl;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+          copyBtn.classList.add('copied');
+          setTimeout(() => copyBtn.classList.remove('copied'), 2000);
+        }
+      });
+    }
+
+    // ─── CTA tracking: dispatch custom event (no sensitive data) ──
+    document.querySelectorAll<HTMLElement>('[data-cta-track]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const ctaType = el.dataset.ctaTrack || 'unknown';
+        window.dispatchEvent(
+          new CustomEvent('cta_click', {
+            detail: {
+              cta: ctaType,
+              path: window.location.pathname,
+              timestamp: Date.now(),
+            },
+          })
+        );
+        // Also log to console for debugging (remove in production analytics)
+        console.log('[CTA]', ctaType, window.location.pathname);
+      });
+    });
+
+    // ─── Lazy loading: add loading="lazy" to all content images ──
+    document.querySelectorAll('.article-content img').forEach((img) => {
+      if (!img.getAttribute('loading')) {
+        img.setAttribute('loading', 'lazy');
+      }
+      // Add decoding="async" for non-blocking decode
+      if (!img.getAttribute('decoding')) {
+        img.setAttribute('decoding', 'async');
+      }
+    });
+  </script>
 </Layout>
 
 <style>
@@ -969,117 +1083,3 @@ const ctaService = t(`blog.cta.${ctaSlug}.service` as any);
     height: 100%;
   }
 </style>
-
-<script>
-  // ─── TOC: Generate from headings ──────────────────────────────
-  const articleContent = document.querySelector('.article-content');
-  const tocList = document.getElementById('toc-list');
-  if (articleContent && tocList) {
-    const headings = articleContent.querySelectorAll('h2, h3');
-    headings.forEach((heading, i) => {
-      // Ensure heading has an id
-      if (!heading.id) {
-        heading.id = heading.textContent
-          ?.toLowerCase()
-          .replace(/[^a-z0-9áéíóúñü]+/g, '-')
-          .replace(/^-|-$/g, '') || `section-${i}`;
-      }
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = `#${heading.id}`;
-      a.textContent = heading.textContent;
-      if (heading.tagName === 'H3') a.classList.add('toc-h3');
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.pushState(null, '', `#${heading.id}`);
-      });
-      li.appendChild(a);
-      tocList.appendChild(li);
-    });
-
-    // Active heading tracking via IntersectionObserver
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            tocList.querySelectorAll('a').forEach((a) => {
-              a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
-            });
-          }
-        });
-      },
-      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
-    );
-    headings.forEach((h) => observer.observe(h));
-  }
-
-  // ─── Share: Web Share API + copy fallback ────────────────────
-  const shareUrl = window.location.href;
-  const shareTitle = document.querySelector('h1')?.textContent || document.title;
-
-  // Native share button
-  const nativeBtn = document.getElementById('share-native');
-  if (nativeBtn && navigator.share) {
-    nativeBtn.classList.add('is-available');
-    nativeBtn.addEventListener('click', () => {
-      navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
-    });
-  }
-
-  // Copy link button
-  const copyBtn = document.getElementById('share-copy');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        copyBtn.classList.add('copied');
-        copyBtn.title = 'Copied!';
-        setTimeout(() => {
-          copyBtn.classList.remove('copied');
-          copyBtn.title = 'Copy link';
-        }, 2000);
-      } catch {
-        // Fallback: select text
-        const input = document.createElement('input');
-        input.value = shareUrl;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-        copyBtn.classList.add('copied');
-        setTimeout(() => copyBtn.classList.remove('copied'), 2000);
-      }
-    });
-  }
-
-  // ─── CTA tracking: dispatch custom event (no sensitive data) ──
-  document.querySelectorAll<HTMLElement>('[data-cta-track]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const ctaType = el.dataset.ctaTrack || 'unknown';
-      window.dispatchEvent(
-        new CustomEvent('cta_click', {
-          detail: {
-            cta: ctaType,
-            path: window.location.pathname,
-            timestamp: Date.now(),
-          },
-        })
-      );
-      // Also log to console for debugging (remove in production analytics)
-      console.log('[CTA]', ctaType, window.location.pathname);
-    });
-  });
-
-  // ─── Lazy loading: add loading="lazy" to all content images ──
-  document.querySelectorAll('.article-content img').forEach((img) => {
-    if (!img.getAttribute('loading')) {
-      img.setAttribute('loading', 'lazy');
-    }
-    // Add decoding="async" for non-blocking decode
-    if (!img.getAttribute('decoding')) {
-      img.setAttribute('decoding', 'async');
-    }
-  });
-</script>
