@@ -34,7 +34,7 @@ Prepárate para una aventura llena de desafíos y descubrimientos, donde aprende
 
 **2.1 Instalación del SDK de Flutter**
 
-Lo primero es lo primero: ¡necesitamos Flutter! Si aún no lo tienes instalado en tu sistema, dirígete a la página oficial de Flutter ([https://flutter.dev/](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/)) y descarga el SDK para tu sistema operativo. Sigue las instrucciones de instalación proporcionadas en la documentación oficial para configurar Flutter correctamente.
+Lo primero es lo primero: ¡necesitamos Flutter! Si aún no lo tienes instalado en tu sistema, dirígete a la página oficial de Flutter ([https://flutter.dev/](https://flutter.dev/)) y descarga el SDK para tu sistema operativo. Sigue las instrucciones de instalación proporcionadas en la documentación oficial para configurar Flutter correctamente.
 
 **2.2 Configuración de Android Studio para el desarrollo en Wear OS**
 
@@ -858,8 +858,7 @@ No es estrictamente necesario tener un reloj inteligente con Wear OS para desarr
 Puedes encontrar más información y recursos sobre el desarrollo para Wear OS con Flutter en los siguientes enlaces:
 
 - **Documentación oficial de Wear OS:** <https://developer.android.com/training/wearables>
-- **Paquete `wear` para Flutter:** [se quitó una URL no válida]
-- **Ejemplos de aplicaciones Wear OS con Flutter:** [se quitó una URL no válida]
+- **Paquete `wear` para Flutter:** <https://pub.dev/packages/wear>
 
 Esperamos que esta sección haya respondido a tus preguntas. Si tienes alguna otra duda, no dudes en consultarnos.
 
@@ -883,10 +882,8 @@ Te invitamos a seguir explorando las posibilidades de Flutter y Wear OS. Experim
 
 Para aquellos que deseen explorar más a fondo el desarrollo de aplicaciones Wear OS con Flutter, aquí les presentamos una selección de recursos adicionales que pueden ser de gran utilidad:
 
-- **Documentación oficial de Wear OS:** [https://developer.android.com/training/wearables](https://www.google.com/url?sa=E&source=gmail&q=https://developer.android.com/training/wearables) Sumérgete en la documentación oficial de Google para obtener información detallada sobre la plataforma Wear OS, sus APIs y las mejores prácticas de desarrollo.
-- **Paquete `wear` para Flutter:** [se quitó una URL no válida] Explora la documentación del paquete `wear`, que proporciona herramientas esenciales para la comunicación entre aplicaciones Wear OS y aplicaciones móviles, así como para la creación de complicaciones.
-- **Ejemplos de aplicaciones Wear OS con Flutter:** [se quitó una URL no válida] Encuentra inspiración y ejemplos de código en el repositorio oficial de ejemplos de Flutter para Wear OS.
-- **Codelabs de Flutter para Wear OS:** [se quitó una URL no válida] Sigue estos tutoriales interactivos para aprender paso a paso a crear diferentes tipos de aplicaciones Wear OS con Flutter.
+- **Documentación oficial de Wear OS:** [https://developer.android.com/training/wearables](https://developer.android.com/training/wearables) Sumérgete en la documentación oficial de Google para obtener información detallada sobre la plataforma Wear OS, sus APIs y las mejores prácticas de desarrollo.
+- **Paquete `wear` para Flutter:** [https://pub.dev/packages/wear](https://pub.dev/packages/wear) Explora la documentación del paquete `wear`, que proporciona herramientas esenciales para la comunicación entre aplicaciones Wear OS y aplicaciones móviles, así como para la creación de complicaciones.
 - **Comunidad Flutter:** Únete a la comunidad Flutter en foros, grupos de discusión y eventos para compartir tus experiencias, hacer preguntas y aprender de otros desarrolladores.
 
 ## 16. Sugerencias de siguientes pasos: Continúa tu viaje en el desarrollo Wear OS

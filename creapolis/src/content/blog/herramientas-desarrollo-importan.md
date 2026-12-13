@@ -64,11 +64,11 @@ Si usas algo muy nicho, vas a tener trouble encontrando developers.
 
 Elegir tecnología basada en lo que conocés, no en lo que el proyecto necesita.
 
-別の例: Usar React para un blog estático cuando Astro es más apropiado.
+Otro ejemplo: usar React para un blog estático cuando Astro es más apropiado.
 
 ## Cuándo cambiar de stack
 
-Señales de que es time to switch:
+Señales de que es hora de cambiar:
 
 -Estás fighting la tecnología daily
 -Tardas 2x lo que debería en features simples

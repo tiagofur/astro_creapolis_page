@@ -14,11 +14,10 @@
 
 // ─── Enums ──────────────────────────────────────────────────────
 
+import type { Lang } from '../ui';
+
 export type ProductStatus =
-  | 'live'
-  | 'pre_production'
-  | 'coming_soon'
-  | 'archived';
+  'live' | 'pre_production' | 'coming_soon' | 'archived';
 export type Platform =
   | 'ios'
   | 'android'
@@ -29,11 +28,7 @@ export type Platform =
   | 'watchos'
   | 'wearos';
 export type PricingType =
-  | 'free'
-  | 'freemium'
-  | 'one_time'
-  | 'subscription'
-  | 'custom';
+  'free' | 'freemium' | 'one_time' | 'subscription' | 'custom';
 export type PricingCurrency = 'USD' | 'MXN' | 'EUR';
 
 // ─── Core Types ─────────────────────────────────────────────────
@@ -125,10 +120,10 @@ export interface ProductResource {
 }
 
 export interface ProductSEO {
-  /** Page title template: "{product} — Creapolis" or custom. */
-  title: string;
-  /** Meta description. */
-  description: string;
+  /** Page title per locale: "{product} — Creapolis" or custom. */
+  title: Record<Lang, string>;
+  /** Meta description per locale. */
+  description: Record<Lang, string>;
   /** OG image path (relative to public/). */
   ogImage: string;
 }
@@ -195,9 +190,16 @@ export const products: Product[] = [
       { type: 'privacy', icon: '🔒', available: true },
     ],
     seo: {
-      title: 'Solennix — Gestión de eventos profesional',
-      description:
-        'CRM, cotizaciones, inventario y dashboard para organizadores profesionales en Latinoamérica.',
+      title: {
+        es: 'Solennix — Gestión de eventos profesional',
+        en: 'Solennix — Professional event management',
+        pt: 'Solennix — Gestão profissional de eventos',
+      },
+      description: {
+        es: 'CRM, cotizaciones, inventario y dashboard para organizadores profesionales en Latinoamérica.',
+        en: 'CRM, quotes, inventory and a dashboard for professional event organizers in Latin America.',
+        pt: 'CRM, orçamentos, inventário e dashboard para organizadores de eventos profissionais na América Latina.',
+      },
       ogImage: '/og-default.webp',
     },
   },
@@ -280,9 +282,16 @@ export const products: Product[] = [
       { type: 'privacy', icon: '🔒', available: true },
     ],
     seo: {
-      title: 'Pepinillo — Timer de enfoque y productividad',
-      description:
-        'Productividad sin fricción: Pomodoro, tareas con prioridades, calendario, timer y estadísticas.',
+      title: {
+        es: 'Pepinillo — Timer de enfoque y productividad',
+        en: 'Pepinillo — Focus timer and productivity',
+        pt: 'Pepinillo — Timer de foco e produtividade',
+      },
+      description: {
+        es: 'Productividad sin fricción: Pomodoro, tareas con prioridades, calendario, timer y estadísticas.',
+        en: 'Frictionless productivity: Pomodoro, prioritized tasks, calendar, timer and statistics.',
+        pt: 'Produtividade sem atrito: Pomodoro, tarefas com prioridades, calendário, timer e estatísticas.',
+      },
       ogImage: '/og-default.webp',
     },
   },
@@ -319,9 +328,16 @@ export const products: Product[] = [
       { type: 'privacy', icon: '🔒', available: true },
     ],
     seo: {
-      title: 'Películas — Tu cine, a tu manera',
-      description:
-        'Catálogo de películas y series, listas personalizadas, búsqueda avanzada y recomendaciones.',
+      title: {
+        es: 'Películas — Tu cine, a tu manera',
+        en: 'Películas — Your cinema, your way',
+        pt: 'Películas — Seu cinema, do seu jeito',
+      },
+      description: {
+        es: 'Catálogo de películas y series, listas personalizadas, búsqueda avanzada y recomendaciones.',
+        en: 'Movie and series catalog, custom lists, advanced search and recommendations.',
+        pt: 'Catálogo de filmes e séries, listas personalizadas, busca avançada e recomendações.',
+      },
       ogImage: '/og-default.webp',
     },
   },
@@ -377,9 +393,16 @@ export const products: Product[] = [
       { type: 'privacy', icon: '🔒', available: true },
     ],
     seo: {
-      title: 'Subscription Guardian — Control de suscripciones para iOS',
-      description:
-        'Alertas antes de cada cobro, dashboard de gastos y privacidad total. Compra única USD $4.99.',
+      title: {
+        es: 'Subscription Guardian — Control de suscripciones para iOS',
+        en: 'Subscription Guardian — Subscription tracker for iOS',
+        pt: 'Subscription Guardian — Controle de assinaturas para iOS',
+      },
+      description: {
+        es: 'Alertas antes de cada cobro, dashboard de gastos y privacidad total. Compra única USD $4.99.',
+        en: 'Alerts before every charge, a spending dashboard and total privacy. One-time purchase, USD $4.99.',
+        pt: 'Alertas antes de cada cobrança, painel de gastos e privacidade total. Compra única de US$ 4,99.',
+      },
       ogImage: '/og-default.webp',
     },
   },

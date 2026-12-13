@@ -1,0 +1,15 @@
+---
+import ProductSubpage from '../../../../components/pages/ProductSubpage.astro';
+import { getProductPagePaths } from '../../../../i18n/data/product-pages';
+
+export function getStaticPaths() {
+  return getProductPagePaths().map(({ slug, page }) => ({
+    params: { lang: 'en', slug, page },
+    props: { slug, page },
+  }));
+}
+
+const { slug, page } = Astro.props;
+---
+
+<ProductSubpage lang="en" slug={slug} page={page} />

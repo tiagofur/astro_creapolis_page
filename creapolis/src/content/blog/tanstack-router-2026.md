@@ -1091,7 +1091,7 @@ TanStack Router requiere React 18+ y no soporta navegadores antiguos (como IE11)
 
 ### 6. ¿Cómo migro gradualmente mi aplicación?
 
-Puedes usar un enfoque渐进式:
+Puedes usar un enfoque progresivo:
 
 ```
 // 1. Mantén ambos routers en paralelo

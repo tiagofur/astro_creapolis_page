@@ -1,0 +1,282 @@
+---
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Layout from '../layouts/Layout.astro';
+
+const lastUpdated = '22 de abril de 2026';
+---
+
+<Layout
+  lang="pt"
+  title="Aviso de privacidade — Creapolis"
+  description="Política de privacidade da Creapolis: como coletamos, usamos e protegemos seus dados pessoais no nosso site e nos nossos aplicativos."
+>
+  <Nav lang="pt" />
+
+  <section class="legal-page">
+    <div class="legal-inner">
+      <div class="legal-head">
+        <p class="eyebrow" style="--accent-color: var(--c-cyan); margin-bottom: 14px;">Legal</p>
+        <h1>Aviso de <span class="tone">privacidade</span></h1>
+        <p class="last-updated">Última atualização: {lastUpdated}</p>
+      </div>
+
+      <p class="intro">Este aviso descreve quais dados pessoais coletamos quando você interage com a Creapolis — seja pelo nosso site (creapolis.dev) ou por qualquer um dos nossos aplicativos móveis (Solennix, Pikle, Películas e futuros apps). Se algo não ficar claro, escreva para <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a>.</p>
+
+      <h2>1. Controlador dos dados</h2>
+      <p>
+        O controlador dos seus dados pessoais é a Creapolis, estúdio de desenvolvimento de software operado por
+        <strong>Tiago David Furtado</strong>, com domicílio em Monterrey, Nuevo León, México.
+        Contato: <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a>.
+      </p>
+
+      <h2>2. Abrangência</h2>
+      <p>Esta política se aplica a:</p>
+      <ul class="scope-grid">
+        <li><strong>Site creapolis.dev:</strong> navegação, formulário de contato e conteúdo editorial.</li>
+        <li><strong>Aplicativos móveis:</strong> Solennix, Pikle (Pepinillo), Películas e qualquer aplicativo futuro publicado pela Creapolis na Google Play Store ou na Apple App Store.</li>
+      </ul>
+      <p>Quando uma seção se aplica apenas ao site ou apenas aos apps, indicamos isso explicitamente. Se não houver indicação, ela se aplica a ambos.</p>
+
+      <h2>3. Quais dados coletamos</h2>
+
+      <h3>3.1 Site</h3>
+      <ul>
+        <li><strong>Dados de contato:</strong> nome, e-mail, empresa (opcional) — somente se você nos escrever pelo formulário ou por e-mail direto.</li>
+        <li><strong>Conteúdo da sua mensagem:</strong> o que você incluir ao descrever seu projeto ou sua consulta.</li>
+        <li><strong>Dados técnicos de navegação:</strong> endereço IP, tipo de dispositivo, navegador, páginas visitadas — usados exclusivamente para métricas agregadas de funcionamento.</li>
+      </ul>
+
+      <h3>3.2 Aplicativos móveis — dados da conta</h3>
+      <ul>
+        <li><strong>No cadastro:</strong> nome, e-mail, senha (criptografada), telefone (opcional).</li>
+        <li><strong>Autenticação de terceiros:</strong> se você usar o Google Sign-In ou o Apple Sign-In, recebemos apenas seu nome e seu e-mail verificado.</li>
+      </ul>
+
+      <h3>3.3 Aplicativos móveis — dados operacionais</h3>
+      <p>Dependendo do app que você usa, podemos processar os dados que você insere voluntariamente:</p>
+      <ul>
+        <li><strong>Gestão de eventos e tarefas:</strong> títulos, descrições, datas, horários, locais, notas, status, checklists.</li>
+        <li><strong>CRM / contatos:</strong> nomes, telefones, e-mails, endereços e notas dos seus clientes.</li>
+        <li><strong>Orçamentos e contratos:</strong> itens, preços, condições, status.</li>
+        <li><strong>Inventário:</strong> itens, quantidades, status, histórico de uso.</li>
+        <li><strong>Estatísticas e métricas:</strong> dados que o app calcula a partir das suas informações (receitas, médias, atividade).</li>
+        <li><strong>Fotos e arquivos:</strong> imagens ou documentos que você anexar dentro do app.</li>
+        <li><strong>Preferências:</strong> configurações do app, temas, notificações.</li>
+      </ul>
+
+      <h3>3.4 Dados técnicos e de uso (apps)</h3>
+      <ul>
+        <li><strong>Informações do dispositivo:</strong> modelo, sistema operacional e versão, idioma, fuso horário.</li>
+        <li><strong>Relatórios de falhas:</strong> registros de erros e fechamentos inesperados enviados ao Firebase Crashlytics. Não contêm informações pessoais identificáveis.</li>
+        <li><strong>Análises anonimizadas:</strong> telas visitadas, frequência de uso, funcionalidades utilizadas. Dados agregados que não identificam o usuário individualmente.</li>
+      </ul>
+
+      <h3>3.5 Dados que NÃO coletamos</h3>
+      <ul>
+        <li>Não acessamos os contatos do seu telefone, suas mensagens, seu histórico de chamadas nem sua galeria sem o seu consentimento explícito.</li>
+        <li>Não coletamos localização em tempo real.</li>
+        <li>Não coletamos dados sensíveis: origem racial, saúde, crenças religiosas, orientação sexual, informações biométricas.</li>
+        <li>Não vendemos, alugamos nem compartilhamos seus dados pessoais para fins publicitários.</li>
+      </ul>
+
+      <h2>4. Para que usamos seus dados</h2>
+      <p>Usamos seus dados exclusivamente para:</p>
+      <ul>
+        <li><strong>Prestar o serviço:</strong> fazer o app funcionar conforme seu propósito (gestão de eventos, produtividade, entretenimento etc.).</li>
+        <li><strong>Sincronizar entre dispositivos:</strong> manter seus dados atualizados se você usa o app em mais de um dispositivo.</li>
+        <li><strong>Responder consultas (site):</strong> elaborar propostas e acompanhar projetos.</li>
+        <li><strong>Melhorar o serviço:</strong> analisar erros (Crashlytics) e padrões de uso anonimizados.</li>
+        <li><strong>Comunicação:</strong> notificações sobre sua conta, sua assinatura ou mudanças no serviço. Não enviamos marketing sem o seu consentimento.</li>
+        <li><strong>Cumprimento legal:</strong> atender a solicitações válidas de autoridades competentes.</li>
+      </ul>
+
+      <h2>5. Serviços de terceiros</h2>
+      <p>Nossos apps e o site utilizam os seguintes serviços, que podem processar dados técnicos:</p>
+      <ul>
+        <li><strong>Firebase (Google):</strong> Crashlytics (relatórios de falhas) e Analytics (análises anonimizadas). <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidade do Google</a>.</li>
+        <li><strong>Google Play Billing / Apple App Store (StoreKit):</strong> processamento de pagamentos e assinaturas. Não temos acesso aos dados completos do seu cartão; a transação é processada pela plataforma.</li>
+        <li><strong>Google Sign-In / Apple Sign-In:</strong> autenticação opcional. Recebemos apenas nome e e-mail verificado.</li>
+        <li><strong>Provedores de infraestrutura:</strong> hospedagem, armazenamento em nuvem e serviços de e-mail, sob acordos de confidencialidade.</li>
+      </ul>
+      <p>Esses serviços podem operar fora do México. Ao usar nossos apps, você aceita a transferência internacional de dados nas condições desses provedores.</p>
+
+      <h2>6. Como armazenamos e protegemos seus dados</h2>
+      <ul>
+        <li><strong>No seu dispositivo:</strong> os dados são armazenados com segurança usando a criptografia nativa do sistema operacional (Keychain no iOS, EncryptedSharedPreferences no Android).</li>
+        <li><strong>Na nuvem:</strong> se você usa a sincronização, os dados são transmitidos e armazenados de forma criptografada (TLS 1.2+ / HTTPS) em servidores que cumprem padrões reconhecidos (SOC 2, ISO 27001).</li>
+        <li><strong>Senhas:</strong> são armazenadas com hashing seguro (bcrypt / Argon2). Nunca em texto puro.</li>
+        <li><strong>Acesso restrito:</strong> somente pessoal autorizado da Creapolis acessa os dados, sob acordos de confidencialidade.</li>
+      </ul>
+      <p>Nenhum sistema é infalível. Se ocorrer um incidente de segurança que afete seus dados, avisaremos você o quanto antes, junto com as medidas tomadas.</p>
+
+      <h2>7. Retenção de dados</h2>
+      <ul>
+        <li><strong>Dados da conta e operacionais:</strong> são mantidos enquanto sua conta estiver ativa. São excluídos em até 30 dias após sua solicitação de exclusão da conta.</li>
+        <li><strong>Dados de falhas e análises:</strong> são retidos por no máximo 90 dias.</li>
+        <li><strong>Dados de faturamento:</strong> são retidos pela plataforma de pagamento (Google Play / App Store) segundo as políticas dela.</li>
+        <li><strong>Consultas pelo site:</strong> dados de contato e mensagens são mantidos por até 2 anos desde a última interação, ou até que você solicite a exclusão.</li>
+      </ul>
+
+      <h2>8. Exclusão da conta e dos dados</h2>
+      <p>
+        Se você criou uma conta em qualquer um dos nossos apps, pode excluí-la a qualquer momento junto com todos os dados associados:
+      </p>
+      <ul>
+        <li><strong>Pelo app:</strong> Configurações → Conta → Excluir conta.</li>
+        <li><strong>Pela web:</strong> <a href="/excluir-conta">creapolis.dev/excluir-conta</a>.</li>
+        <li><strong>Por e-mail:</strong> <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a> com o assunto "Excluir minha conta", enviado a partir do e-mail associado.</li>
+      </ul>
+      <p>A exclusão é irreversível. Todos os seus dados operacionais são apagados em até 30 dias. Dados anônimos agregados podem ser mantidos. Veja todos os detalhes na <a href="/excluir-conta">página de exclusão de conta</a>.</p>
+
+      <h2>9. Compartilhamento de dados com terceiros</h2>
+      <p>Não vendemos, alugamos nem compartilhamos dados pessoais para fins comerciais. Só compartilhamos dados quando:</p>
+      <ul>
+        <li><strong>Provedores de serviços:</strong> processam dados em nosso nome sob acordos de confidencialidade (veja a seção 5).</li>
+        <li><strong>Exigência legal:</strong> ordem judicial, solicitação de autoridade competente ou proteção dos nossos direitos.</li>
+        <li><strong>Com o seu consentimento:</strong> quando você nos der permissão explícita.</li>
+      </ul>
+
+      <h2>10. Seus direitos (ARCO e outros)</h2>
+      <p>De acordo com a legislação aplicável, você tem direito a:</p>
+      <ul>
+        <li><strong>Acessar</strong> os dados pessoais que temos sobre você.</li>
+        <li><strong>Retificar</strong> dados inexatos ou incompletos.</li>
+        <li><strong>Cancelar</strong> o tratamento dos seus dados.</li>
+        <li><strong>Opor-se</strong> ao uso dos seus dados para fins específicos.</li>
+        <li><strong>Portabilidade:</strong> solicitar seus dados em formato estruturado e de uso comum.</li>
+        <li><strong>Excluir sua conta</strong> e todos os dados associados.</li>
+      </ul>
+      <p>
+        Para exercer esses direitos: <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a> com o assunto "Exercício de direitos ARCO". Respondemos dentro dos 20 dias úteis estabelecidos pela LFPDPPP.
+      </p>
+      <p>
+        Usuários na União Europeia podem exercer direitos sob o RGPD. Usuários na Califórnia, sob a CCPA. O ponto de contato é o mesmo.
+      </p>
+
+      <h2>11. Privacidade de menores</h2>
+      <p>
+        Nossos apps não são direcionados a menores de 13 anos. Não coletamos conscientemente dados de crianças. Se você é pai, mãe ou responsável e perceber que um menor nos forneceu dados, entre em contato em <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a> e os excluiremos imediatamente.
+      </p>
+
+      <h2>12. Notificações push</h2>
+      <p>
+        Nossos apps podem enviar notificações push para lembretes, alertas de eventos ou atualizações da sua assinatura. Você pode desativá-las a qualquer momento nos ajustes do seu dispositivo.
+      </p>
+
+      <h2>13. Links para sites de terceiros</h2>
+      <p>Nossos apps e o site contêm links para plataformas externas (lojas de apps, redes sociais, ferramentas). Não somos responsáveis pelas políticas de privacidade desses serviços.</p>
+
+      <h2>14. Alterações neste aviso</h2>
+      <p>Se atualizarmos este aviso, publicaremos a nova versão aqui com uma nova data. Mudanças significativas serão comunicadas pelo app ou por e-mail. O uso continuado após uma alteração implica aceitação.</p>
+
+      <h2>15. Legislação aplicável</h2>
+      <p>
+        Esta política é regida pela Lei Federal de Proteção de Dados Pessoais em Posse de Particulares (LFPDPPP) dos Estados Unidos Mexicanos. Também cumprimos o RGPD (UE) e a CCPA (Califórnia) na medida em que se apliquem. Controvérsias: tribunais competentes de Monterrey, Nuevo León.
+      </p>
+
+      <h2>16. Contato</h2>
+      <p>Para qualquer dúvida, reclamação ou exercício de direitos sobre seus dados pessoais:</p>
+      <ul>
+        <li><strong>E-mail:</strong> <a href="mailto:hola@creapolis.dev">hola@creapolis.dev</a></li>
+        <li><strong>Responsável:</strong> Tiago David Furtado — Creapolis</li>
+        <li><strong>Domicílio:</strong> Monterrey, Nuevo León, México</li>
+        <li><strong>Excluir conta:</strong> <a href="/excluir-conta">creapolis.dev/excluir-conta</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Footer lang="pt" />
+</Layout>
+
+<style>
+  .legal-page {
+    padding: 140px var(--gutter) 100px;
+    background: var(--paper);
+    min-height: 80vh;
+  }
+  .legal-inner {
+    max-width: min(72ch, 100%);
+    margin: 0 auto;
+  }
+  .legal-head { margin-bottom: 48px; }
+  .legal-head h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    font-weight: var(--fw-semibold);
+    color: var(--ink); margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .legal-head h1 .tone {
+    color: var(--ink-4);
+  }
+  .last-updated {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--ink-4); text-transform: uppercase; letter-spacing: var(--ls-mono);
+    margin: 0;
+  }
+
+  .legal-page p.intro {
+    font-size: 1.05rem; line-height: 1.65;
+    color: var(--ink-2);
+    padding: 20px 24px;
+    background: var(--chalk);
+    border-left: 3px solid var(--c-cyan);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    margin: 0 0 40px;
+  }
+  .legal-page h2 {
+    font-size: 1.4rem; line-height: 1.25;
+    font-weight: var(--fw-semibold); letter-spacing: -0.02em;
+    margin: 44px 0 14px;
+    color: var(--ink);
+    padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .legal-page h3 {
+    font-size: 1.1rem; line-height: 1.3;
+    font-weight: var(--fw-semibold);
+    margin: 28px 0 10px;
+    color: var(--ink);
+  }
+  .legal-page p, .legal-page li {
+    font-size: 1rem; line-height: 1.7;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+  }
+  .legal-page ul {
+    padding-left: 24px; margin-bottom: 18px;
+  }
+  .legal-page ul li { margin-bottom: 10px; }
+  .legal-page strong { color: var(--ink); font-weight: var(--fw-semibold); }
+  .legal-page a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-thickness 0.15s;
+  }
+  .legal-page a:hover { text-decoration-thickness: 2px; }
+
+  /* Scope list — small hairline grid */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    padding: 0;
+    margin: 0 0 18px;
+    list-style: none;
+  }
+  .scope-grid li {
+    background: #ffffff;
+    padding: 20px 22px;
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+  .scope-grid strong { color: var(--ink); }
+</style>

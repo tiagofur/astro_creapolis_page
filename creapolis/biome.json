@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.9/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "files": {
     "includes": ["src/**", "scripts/**"],
     "ignoreUnknown": true
@@ -42,6 +42,14 @@
   "json": {
     "formatter": {
       "trailingCommas": "none"
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
     }
   },
   "overrides": [

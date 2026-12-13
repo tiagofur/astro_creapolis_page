@@ -6,7 +6,7 @@ Professional corporate website for Creapolis, built with Astro. Design inspired 
 
 ## Tech Stack
 
-- **Framework**: Astro v5
+- **Framework**: Astro v7 (requiere Node.js ≥ 22.23.4)
 - **Styling**: Vanilla CSS with CSS Variables (no Tailwind)
 - **Content**: Markdown with Astro Content Collections
 - **Build**: Static Site Generation (SSG)

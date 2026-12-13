@@ -30,7 +30,7 @@
 
   /* ─── CMYK Accents ──────────────────────────────────────────────── */
   /* The only saturated colors on the site. One accent per entity. */
-  --c-cyan: #00AEEF;
+  --c-cyan: #00aeef;
   --c-cyan-2: #0093cb; /* darker glyph shade */
   --c-cyan-3: #007196; /* text-safe shade on white */
   --c-cyan-soft: rgba(0, 174, 239, 0.08);
@@ -48,13 +48,7 @@
   --key: #111111; /* CMYK "Key" — deep black */
 
   /* Ambient halo gradient (hero + dark CTA only, always blurred) */
-  --halo-conic: conic-gradient(
-    from 120deg,
-    #00aeef,
-    #ec008c,
-    #ffc400,
-    #00aeef
-  );
+  --halo-conic: conic-gradient(from 120deg, #00aeef, #ec008c, #ffc400, #00aeef);
 
   /* ─── Legacy accent aliases ─────────────────────────────────────── */
   /* Old v2 names kept alive, remapped to the CMYK palette so */
@@ -101,12 +95,14 @@
   /* Fluid scale: clamp(min, preferred, max) */
   --fs-xs: clamp(
     0.75rem,
-    0.7rem + 0.25vw,
+    0.7rem +
+    0.25vw,
     0.8rem
   ); /* 12-13px — labels, captions */
   --fs-sm: clamp(
     0.8125rem,
-    0.78rem + 0.2vw,
+    0.78rem +
+    0.2vw,
     0.875rem
   ); /* 13-14px — small text */
   --fs-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem); /* 15-16px — body */

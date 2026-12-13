@@ -3,9 +3,8 @@
  * RelatedArticles — shows 3 related posts by shared tags/categories.
  * Deduplicates against the current article.
  */
-import { getCollection } from 'astro:content';
 import type { Lang } from '../i18n/ui';
-import { getPostDescription } from '../utils/post';
+import { getPostDescription, getPublishedPosts } from '../utils/post';
 
 interface Props {
   lang: Lang;
@@ -16,11 +15,11 @@ interface Props {
 
 const { lang, currentSlug, currentTags, currentCategories = [] } = Astro.props;
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getPublishedPosts();
 
 // Score each post by tag/category overlap with current article
 const scored = allPosts
-  .filter((p) => p.slug !== currentSlug)
+  .filter((p) => p.id !== currentSlug)
   .map((post) => {
     let score = 0;
     // Category match = 3 points each
@@ -67,7 +66,7 @@ const catColorMap: Record<string, string> = {
         const primaryCat = cats?.[0] || 'Engineering';
         const colorVar = catColorMap[primaryCat] || 'default';
         return (
-          <a href={`/${lang}/blog/${post.slug}`} class="related-card">
+          <a href={`/${lang}/blog/${post.id}`} class="related-card">
             <div class={`related-accent related-accent--${colorVar}`}></div>
             <div class="related-body">
               <span class={`related-badge related-badge--${colorVar}`}>{primaryCat}</span>

@@ -810,7 +810,7 @@ En resumen, la optimización es un aspecto fundamental del desarrollo de aplicac
 
 **5. ¿Dónde puedo encontrar más información sobre los widgets en Flutter?**
 
-- La documentación oficial de Flutter es tu mejor recurso: [enlace a la documentación de Flutter]
+- La documentación oficial de Flutter es tu mejor recurso: [docs.flutter.dev](https://docs.flutter.dev/ui/widgets)
 - También puedes encontrar tutoriales, ejemplos de código, y artículos en la comunidad de Flutter online.
 
 ### Puntos Relevantes: Los Pilares del Dominio de los Widgets
@@ -837,10 +837,10 @@ El mundo de Flutter está en constante evolución, con nuevas funcionalidades, w
 
 Aquí te dejamos algunos recursos adicionales que te ayudarán en tu camino:
 
-- **Documentación oficial de Flutter:** [enlace a la documentación de Flutter]
-- **Flutter Cookbook:** [enlace al Flutter Cookbook]
-- **Flutter Widget of the Week:** [enlace al canal de YouTube Flutter Widget of the Week]
-- **Comunidad de Flutter en Stack Overflow:** [enlace a la comunidad de Flutter en Stack Overflow]
+- **Documentación oficial de Flutter:** [docs.flutter.dev](https://docs.flutter.dev/)
+- **Flutter Cookbook:** [docs.flutter.dev/cookbook](https://docs.flutter.dev/cookbook)
+- **Flutter Widget of the Week:** en el [canal oficial de Flutter en YouTube](https://www.youtube.com/@flutterdev)
+- **Comunidad de Flutter en Stack Overflow:** [stackoverflow.com/questions/tagged/flutter](https://stackoverflow.com/questions/tagged/flutter)
 
 ### Amplía tus Horizontes
 

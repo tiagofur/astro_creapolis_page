@@ -86,8 +86,6 @@ Scaffold(
 
 En este ejemplo, se utiliza un `ListView` para organizar los elementos del Drawer, con `ListTile` para cada opción de navegación. Cada `ListTile` puede tener un icono, un título y una función `onTap` que define lo que sucede cuando se selecciona.
 
-![](/assets/blog/2024/03/flutter-drawer-basico.png)
-
 ---
 
 ### 4. **Customización del Drawer**
@@ -134,8 +132,6 @@ Drawer(
 
 En este caso, se ha personalizado el encabezado del Drawer para que ocupe un área mayor y se centra un texto en el interior.
 
-![](/assets/blog/2024/03/flutter-drawer-personalizado.png)
-
 #### Añadir íconos, imágenes y texto
 
 Agregar íconos e imágenes a los elementos del Drawer es muy sencillo con el uso de `ListTile` y `leading`, que te permite colocar un ícono antes del texto:
@@ -150,8 +146,6 @@ ListTile(
 ),
 ```
 
-![](/assets/blog/2024/03/flutter-drawer-icono.texto_.png)
-
 Puedes incluso añadir imágenes de perfil o avatares:
 
 ```
@@ -159,8 +153,6 @@ CircleAvatar(
   backgroundImage: NetworkImage('https://example.com/avatar.jpg'),
 ),
 ```
-
-![](/assets/blog/2024/03/flutter-drawer-avatar.png)
 
 ---
 
@@ -183,8 +175,6 @@ ListTile(
   },
 ),
 ```
-
-![](/assets/blog/2024/03/flutter-drawer-navigacion.png)
 
 ---
 
@@ -213,8 +203,6 @@ ListView(
 ),
 ```
 
-![](/assets/blog/2024/03/flutter-drawer-multi-secciones.png)
-
 #### Menús y submenús
 
 Si tu aplicación requiere de submenús, puedes usar el widget `ExpansionTile` dentro del Drawer para mostrar y ocultar opciones de navegación adicionales.
@@ -235,10 +223,6 @@ ExpansionTile(
   ],
 ),
 ```
-
-![](/assets/blog/2024/03/flutter-drawer-menu-expandible-cerrado.png)
-
-![](/assets/blog/2024/03/flutter-drawer-menu-expandible-abierto.png)
 
 ---
 
@@ -365,8 +349,6 @@ ListTile(
 ),
 ```
 
-![](/assets/blog/2024/03/flutter-drawer-animacion.png)
-
 #### Transiciones suaves y fluidas
 
 Otra manera de añadir animaciones es utilizando el widget `Hero` para transiciones entre pantallas. Si tienes imágenes o íconos en el `Drawer`, puedes hacer que se animen suavemente al pasar de una pantalla a otra.
@@ -399,8 +381,6 @@ Drawer(
 );
 ```
 
-![](/assets/blog/2024/03/flutter-drawer-textformfield.png)
-
 Incluir botones de acción dentro del `Drawer` también es muy útil. Por ejemplo, puedes agregar un botón que permita cerrar sesión de manera rápida o iniciar una búsqueda.
 
 ```
@@ -411,8 +391,6 @@ ElevatedButton(
   child: Text('Cerrar sesión'),
 ),
 ```
-
-![](/assets/blog/2024/03/flutter-drawer-button.png)
 
 ---
 
@@ -586,8 +564,6 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 ```
-
-![](/assets/blog/2024/03/flutter-drawer-ejemplo-completo.png)
 
 Este código muestra un `Drawer` con un encabezado personalizado que incluye la imagen de perfil del usuario, así como varias opciones de navegación. Cada `ListTile` lleva a una pantalla diferente, y el `Drawer` se cierra automáticamente tras seleccionar una opción.
 

@@ -278,8 +278,7 @@ Existen otros métodos de Machine Learning que se pueden utilizar para la person
 
 Aquí tienes algunos recursos útiles:
 
-- **Documentación de TensorFlow Lite:** [https://www.tensorflow.org/lite](https://www.google.com/url?sa=E&source=gmail&q=https://www.tensorflow.org/lite)
-- **Librerías de RL para Dart:** [se quitó una URL no válida]
+- **Documentación de TensorFlow Lite:** [https://www.tensorflow.org/lite](https://www.tensorflow.org/lite)
 - **Artículos y tutoriales:** Buscar en Google "Reinforcement Learning Flutter" o "RL for Recommendation Systems".
 
 ## 7. Puntos Relevantes
@@ -310,9 +309,8 @@ Te animamos a seguir explorando el mundo del RL y experimentar con su implementa
 
 Para profundizar en el Aprendizaje por Refuerzo y su aplicación en Flutter, te recomendamos los siguientes recursos:
 
-- **Documentación de TensorFlow Lite:** [https://www.tensorflow.org/lite/](https://www.google.com/url?sa=E&source=gmail&q=https://www.tensorflow.org/lite/)
-- **Librería `tflite` para Flutter:** [se quitó una URL no válida]
-- **Tutorial de TensorFlow Lite en Flutter:** [se quitó una URL no válida]
+- **Documentación de TensorFlow Lite:** [https://www.tensorflow.org/lite/](https://www.tensorflow.org/lite/)
+- **Librería `tflite_flutter`:** [https://pub.dev/packages/tflite_flutter](https://pub.dev/packages/tflite_flutter)
 - **Libro "Deep Reinforcement Learning Hands-On" de Maxim Lapan:** Una guía práctica para aprender RL con ejemplos en Python.
 - **Curso online "Reinforcement Learning Specialization" en Coursera:** Ofrecido por la Universidad de Alberta, este curso cubre los fundamentos del RL y sus aplicaciones.
 

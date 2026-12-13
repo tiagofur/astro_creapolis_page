@@ -213,8 +213,6 @@ Scaffold(
 
 Este código crea una pantalla simple con un título y un mensaje de bienvenida en el centro.
 
-![](/assets/blog/2023/10/scaffold-simples.png)
-
 ### Scaffold con AppBar y FloatingActionButton
 
 Añadiendo un botón de acción flotante:
@@ -237,8 +235,6 @@ Scaffold(
 ```
 
 Aquí, el `FloatingActionButton` ejecuta una acción cuando es presionado.
-
-![](/assets/blog/2023/10/scaffold-AppBar-FloatingActionButton.png)
 
 ### Scaffold con Drawer y BottomNavigationBar
 
@@ -304,8 +300,6 @@ Scaffold(
 ```
 
 Este ejemplo muestra cómo agregar navegación lateral y una barra inferior para navegar entre diferentes secciones de la app.
-
-![](/assets/blog/2023/10/scaffold-drawer-bottonnavigationbar.png)
 
 ### **6. Optimización y buenas prácticas con Scaffold**
 

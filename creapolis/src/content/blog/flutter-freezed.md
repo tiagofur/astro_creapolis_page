@@ -457,9 +457,8 @@ Te invito a explorar más a fondo Freezed y la programación funcional en Dart. 
 
 ### Recursos Adicionales
 
-- **Documentación oficial de Freezed:** [https://pub.dev/packages/freezed](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/freezed)
-- **Ejemplos de Freezed:** [se quitó una URL no válida]
-- **Artículo sobre programación funcional en Dart:** [se quitó una URL no válida]
+- **Documentación oficial de Freezed:** [https://pub.dev/packages/freezed](https://pub.dev/packages/freezed)
+- **Ejemplos de Freezed:** [https://pub.dev/packages/freezed/example](https://pub.dev/packages/freezed/example)
 
 ### Sugerencias de Siguientes Pasos
 

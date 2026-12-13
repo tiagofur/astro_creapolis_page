@@ -1,5 +1,4 @@
 ---
-import { getPepinilloSupportData } from '../../i18n/data/pepinillo-support';
 import type { Lang } from '../../i18n/ui';
 import SupportLayout from './SupportLayout.astro';
 
@@ -7,9 +6,6 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const d = getPepinilloSupportData(lang);
-
-const base = '/proyectos/pepinillo';
 ---
 
 <SupportLayout lang={lang} accent="lime"><slot /></SupportLayout>

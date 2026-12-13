@@ -594,19 +594,17 @@ Para aquellos que deseen profundizar en el mundo de Provider y la gestión de es
 
 **Tutoriales y Artículos:**
 
-- **Flutter Provider - Tutorial Completo:** Una guía paso a paso para aprender Provider con ejemplos prácticos. [se quitó una URL no válida]
 - **Gestión de estados en Flutter, Provider:** Un artículo que explica los fundamentos de Provider con ejemplos sencillos. [dev.to/marcelo/manejo-de-estados-en-flutter-provider-5dkd](https://dev.to/marcelo/manejo-de-estados-en-flutter-provider-5dkd)
-- **Domina la gestión de estados en Flutter con Provider! 🛠️ (Vídeo + Código fuente):** Un recurso con video y código fuente para un aprendizaje interactivo. [se quitó una URL no válida]
 
 **Alternativas a Provider:**
 
 - **BLoC:** Documentación oficial del paquete `flutter_bloc`. [pub.dev/packages/flutter\_bloc](https://pub.dev/packages/flutter_bloc)
 - **Riverpod:** Documentación oficial de Riverpod, con ejemplos y tutoriales. [riverpod.dev](https://riverpod.dev/)
-- **GetX:** Sitio web oficial de GetX, con documentación, ejemplos y comunidad. getx.dev [se quitó una URL no válida]
+- **GetX:** Paquete oficial de GetX, con documentación y ejemplos. [pub.dev/packages/get](https://pub.dev/packages/get)
 
 **Comunidades:**
 
-- **r/FlutterDev (Reddit):** Una comunidad activa de desarrolladores Flutter donde puedes hacer preguntas y compartir tus experiencias. [se quitó una URL no válida]
+- **r/FlutterDev (Reddit):** Una comunidad activa de desarrolladores Flutter donde puedes hacer preguntas y compartir tus experiencias. [reddit.com/r/FlutterDev](https://www.reddit.com/r/FlutterDev/)
 
 ¡Esperamos que estos recursos te inspiren a seguir aprendiendo y mejorando tus habilidades en el desarrollo Flutter!
 

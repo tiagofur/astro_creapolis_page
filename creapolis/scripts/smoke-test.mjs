@@ -16,7 +16,7 @@
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
 let passed = 0;
@@ -33,14 +33,14 @@ function check(name, condition, detail = '') {
   } else {
     failed++;
     failures.push({ name, detail });
-    console.error(`  ✗ ${name}${detail ? ' — ' + detail : ''}`);
+    console.error(`  ✗ ${name}${detail ? ` — ${detail}` : ''}`);
   }
 }
 
 function warn(name, detail = '') {
   warnings++;
   warns.push({ name, detail });
-  console.warn(`  ⚠ ${name}${detail ? ' — ' + detail : ''}`);
+  console.warn(`  ⚠ ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
 function readHTML(path) {
@@ -53,10 +53,6 @@ function readHTML(path) {
 
 function fileExists(path) {
   return existsSync(path);
-}
-
-function countOccurrences(str, pattern) {
-  return (str.match(new RegExp(pattern, 'g')) || []).length;
 }
 
 // ─── Test Suites ───
@@ -110,6 +106,9 @@ const criticalRoutes = [
   { path: 'privacy-policy/index.html', name: 'Privacy Policy (EN)' },
   { path: 'eliminar-cuenta/index.html', name: 'Delete Account (ES)' },
   { path: 'delete-account/index.html', name: 'Delete Account (EN)' },
+  { path: 'termos-de-uso/index.html', name: 'Terms (PT)' },
+  { path: 'privacidade/index.html', name: 'Privacy (PT)' },
+  { path: 'excluir-conta/index.html', name: 'Delete Account (PT)' },
   // 404
   { path: 'es/404/index.html', name: 'ES 404' },
   { path: 'en/404/index.html', name: 'EN 404' },
@@ -354,7 +353,9 @@ if (existsSync(astroDir)) {
   // don't count against the initial budget.
   const homeHtml = readFileSync(join(DIST, 'es', 'index.html'), 'utf-8');
   const referencedJs = new Set(
-    [...homeHtml.matchAll(/\/_astro\/[\w.-]+\.js/g)].map((m) => m[0].split('/').pop()),
+    [...homeHtml.matchAll(/\/_astro\/[\w.-]+\.js/g)].map((m) =>
+      m[0].split('/').pop(),
+    ),
   );
   let totalJS = 0;
   for (const f of jsFiles) {
@@ -362,7 +363,11 @@ if (existsSync(astroDir)) {
       totalJS += statSync(join(astroDir, f)).size;
     }
   }
-  check(`JS budget (< 10KB eager)`, totalJS < 10240, `Eager JS: ${totalJS} bytes (${referencedJs.size} files referenced)`);
+  check(
+    `JS budget (< 10KB eager)`,
+    totalJS < 10240,
+    `Eager JS: ${totalJS} bytes (${referencedJs.size} files referenced)`,
+  );
 
   // Check OG images
   const ogDir = join(DIST, 'og');
@@ -414,7 +419,7 @@ console.log('══════════════════════�
 if (failures.length > 0) {
   console.log('FAILURES:');
   for (const f of failures) {
-    console.log(`  ✗ ${f.name}${f.detail ? ' — ' + f.detail : ''}`);
+    console.log(`  ✗ ${f.name}${f.detail ? ` — ${f.detail}` : ''}`);
   }
   console.log('');
 }
@@ -422,7 +427,7 @@ if (failures.length > 0) {
 if (warns.length > 0) {
   console.log('WARNINGS:');
   for (const w of warns) {
-    console.log(`  ⚠ ${w.name}${w.detail ? ' — ' + w.detail : ''}`);
+    console.log(`  ⚠ ${w.name}${w.detail ? ` — ${w.detail}` : ''}`);
   }
   console.log('');
 }

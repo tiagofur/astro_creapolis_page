@@ -352,10 +352,8 @@ Recuerda que el desarrollo de software es un proceso iterativo. A medida que tu 
 
 Para profundizar en el tema de las pruebas en Flutter, te recomiendo los siguientes recursos:
 
-- [Documentación oficial de Flutter sobre pruebas](https://www.google.com/url?sa=E&source=gmail&q=https://docs.flutter.dev/testing)
-- [Flutter testing cheatsheet](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/docs/cookbook/testing/widget/introduction)
-- Artículo: "Testing Flutter applications" [se quitó una URL no válida]
-- Video: "Flutter Testing Tutorial" [se quitó una URL no válida]
+- [Documentación oficial de Flutter sobre pruebas](https://docs.flutter.dev/testing)
+- [Flutter testing cheatsheet](https://flutter.dev/docs/cookbook/testing/widget/introduction)
 
 ### Sugerencias de siguientes pasos
 

@@ -6,10 +6,10 @@ import {
 } from '../../i18n/data/products';
 import type { Lang } from '../../i18n/ui';
 import { getLocalizedPath, useTranslations } from '../../i18n/utils';
+import CmyDots from '../brand/CmyDots.astro';
+import CubePyramid from '../brand/CubePyramid.astro';
 import Footer from '../Footer.astro';
 import Nav from '../Nav.astro';
-import CubePyramid from '../brand/CubePyramid.astro';
-import CmyDots from '../brand/CmyDots.astro';
 
 interface Props {
   lang: Lang;
@@ -94,7 +94,7 @@ const contactPath = getLocalizedPath(lang, '/contacto');
           <div class="product-card-body">
             <h3>{product.name}</h3>
             <span class="product-category-title">{product.category}</span>
-            <p>{product.seo.description}</p>
+            <p>{product.seo.description[lang]}</p>
           </div>
 
           <div class="product-card-footer">

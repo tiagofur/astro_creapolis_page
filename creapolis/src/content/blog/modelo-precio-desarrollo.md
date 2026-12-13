@@ -1,6 +1,6 @@
 ---
 title: "Modelos de precio para desarrollo de software: cómo cobramos"
-description: "Transparentamos cómo定价amos proyectos. Por qué no usamos hourly rate y qué modelo funciona mejor para cada caso."
+description: "Transparentamos cómo cotizamos proyectos. Por qué no usamos hourly rate y qué modelo funciona mejor para cada caso."
 pubDate: "2025-03-25"
 author: "tiagofur"
 tags: ["pricing", "modelo", "desarrollo"]
@@ -24,7 +24,7 @@ Una de las preguntas más difíciles: ¿cuánto cuesta? Y la respuesta honesta e
 
 **Contras:**
 - El cliente no tiene visibilidad del costo total
-- Sin incentive to be eficiente
+- Sin incentivo para ser eficiente
 - Puede escalar way más de lo esperado
 
 **Cuándo usarlo:**

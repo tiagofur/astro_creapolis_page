@@ -49,7 +49,7 @@ Una decisión que afecta todo el ciclo de vida de tu proyecto. Aquí te ayudamos
 - Menos soporte para watchOS, TVOS
 
 **Cuándo usarlo:**
-- Startups que necesitan迭代 rápido
+- Startups que necesitan iterar rápido
 - Apps con diseño muy personalizado
 - MVP con presupuesto limitado
 - Cuando el tiempo de mercado es crítico

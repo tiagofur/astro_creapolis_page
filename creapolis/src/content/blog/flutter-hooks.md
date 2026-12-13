@@ -63,7 +63,7 @@ El uso de Hooks en Flutter ofrece numerosas ventajas, entre las que destacan:
 - **Mayor facilidad para probar componentes**: Los Hooks facilitan la creación de pruebas unitarias para tus componentes.
 - **Mayor rendimiento**: En algunos casos, el uso de Hooks puede mejorar el rendimiento de tu aplicación.
 
-En resumen, los Hooks son una herramienta poderosa que ha transformado la forma en que construimos aplicaciones Flutter. Al permitirnos gestionar el estado y los efectos secundarios de manera más灵活 y eficiente, los Hooks nos ayudan a crear aplicaciones más limpias, reutilizables y fáciles de mantener.
+En resumen, los Hooks son una herramienta poderosa que ha transformado la forma en que construimos aplicaciones Flutter. Al permitirnos gestionar el estado y los efectos secundarios de manera más flexible y eficiente, los Hooks nos ayudan a crear aplicaciones más limpias, reutilizables y fáciles de mantener.
 
 ## useState: Gestionando el estado de tus componentes
 
@@ -520,7 +520,7 @@ En el mundo del desarrollo de Flutter, la gestión del estado es un aspecto fund
 
 Antes de la llegada de los Hooks, la gestión del estado en Flutter se realizaba principalmente a través de los componentes con estado (StatefulWidget). Si bien estos componentes son útiles, pueden volverse engorrosos y difíciles de mantener a medida que la complejidad de la aplicación aumenta.
 
-Los Hooks ofrecen una alternativa más灵活 y eficiente para la gestión del estado. Al permitirnos usar funciones para gestionar el estado, los Hooks nos brindan una mayor flexibilidad y nos ayudan a escribir código más limpio, reutilizable y fácil de probar.
+Los Hooks ofrecen una alternativa más flexible y eficiente para la gestión del estado. Al permitirnos usar funciones para gestionar el estado, los Hooks nos brindan una mayor flexibilidad y nos ayudan a escribir código más limpio, reutilizable y fácil de probar.
 
 ### Hooks y `setState`
 

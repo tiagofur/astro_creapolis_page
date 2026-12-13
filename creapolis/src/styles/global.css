@@ -564,6 +564,7 @@ em,
   pointer-events: auto;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: selectors target different elements (nav vs footer/mobile menu) */
 .mobile-menu a {
   padding: 14px 16px;
   border-radius: var(--r-md);
@@ -764,6 +765,7 @@ em,
   opacity: 0.55;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: selectors target different elements (nav vs footer/mobile menu) */
 .footer-brand span {
   font-weight: 500;
   font-size: 0.9375rem;
@@ -776,6 +778,7 @@ em,
   gap: 16px 24px;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: selectors target different elements (nav vs footer/mobile menu) */
 .footer-links a {
   font-size: 0.875rem;
   color: var(--ink-3);
@@ -804,6 +807,7 @@ em,
   font-weight: 500;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: selectors target different elements (nav vs footer/mobile menu) */
 .footer-col a {
   display: block;
   padding: 4px 0;
@@ -1112,6 +1116,7 @@ em,
 
 /* Button/link specific: outline + soft ink halo */
 button:focus-visible,
+/* biome-ignore lint/style/noDescendingSpecificity: global focus ring intentionally overrides component hover styles */
 a:focus-visible,
 [role="button"]:focus-visible {
   outline: 2px solid var(--ink);

@@ -1136,9 +1136,8 @@ El mundo del desarrollo móvil está en constante evolución, y Dart junto con F
 
 **Recursos adicionales:**
 
-- [Documentación oficial de Dart](https://www.google.com/url?sa=E&source=gmail&q=https://dart.dev/guides)
-- [DartPad](https://www.google.com/url?sa=E&source=gmail&q=https://dartpad.dev/)
-- Tutoriales de Dart en YouTube [se quitó una URL no válida]
+- [Documentación oficial de Dart](https://dart.dev/guides)
+- [DartPad](https://dartpad.dev/)
 
 ### Sugerencias de siguientes pasos
 

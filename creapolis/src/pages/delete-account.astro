@@ -7,7 +7,7 @@ const lastUpdated = '22 de abril de 2026';
 ---
 
 <Layout lang="en" title="Delete Account — Creapolis" description="Delete your account from any Creapolis app and all associated data permanently.">
-  <Nav />
+  <Nav lang="en" />
 
   <section class="legal-page">
     <div class="legal-inner">
@@ -19,11 +19,10 @@ const lastUpdated = '22 de abril de 2026';
 
       <p class="intro">This page allows you to request deletion of your account in any Creapolis application (Solennix, Pikle, Películas and future apps) and all associated personal data. Deletion is permanent and irreversible.</p>
 
-      <p class="lang-note">También disponible en <a href="/eliminar-cuenta">español</a>.</p>
-
       <div class="matrix-grid">
         <div class="matrix-col matrix-col-deleted">
           <h2 class="matrix-heading"><span class="matrix-dot" aria-hidden="true"></span>What gets deleted?</h2>
+          <p class="matrix-lead">When you delete your account, the following is permanently erased:</p>
           <ul>
             <li><strong>Profile:</strong> name, email, phone, business name.</li>
             <li><strong>Operational data:</strong> everything you created — events, tasks, contacts, quotes, contracts, inventory, statistics, notes.</li>
@@ -147,7 +146,7 @@ const lastUpdated = '22 de abril de 2026';
     </div>
   </section>
 
-  <Footer />
+  <Footer lang="en" />
 </Layout>
 
 <style>
@@ -184,17 +183,7 @@ const lastUpdated = '22 de abril de 2026';
     background: var(--chalk);
     border-left: 3px solid var(--c-magenta);
     border-radius: 0 var(--r-md) var(--r-md) 0;
-    margin: 0 0 16px;
-  }
-  .lang-note {
-    font-family: var(--font-mono); font-size: 0.85rem;
-    color: var(--ink-3);
     margin: 0 0 40px;
-  }
-  .lang-note a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .legal-page h2 {
     font-size: 1.4rem; line-height: 1.25;
@@ -244,7 +233,7 @@ const lastUpdated = '22 de abril de 2026';
     padding: 26px 24px;
     min-width: 0;
   }
-  .matrix-heading {
+  .legal-page .matrix-heading {
     display: flex;
     align-items: center;
     gap: 9px;
@@ -265,6 +254,11 @@ const lastUpdated = '22 de abril de 2026';
   }
   .matrix-col-deleted .matrix-dot { background: var(--c-magenta); }
   .matrix-col-retained .matrix-dot { background: var(--c-cyan); }
+  .matrix-lead {
+    font-size: 0.92rem !important;
+    color: var(--ink-3) !important;
+    margin: 0 0 6px !important;
+  }
   .matrix-col ul {
     list-style: none;
     padding: 0;

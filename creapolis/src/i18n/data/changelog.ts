@@ -13,11 +13,7 @@
  */
 
 export type ChangeCategory =
-  | 'added'
-  | 'improved'
-  | 'fixed'
-  | 'removed'
-  | 'security';
+  'added' | 'improved' | 'fixed' | 'removed' | 'security';
 
 export interface ChangeEntry {
   category: ChangeCategory;

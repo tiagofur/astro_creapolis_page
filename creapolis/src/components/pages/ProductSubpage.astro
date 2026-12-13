@@ -1,0 +1,85 @@
+---
+/**
+ * ProductSubpage.astro — Renders any product hub sub-page (guide, tips,
+ * feedback, changelog, privacy) in any locale.
+ *
+ * Shared by the three localized routes:
+ *   /es/proyectos/[slug]/[page]
+ *   /en/projects/[slug]/[page]
+ *   /pt/projetos/[slug]/[page]
+ * so every language gets exactly the same structure.
+ */
+import { getPepinilloSupportData } from '../../i18n/data/pepinillo-support';
+import {
+  getProductPageMeta,
+  type ProductPage,
+} from '../../i18n/data/product-pages';
+import { getSolennixSupportData } from '../../i18n/data/solennix-support';
+import { getSGSupportData } from '../../i18n/data/subscription-guardian-support';
+import type { Lang } from '../../i18n/ui';
+import ChangelogContent from './ChangelogContent.astro';
+import PepinilloFeedbackContent from './PepinilloFeedbackContent.astro';
+import PepinilloGuideContent from './PepinilloGuideContent.astro';
+import PepinilloTipsContent from './PepinilloTipsContent.astro';
+import PrivacyAppendixContent from './PrivacyAppendixContent.astro';
+import ProductHubLayout from './ProductHubLayout.astro';
+import SGFeedbackContent from './SGFeedbackContent.astro';
+import SGGuideContent from './SGGuideContent.astro';
+import SGTipsContent from './SGTipsContent.astro';
+import SolennixFeedbackContent from './SolennixFeedbackContent.astro';
+import SolennixGuideContent from './SolennixGuideContent.astro';
+import SolennixTipsContent from './SolennixTipsContent.astro';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  page: ProductPage;
+}
+
+const { lang, slug, page } = Astro.props;
+
+const supportContent = {
+  solennix: {
+    data: getSolennixSupportData,
+    guide: SolennixGuideContent,
+    tips: SolennixTipsContent,
+    feedback: SolennixFeedbackContent,
+  },
+  pepinillo: {
+    data: getPepinilloSupportData,
+    guide: PepinilloGuideContent,
+    tips: PepinilloTipsContent,
+    feedback: PepinilloFeedbackContent,
+  },
+  'subscription-guardian': {
+    data: getSGSupportData,
+    guide: SGGuideContent,
+    tips: SGTipsContent,
+    feedback: SGFeedbackContent,
+  },
+} as const;
+
+type SupportSlug = keyof typeof supportContent;
+const support =
+  slug in supportContent ? supportContent[slug as SupportSlug] : undefined;
+
+const meta = getProductPageMeta(slug, page, lang, support?.data(lang));
+// ProductHubLayout names the feedback page "support" in its sidebar.
+const currentPage = page === 'feedback' ? 'support' : page;
+const Content =
+  page === 'guide' || page === 'tips' || page === 'feedback'
+    ? support?.[page]
+    : undefined;
+---
+
+<ProductHubLayout
+  lang={lang}
+  slug={slug}
+  currentPage={currentPage}
+  title={meta.title}
+  description={meta.description}
+>
+  {page === 'changelog' && <ChangelogContent lang={lang} slug={slug} />}
+  {page === 'privacy' && <PrivacyAppendixContent lang={lang} slug={slug} />}
+  {Content && <Content lang={lang} />}
+</ProductHubLayout>

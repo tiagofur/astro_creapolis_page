@@ -15,7 +15,7 @@ export default defineConfig({
     locales: ['es', 'en', 'pt'],
     routing: {
       prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
+      redirectToDefaultLocale: false, // / lo resuelve public/index.html (detección de idioma)
     },
   },
   redirects: {
@@ -45,15 +45,13 @@ export default defineConfig({
     '/proyectos/solennix/guide': '/es/proyectos/solennix/guide',
     '/proyectos/solennix/tips': '/es/proyectos/solennix/tips',
     '/proyectos/solennix/feedback': '/es/proyectos/solennix/feedback',
-    // EN/PT translated product routes → canonical /proyectos/ routes
-    '/en/projects/solennix': '/en/proyectos/solennix',
-    '/en/projects/solennix/guide': '/en/proyectos/solennix/guide',
-    '/en/projects/solennix/tips': '/en/proyectos/solennix/tips',
-    '/en/projects/solennix/feedback': '/en/proyectos/solennix/feedback',
-    '/pt/projetos/solennix': '/pt/proyectos/solennix',
-    '/pt/projetos/solennix/guide': '/pt/proyectos/solennix/guide',
-    '/pt/projetos/solennix/tips': '/pt/proyectos/solennix/tips',
-    '/pt/projetos/solennix/feedback': '/pt/proyectos/solennix/feedback',
+    '/proyectos/subscription-guardian': '/es/proyectos/subscription-guardian',
+    '/proyectos/subscription-guardian/guide': '/es/proyectos/subscription-guardian/guide',
+    '/proyectos/subscription-guardian/tips': '/es/proyectos/subscription-guardian/tips',
+    '/proyectos/subscription-guardian/feedback': '/es/proyectos/subscription-guardian/feedback',
+    // URLs antiguas de Solennix en EN/PT → rutas localizadas
+    '/en/proyectos/solennix': '/en/projects/solennix',
+    '/pt/proyectos/solennix': '/pt/projetos/solennix',
   },
   integrations: [
     sitemap({
@@ -61,7 +59,7 @@ export default defineConfig({
         locales: { es: 'es-MX', en: 'en-US', pt: 'pt-BR' },
         defaultLocale: 'es',
       },
-      filter: (page) => !page.includes('/404') && !page.includes('/privacidad') && !page.includes('/terminos') && !page.includes('/eliminar-cuenta') && !page.includes('/privacy-policy') && !page.includes('/delete-account') && !page.includes('/terms-of-use'),
+      filter: (page) => !page.includes('/404') && !page.includes('/privacidad') && !page.includes('/terminos') && !page.includes('/eliminar-cuenta') && !page.includes('/privacy-policy') && !page.includes('/delete-account') && !page.includes('/terms-of-use') && !page.includes('/privacidade') && !page.includes('/termos-de-uso') && !page.includes('/excluir-conta'),
       changefreq: 'weekly',
       priority: 0.7,
     }),

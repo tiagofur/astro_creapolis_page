@@ -1,6 +1,7 @@
 ---
 import { getSolennixSupportData } from '../../i18n/data/solennix-support';
 import type { Lang } from '../../i18n/ui';
+import { getLocalizedPath } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -30,7 +31,7 @@ const tp = getSolennixSupportData(lang).tips;
     <h3>{tp.nextTitle}</h3>
     <div class="sup-link-grid">
       {tp.nextCards.map((c) => (
-        <a href={`/${lang}${c.href}`} class="sup-next-card">
+        <a href={getLocalizedPath(lang, c.href)} class="sup-next-card">
           <span class="next-icon">{c.icon}</span>
           <div>
             <span class="next-title">{c.title}</span>

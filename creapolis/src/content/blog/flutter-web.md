@@ -342,9 +342,8 @@ El futuro de Flutter en el desarrollo web es prometedor. A medida que la tecnolo
 
 ### Recursos Adicionales
 
-- Documentación oficial de Flutter web: [https://flutter.dev/web](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/web)
-- Artículos y tutoriales sobre Flutter web: [se quitó una URL no válida]
-- Comunidad de Flutter: [https://flutter.dev/community](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/community)
+- Documentación oficial de Flutter web: [https://flutter.dev/web](https://flutter.dev/web)
+- Comunidad de Flutter: [https://flutter.dev/community](https://flutter.dev/community)
 
 ### Sugerencias de Siguientes Pasos
 

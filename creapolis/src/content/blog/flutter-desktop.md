@@ -32,7 +32,7 @@ Antes de sumergirnos en el emocionante mundo de Flutter Desktop, necesitamos pre
 
 #### **Instalación del SDK de Flutter:**
 
-**1. Descarga el SDK de Flutter:** Visita la página oficial de Flutter ([https://flutter.dev/](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/)) y descarga la última versión estable del SDK para tu sistema operativo (Windows, macOS o Linux).
+**1. Descarga el SDK de Flutter:** Visita la página oficial de Flutter ([https://flutter.dev/](https://flutter.dev/)) y descarga la última versión estable del SDK para tu sistema operativo (Windows, macOS o Linux).
 
 **2. Extrae el archivo:** Descomprime el archivo descargado en una ubicación de tu elección. Por ejemplo, en Windows puedes extraerlo en `C:\src\flutter`.
 
@@ -662,18 +662,18 @@ Te animamos a explorar las posibilidades que Flutter Desktop te ofrece. Experime
 
 **Recursos adicionales:**
 
-- [Documentación oficial de Flutter](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/docs)
-- [Flutter desktop](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/desktop)
-- [Ejemplos de aplicaciones Flutter de escritorio](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/showcase)
-- [Paquetes Flutter](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/)
+- [Documentación oficial de Flutter](https://flutter.dev/docs)
+- [Flutter desktop](https://flutter.dev/desktop)
+- [Ejemplos de aplicaciones Flutter de escritorio](https://flutter.dev/showcase)
+- [Paquetes Flutter](https://pub.dev/)
 
 ### 15. Recursos Adicionales:
 
-- **Documentación oficial de Flutter para desktop:** [https://flutter.dev/desktop](https://www.google.com/url?sa=E&source=gmail&q=https://www.google.com/url?sa=E%26source=gmail%26q=https://flutter.dev/desktop)
-- **`path_provider`:** https://pub.dev/packages/path\_provider [se quitó una URL no válida]
-- **`file_picker`:** https://pub.dev/packages/file\_picker [se quitó una URL no válida]
-- **`sqflite`:** https://pub.dev/packages/sqflite [se quitó una URL no válida]
-- **`http`:** https://pub.dev/packages/http [se quitó una URL no válida]
+- **Documentación oficial de Flutter para desktop:** [https://flutter.dev/desktop](https://flutter.dev/desktop)
+- **`path_provider`:** [pub.dev/packages/path_provider](https://pub.dev/packages/path_provider)
+- **`file_picker`:** [pub.dev/packages/file_picker](https://pub.dev/packages/file_picker)
+- **`sqflite`:** [pub.dev/packages/sqflite](https://pub.dev/packages/sqflite)
+- **`http`:** [pub.dev/packages/http](https://pub.dev/packages/http)
 
 ### 16. Sugerencias de siguientes pasos:
 

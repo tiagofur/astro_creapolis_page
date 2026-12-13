@@ -1,9 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
-import Footer from '../../components/Footer.astro';
-import Nav from '../../components/Nav.astro';
 import CmyDots from '../../components/brand/CmyDots.astro';
 import CubePyramid from '../../components/brand/CubePyramid.astro';
+import Footer from '../../components/Footer.astro';
+import Nav from '../../components/Nav.astro';
 import { getHomeServices, getHomeSteps } from '../../i18n/data/home';
 import type { Lang } from '../../i18n/ui';
 import {
@@ -12,7 +11,7 @@ import {
   useTranslations,
 } from '../../i18n/utils';
 import Layout from '../../layouts/Layout.astro';
-import { getPostDescription } from '../../utils/post';
+import { getPostDescription, getPublishedPosts } from '../../utils/post';
 
 export function getStaticPaths() {
   return [
@@ -25,7 +24,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getPublishedPosts();
 const latestPosts = allPosts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
@@ -123,8 +122,18 @@ const ownApps = [
     slug: 'solennix',
     num: '01',
     name: 'Solennix',
-    category: lang === 'es' ? 'CRM y Operaciones para Eventos' : lang === 'en' ? 'Event CRM & Operations' : 'CRM e Operações para Eventos',
-    summary: lang === 'es' ? 'Cotizaciones, contratos, inventario y finanzas en Web, iOS y Android.' : lang === 'en' ? 'Quotes, contracts, inventory, and billing across Web, iOS, and Android.' : 'Orçamentos, contratos, inventário e finanças na Web, iOS e Android.',
+    category:
+      lang === 'es'
+        ? 'CRM y Operaciones para Eventos'
+        : lang === 'en'
+          ? 'Event CRM & Operations'
+          : 'CRM e Operações para Eventos',
+    summary:
+      lang === 'es'
+        ? 'Cotizaciones, contratos, inventario y finanzas en Web, iOS y Android.'
+        : lang === 'en'
+          ? 'Quotes, contracts, inventory, and billing across Web, iOS, and Android.'
+          : 'Orçamentos, contratos, inventário e finanças na Web, iOS e Android.',
     platforms: ['Web', 'iOS', 'Android'],
     status: 'Live',
     accent: 'var(--c-cyan)',
@@ -134,8 +143,18 @@ const ownApps = [
     slug: 'pepinillo',
     num: '02',
     name: 'Pepinillo',
-    category: lang === 'es' ? 'Productividad & Enfoque' : lang === 'en' ? 'Productivity & Focus' : 'Produtividade & Foco',
-    summary: lang === 'es' ? 'Timer nativo en Kotlin Compose y SwiftUI publicado en ambas tiendas.' : lang === 'en' ? 'Native Kotlin Compose and SwiftUI timer live on both stores.' : 'Timer nativo em Kotlin Compose e SwiftUI nas duas lojas.',
+    category:
+      lang === 'es'
+        ? 'Productividad & Enfoque'
+        : lang === 'en'
+          ? 'Productivity & Focus'
+          : 'Produtividade & Foco',
+    summary:
+      lang === 'es'
+        ? 'Timer nativo en Kotlin Compose y SwiftUI publicado en ambas tiendas.'
+        : lang === 'en'
+          ? 'Native Kotlin Compose and SwiftUI timer live on both stores.'
+          : 'Timer nativo em Kotlin Compose e SwiftUI nas duas lojas.',
     platforms: ['iOS', 'Android'],
     status: 'Live',
     accent: 'var(--c-yellow)',
@@ -144,9 +163,19 @@ const ownApps = [
   {
     slug: 'peliculas',
     num: '03',
-    name: lang === 'es' ? 'Películas' : 'Movies',
-    category: lang === 'es' ? 'Catálogo & Entretenimiento' : lang === 'en' ? 'Entertainment Catalog' : 'Catálogo & Entretenimento',
-    summary: lang === 'es' ? 'Cartelera, trailers y listas personalizadas con Flutter.' : lang === 'en' ? 'Showtimes, trailers, and watchlists built with Flutter.' : 'Filmes em cartaz, trailers e listas com Flutter.',
+    name: 'Películas',
+    category:
+      lang === 'es'
+        ? 'Catálogo & Entretenimiento'
+        : lang === 'en'
+          ? 'Entertainment Catalog'
+          : 'Catálogo & Entretenimento',
+    summary:
+      lang === 'es'
+        ? 'Cartelera, trailers y listas personalizadas con Flutter.'
+        : lang === 'en'
+          ? 'Showtimes, trailers, and watchlists built with Flutter.'
+          : 'Filmes em cartaz, trailers e listas com Flutter.',
     platforms: ['Android'],
     status: 'Live',
     accent: 'var(--c-magenta)',
@@ -156,8 +185,18 @@ const ownApps = [
     slug: 'subscription-guardian',
     num: '04',
     name: 'Subscription Guardian',
-    category: lang === 'es' ? 'Finanzas Personales iOS' : lang === 'en' ? 'iOS Personal Finance' : 'Finanças Pessoais iOS',
-    summary: lang === 'es' ? 'Control de suscripciones 100% privado con SwiftUI y SwiftData.' : lang === 'en' ? '100% private subscription tracker built with SwiftUI and SwiftData.' : 'Controle de assinaturas 100% privado em SwiftUI.',
+    category:
+      lang === 'es'
+        ? 'Finanzas Personales iOS'
+        : lang === 'en'
+          ? 'iOS Personal Finance'
+          : 'Finanças Pessoais iOS',
+    summary:
+      lang === 'es'
+        ? 'Control de suscripciones 100% privado con SwiftUI y SwiftData.'
+        : lang === 'en'
+          ? '100% private subscription tracker built with SwiftUI and SwiftData.'
+          : 'Controle de assinaturas 100% privado em SwiftUI.',
     platforms: ['iOS'],
     status: 'Pre-launch',
     accent: 'var(--key)',
@@ -195,19 +234,22 @@ const cases = {
   es: [
     {
       before: 'Excel, WhatsApp y contratos en papel para organizar eventos',
-      after: 'Solennix: cotizaciones, contratos, inventario y finanzas en un sistema propio',
+      after:
+        'Solennix: cotizaciones, contratos, inventario y finanzas en un sistema propio',
       cta: 'Ver el caso',
       href: getLocalizedPath(lang, '/proyectos/solennix'),
     },
     {
       before: 'Una idea de app de enfoque sin presencia en tiendas',
-      after: 'Pepinillo: timer nativo en Kotlin & SwiftUI, publicado en App Store y Google Play',
+      after:
+        'Pepinillo: timer nativo en Kotlin & SwiftUI, publicado en App Store y Google Play',
       cta: 'Ver la app',
       href: getLocalizedPath(lang, '/proyectos/pepinillo'),
     },
     {
       before: 'Prospectos esperando horas una respuesta por WhatsApp',
-      after: 'Un agente de IA que responde en segundos y agenda citas solo — pruébalo aquí mismo',
+      after:
+        'Un agente de IA que responde en segundos y agenda citas solo — pruébalo aquí mismo',
       cta: 'Ver cómo funciona',
       href: getLocalizedPath(lang, '/servicios#ai-agents'),
     },
@@ -215,19 +257,22 @@ const cases = {
   en: [
     {
       before: 'Spreadsheets, WhatsApp, and paper contracts to run events',
-      after: 'Solennix: quotes, contracts, inventory, and billing in one owned system',
+      after:
+        'Solennix: quotes, contracts, inventory, and billing in one owned system',
       cta: 'See the case',
       href: getLocalizedPath(lang, '/proyectos/solennix'),
     },
     {
       before: 'A focus-app idea with no store presence',
-      after: 'Pepinillo: a native Kotlin & SwiftUI timer live on the App Store and Google Play',
+      after:
+        'Pepinillo: a native Kotlin & SwiftUI timer live on the App Store and Google Play',
       cta: 'See the app',
       href: getLocalizedPath(lang, '/proyectos/pepinillo'),
     },
     {
       before: 'Leads waiting hours for a WhatsApp reply',
-      after: 'An AI agent that answers in seconds and books meetings on its own — try it right here',
+      after:
+        'An AI agent that answers in seconds and books meetings on its own — try it right here',
       cta: 'See how it works',
       href: getLocalizedPath(lang, '/servicios#ai-agents'),
     },
@@ -235,19 +280,22 @@ const cases = {
   pt: [
     {
       before: 'Planilhas, WhatsApp e contratos no papel para organizar eventos',
-      after: 'Solennix: orçamentos, contratos, inventário e finanças em um sistema próprio',
+      after:
+        'Solennix: orçamentos, contratos, inventário e finanças em um sistema próprio',
       cta: 'Ver o caso',
       href: getLocalizedPath(lang, '/projetos/solennix'),
     },
     {
       before: 'Uma ideia de app de foco sem presença nas lojas',
-      after: 'Pepinillo: timer nativo em Kotlin & SwiftUI publicado na App Store e Google Play',
+      after:
+        'Pepinillo: timer nativo em Kotlin & SwiftUI publicado na App Store e Google Play',
       cta: 'Ver o app',
       href: getLocalizedPath(lang, '/projetos/pepinillo'),
     },
     {
       before: 'Prospectos esperando horas por uma resposta no WhatsApp',
-      after: 'Um agente de IA que responde em segundos e agenda reuniões sozinho — teste aqui mesmo',
+      after:
+        'Um agente de IA que responde em segundos e agenda reuniões sozinho — teste aqui mesmo',
       cta: 'Ver como funciona',
       href: getLocalizedPath(lang, '/servicos#ai-agents'),
     },
@@ -284,11 +332,31 @@ const comparison = {
     agencyLabel: 'Agencia tradicional',
     nocodeLabel: 'No-code / plantilla',
     rows: [
-      { crit: 'El código y los datos son 100% tuyos', agency: false, nocode: false },
-      { crit: 'Hablas directo con quien programa', agency: false, nocode: false },
-      { crit: 'Precio cerrado por fase, sin sorpresas', agency: false, nocode: true },
-      { crit: 'Se adapta a tu flujo real de trabajo', agency: true, nocode: false },
-      { crit: 'Crece e integra tus otros sistemas', agency: true, nocode: false },
+      {
+        crit: 'El código y los datos son 100% tuyos',
+        agency: false,
+        nocode: false,
+      },
+      {
+        crit: 'Hablas directo con quien programa',
+        agency: false,
+        nocode: false,
+      },
+      {
+        crit: 'Precio cerrado por fase, sin sorpresas',
+        agency: false,
+        nocode: true,
+      },
+      {
+        crit: 'Se adapta a tu flujo real de trabajo',
+        agency: true,
+        nocode: false,
+      },
+      {
+        crit: 'Crece e integra tus otros sistemas',
+        agency: true,
+        nocode: false,
+      },
     ],
   },
   en: {
@@ -300,11 +368,27 @@ const comparison = {
     agencyLabel: 'Traditional agency',
     nocodeLabel: 'No-code template',
     rows: [
-      { crit: 'The code and data are 100% yours', agency: false, nocode: false },
-      { crit: 'You talk directly to the person building it', agency: false, nocode: false },
-      { crit: 'Fixed price per phase, no surprises', agency: false, nocode: true },
+      {
+        crit: 'The code and data are 100% yours',
+        agency: false,
+        nocode: false,
+      },
+      {
+        crit: 'You talk directly to the person building it',
+        agency: false,
+        nocode: false,
+      },
+      {
+        crit: 'Fixed price per phase, no surprises',
+        agency: false,
+        nocode: true,
+      },
       { crit: 'Fits your real workflow', agency: true, nocode: false },
-      { crit: 'Grows and integrates your other systems', agency: true, nocode: false },
+      {
+        crit: 'Grows and integrates your other systems',
+        agency: true,
+        nocode: false,
+      },
     ],
   },
   pt: {
@@ -316,17 +400,43 @@ const comparison = {
     agencyLabel: 'Agência tradicional',
     nocodeLabel: 'No-code / template',
     rows: [
-      { crit: 'O código e os dados são 100% seus', agency: false, nocode: false },
-      { crit: 'Você fala direto com quem programa', agency: false, nocode: false },
-      { crit: 'Preço fechado por fase, sem surpresas', agency: false, nocode: true },
+      {
+        crit: 'O código e os dados são 100% seus',
+        agency: false,
+        nocode: false,
+      },
+      {
+        crit: 'Você fala direto com quem programa',
+        agency: false,
+        nocode: false,
+      },
+      {
+        crit: 'Preço fechado por fase, sem surpresas',
+        agency: false,
+        nocode: true,
+      },
       { crit: 'Se adapta ao seu fluxo real', agency: true, nocode: false },
-      { crit: 'Cresce e integra seus outros sistemas', agency: true, nocode: false },
+      {
+        crit: 'Cresce e integra seus outros sistemas',
+        agency: true,
+        nocode: false,
+      },
     ],
   },
 }[lang];
 
-const heroCta = lang === 'es' ? 'Cotizar proyecto' : lang === 'en' ? 'Get a quote' : 'Orçar projeto';
-const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View services' : 'Ver serviços';
+const heroCta =
+  lang === 'es'
+    ? 'Cotizar proyecto'
+    : lang === 'en'
+      ? 'Get a quote'
+      : 'Orçar projeto';
+const heroCta2 =
+  lang === 'es'
+    ? 'Ver servicios'
+    : lang === 'en'
+      ? 'View services'
+      : 'Ver serviços';
 ---
 
 <Layout lang={lang} ogImage="/og/home.svg">
@@ -382,7 +492,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
     <!-- ═══════════════════════════════════════════════════════════════
          2. CAPABILITIES — discrete hairline rows (what we build)
          ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-tight" aria-label={lang === 'es' ? 'Qué construimos' : 'What we build'}>
+    <section class="section-tight" aria-label={lang === 'es' ? 'Qué construimos' : lang === 'pt' ? 'O que construímos' : 'What we build'}>
       <div class="wrap">
         <div class="cap-rows reveal">
           {capabilities.map((cap, i) => (
@@ -441,7 +551,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" style="--accent-color: var(--c-cyan);">
-            {lang === 'es' ? 'Servicios' : 'Services'}
+            {lang === 'es' ? 'Servicios' : lang === 'pt' ? 'Serviços' : 'Services'}
           </p>
           <h2 class="section-title">
             {lang === 'es' && <>Cómo podemos trabajar <span class="tone">juntos.</span></>}
@@ -449,7 +559,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
             {lang === 'pt' && <>Como podemos trabalhar <span class="tone">juntos.</span></>}
           </h2>
           <a href={getLocalizedPath(lang, '/servicios')} class="head-link">
-            {lang === 'es' ? 'Servicios completos y precios →' : 'Full services & pricing →'}
+            {lang === 'es' ? 'Servicios completos y precios →' : lang === 'pt' ? 'Serviços completos e preços →' : 'Full services & pricing →'}
           </a>
         </div>
 
@@ -468,7 +578,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
               <span class="service-more">
-                {lang === 'es' ? 'Entregables y alcance →' : 'Deliverables & scope →'}
+                {lang === 'es' ? 'Entregables y alcance →' : lang === 'pt' ? 'Entregáveis e escopo →' : 'Deliverables & scope →'}
               </span>
             </a>
           ))}
@@ -499,7 +609,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" style="--accent-color: var(--c-magenta);">
-            {lang === 'es' ? 'Proyectos propios' : 'Our own products'}
+            {lang === 'es' ? 'Proyectos propios' : lang === 'pt' ? 'Projetos próprios' : 'Our own products'}
           </p>
           <h2 class="section-title">
             {lang === 'es' && <>Software real, publicado <span class="tone">y en producción.</span></>}
@@ -507,7 +617,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
             {lang === 'pt' && <>Software real, publicado <span class="tone">e em produção.</span></>}
           </h2>
           <a href={getLocalizedPath(lang, '/proyectos')} class="head-link">
-            {lang === 'es' ? 'Ver portafolio →' : 'View portfolio →'}
+            {lang === 'es' ? 'Ver portafolio →' : lang === 'pt' ? 'Ver portfólio →' : 'View portfolio →'}
           </a>
         </div>
 
@@ -544,7 +654,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" style="--accent-color: var(--c-yellow);">
-            {lang === 'es' ? 'Proceso' : 'Process'}
+            {lang === 'es' ? 'Proceso' : lang === 'pt' ? 'Processo' : 'Process'}
           </p>
           <h2 class="section-title">
             {lang === 'es' && <>Un proceso simple, <span class="tone">de principio a fin.</span></>}
@@ -630,7 +740,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
 
         <div class="notes-grid reveal">
           {latestPosts.map((post) => (
-            <a href={getLocalizedPath(lang, `/blog/${post.slug}`)} class="note-card">
+            <a href={getLocalizedPath(lang, `/blog/${post.id}`)} class="note-card">
               <div class="note-meta">
                 <span class="note-date">{formatDate(post.data.pubDate, lang)}</span>
                 {post.data.tags?.[0] && <span class="note-tag">{post.data.tags[0]}</span>}
@@ -668,7 +778,7 @@ const heroCta2 = lang === 'es' ? 'Ver servicios' : lang === 'en' ? 'View service
           </p>
           <div class="cta-actions">
             <a href={getLocalizedPath(lang, '/contacto')} class="cta-btn-primary" data-track-event="start_project_click">
-              {lang === 'es' ? 'Ir a Contacto' : 'Contact us'}
+              {lang === 'es' ? 'Ir a Contacto' : lang === 'pt' ? 'Fale conosco' : 'Contact us'}
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </a>
             <a href="mailto:hola@creapolis.dev" class="cta-btn-email">hola@creapolis.dev</a>

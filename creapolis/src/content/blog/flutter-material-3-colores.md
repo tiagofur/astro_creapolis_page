@@ -1541,11 +1541,11 @@ Al aplicar los conocimientos y consejos presentados en este artículo, estarás 
 
 ## **Recursos Adicionales**
 
-- Documentación oficial de Flutter sobre `ColorScheme`: [https://api.flutter.dev/flutter/material/ColorScheme-class.html](https://www.google.com/url?sa=E&source=gmail&q=https://api.flutter.dev/flutter/material/ColorScheme-class.html)
-- Generador de Material 3: [https://m3.material.io/theme-builder](https://www.google.com/url?sa=E&source=gmail&q=https://m3.material.io/theme-builder)
-- Pautas de Accesibilidad al Contenido Web (WCAG): [https://www.w3.org/WAI/standards-guidelines/wcag/](https://www.google.com/url?sa=E&source=gmail&q=https://www.w3.org/WAI/standards-guidelines/wcag/)
-- Documentación de `AnimatedTheme`:[https://api.flutter.dev/flutter/material/AnimatedTheme-class.html](https://www.google.com/url?sa=E&source=gmail&q=https://api.flutter.dev/flutter/material/AnimatedTheme-class.html)
-- Documentacion sobre `AnimatedContainer`: [https://api.flutter.dev/flutter/widgets/AnimatedContainer-class.html](https://www.google.com/url?sa=E&source=gmail&q=https://api.flutter.dev/flutter/widgets/AnimatedContainer-class.html)
+- Documentación oficial de Flutter sobre `ColorScheme`: [https://api.flutter.dev/flutter/material/ColorScheme-class.html](https://api.flutter.dev/flutter/material/ColorScheme-class.html)
+- Generador de Material 3: [https://m3.material.io/theme-builder](https://m3.material.io/theme-builder)
+- Pautas de Accesibilidad al Contenido Web (WCAG): [https://www.w3.org/WAI/standards-guidelines/wcag/](https://www.w3.org/WAI/standards-guidelines/wcag/)
+- Documentación de `AnimatedTheme`:[https://api.flutter.dev/flutter/material/AnimatedTheme-class.html](https://api.flutter.dev/flutter/material/AnimatedTheme-class.html)
+- Documentacion sobre `AnimatedContainer`: [https://api.flutter.dev/flutter/widgets/AnimatedContainer-class.html](https://api.flutter.dev/flutter/widgets/AnimatedContainer-class.html)
 
 ## **Sugerencias de Siguientes Pasos**
 

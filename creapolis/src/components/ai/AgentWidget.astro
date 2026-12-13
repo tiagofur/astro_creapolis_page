@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../../i18n/ui';
-import CubePyramid from '../brand/CubePyramid.astro';
 import CmyDots from '../brand/CmyDots.astro';
+import CubePyramid from '../brand/CubePyramid.astro';
 
 interface Props {
   lang: Lang;
@@ -23,10 +23,13 @@ const labels = {
       '📱 Desarrollar una app o MVP a medida',
       '📅 Agendar llamada en el calendario',
     ],
-    initialMsg: '¡Hola! Soy el agente de Creapolis. Puedo cotizar tu proyecto, mostrarte cómo automatizamos flujos de atención y agendar una llamada directa con Tiago en su calendario. ¿En qué te puedo ayudar hoy?',
-    bookDirect: 'Abrir calendario completo →',
+    initialMsg:
+      '¡Hola! Soy el agente de Creapolis. Puedo cotizar tu proyecto, mostrarte cómo automatizamos flujos de atención y agendar una llamada directa con Tiago en su calendario. ¿En qué te puedo ayudar hoy?',
     typingSoon: 'Revisando tu consulta…',
     typingLong: 'Casi listo…',
+    ariaOpen: 'Abrir asistente de IA',
+    ariaClose: 'Cerrar asistente',
+    ariaInput: 'Mensaje para el agente',
   },
   en: {
     agentTitle: 'Creapolis AI Concierge',
@@ -40,10 +43,13 @@ const labels = {
       '📱 Custom App or MVP Build',
       '📅 Book a 30-min discovery call',
     ],
-    initialMsg: 'Hi! I am the Creapolis AI concierge. I can scope your workflow, demonstrate how our automated appointment agents work, and book a direct call on Tiago’s calendar. How can I help you today?',
-    bookDirect: 'Open full calendar →',
+    initialMsg:
+      'Hi! I am the Creapolis AI concierge. I can scope your workflow, demonstrate how our automated appointment agents work, and book a direct call on Tiago’s calendar. How can I help you today?',
     typingSoon: 'Looking into that…',
     typingLong: 'Almost there…',
+    ariaOpen: 'Open AI assistant',
+    ariaClose: 'Close assistant',
+    ariaInput: 'Message for the agent',
   },
   pt: {
     agentTitle: 'Creapolis AI Concierge',
@@ -57,10 +63,13 @@ const labels = {
       '📱 Desenvolver app ou MVP sob medida',
       '📅 Agendar reunião no calendário',
     ],
-    initialMsg: 'Olá! Sou o agente virtual da Creapolis. Posso analisar seu projeto, mostrar como funcionam nossos fluxos automáticos de agendamento e marcar uma reunião na agenda do Tiago. Como posso te ajudar hoje?',
-    bookDirect: 'Abrir calendário completo →',
+    initialMsg:
+      'Olá! Sou o agente virtual da Creapolis. Posso analisar seu projeto, mostrar como funcionam nossos fluxos automáticos de agendamento e marcar uma reunião na agenda do Tiago. Como posso te ajudar hoje?',
     typingSoon: 'Verificando sua consulta…',
     typingLong: 'Quase lá…',
+    ariaOpen: 'Abrir assistente de IA',
+    ariaClose: 'Fechar assistente',
+    ariaInput: 'Mensagem para o agente',
   },
 }[lang];
 ---
@@ -71,7 +80,7 @@ const labels = {
       type="button"
       class="agent-launcher-btn"
       data-agent-toggle
-      aria-label="Abrir asistente de IA"
+      aria-label={labels.ariaOpen}
       aria-expanded="false"
     >
       <div class="launcher-avatar">
@@ -98,7 +107,7 @@ const labels = {
       <div class="agent-panel-header-actions">
         <CmyDots size={4} />
         {variant === 'floating' && (
-          <button type="button" class="agent-close-btn" data-agent-close aria-label="Cerrar asistente">
+          <button type="button" class="agent-close-btn" data-agent-close aria-label={labels.ariaClose}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         )}
@@ -128,7 +137,7 @@ const labels = {
         class="agent-input"
         data-agent-input
         placeholder={labels.placeholder}
-        aria-label="Mensaje para el agente"
+        aria-label={labels.ariaInput}
         required
       />
       <button type="submit" class="agent-send-btn" aria-label={labels.btnSend}>

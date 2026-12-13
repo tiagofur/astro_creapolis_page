@@ -449,9 +449,9 @@ Recuerda que la capacidad de una aplicación para recordar las elecciones del us
 
 ### **10. Recursos adicionales**
 
-- Documentación oficial de `shared_preferences`: [https://pub.dev/documentation/shared\_preferences/latest/](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/documentation/shared_preferences/latest/)
-- Documentación de Provider: [https://pub.dev/documentation/provider/latest/](https://www.google.com/url?sa=%3C0%3EE&source=gmail&q=https://pub.dev/documentation/provider/latest/)
-- Ejemplos de código en GitHub: [https://github.com/flutter/plugins/tree/main/packages/shared\_preferences/shared\_preferences](https://www.google.com/url?sa=E&source=gmail&q=https://github.com/flutter/plugins/tree/main/packages/shared_preferences/shared_preferences)
+- Documentación oficial de `shared_preferences`: [https://pub.dev/documentation/shared\_preferences/latest/](https://pub.dev/documentation/shared_preferences/latest/)
+- Documentación de Provider: [https://pub.dev/documentation/provider/latest/](https://pub.dev/documentation/provider/latest/)
+- Ejemplos de código en GitHub: [https://github.com/flutter/plugins/tree/main/packages/shared\_preferences/shared\_preferences](https://github.com/flutter/plugins/tree/main/packages/shared_preferences/shared_preferences)
 
 ### **11. Sugerencias de siguientes pasos**
 

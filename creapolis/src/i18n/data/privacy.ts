@@ -11,6 +11,10 @@
  *   - Empty appendices = product has no unique data practices beyond the global policy.
  */
 
+import type { Lang } from '../ui';
+import { privacyAppendicesEn } from './privacy-en';
+import { privacyAppendicesPt } from './privacy-pt';
+
 export interface DataCategory {
   /** What data is collected. */
   collected: string[];
@@ -282,10 +286,7 @@ const peliculasAppendix: PrivacyAppendix = {
       access: ['Solo el usuario', 'Creapolis (soporte, bajo consentimiento)'],
     },
     technical: {
-      collected: [
-        'Sin analytics ni crash reporting',
-        'Sin ID de publicidad',
-      ],
+      collected: ['Sin analytics ni crash reporting', 'Sin ID de publicidad'],
       stored: ['No aplica'],
       access: ['Ninguno'],
     },
@@ -307,7 +308,8 @@ const peliculasAppendix: PrivacyAppendix = {
     },
     {
       name: 'Google Play Billing',
-      purpose: 'Procesamiento de compras y suscripciones Pro (cuando esté disponible)',
+      purpose:
+        'Procesamiento de compras y suscripciones Pro (cuando esté disponible)',
       dataShared: ['Datos de transacción (procesados por la plataforma)'],
       privacyUrl: 'https://policies.google.com/privacy',
       leavesDevice: true,
@@ -319,7 +321,8 @@ const peliculasAppendix: PrivacyAppendix = {
       'Desde la web: creapolis.dev/eliminar-cuenta',
       'Por email: hola@creapolis.dev con asunto "Eliminar mi cuenta"',
     ],
-    afterDeletion: 'Se eliminan cuenta, listas, reseñas, progreso y logros asociados',
+    afterDeletion:
+      'Se eliminan cuenta, listas, reseñas, progreso y logros asociados',
     timeline: 'Dentro de los 30 días calendario de la solicitud',
   },
   specificClaims: [
@@ -408,20 +411,32 @@ const sgAppendix: PrivacyAppendix = {
 
 // ─── Database ───────────────────────────────────────────────────
 
-export const privacyAppendices: Record<string, PrivacyAppendix> = {
+const privacyAppendicesEs: Record<string, PrivacyAppendix> = {
   solennix: solennixAppendix,
   pepinillo: pepinilloAppendix,
   peliculas: peliculasAppendix,
   'subscription-guardian': sgAppendix,
 };
 
-/** Get privacy appendix for a product. */
-export function getPrivacyAppendix(slug: string): PrivacyAppendix | undefined {
-  return privacyAppendices[slug];
+export const privacyAppendices: Record<
+  Lang,
+  Record<string, PrivacyAppendix>
+> = {
+  es: privacyAppendicesEs,
+  en: privacyAppendicesEn,
+  pt: privacyAppendicesPt,
+};
+
+/** Get the privacy appendix for a product in the given language. */
+export function getPrivacyAppendix(
+  slug: string,
+  lang: Lang,
+): PrivacyAppendix | undefined {
+  return privacyAppendices[lang][slug];
 }
 
 /** Check if a product has a privacy appendix. */
 export function hasPrivacyAppendix(slug: string): boolean {
-  const appendix = privacyAppendices[slug];
+  const appendix = privacyAppendicesEs[slug];
   return !!appendix && appendix.hasAppendix;
 }

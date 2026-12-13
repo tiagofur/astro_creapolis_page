@@ -525,7 +525,7 @@ FutureProvider<List<Producto>>(
 
 **5. ¿Dónde puedo encontrar ejemplos de aplicaciones complejas que usan Provider?**
 
-Puedes encontrar ejemplos de aplicaciones complejas que usan Provider en el repositorio oficial de Flutter: [enlace al repositorio de Flutter]. También puedes buscar proyectos de código abierto en GitHub que utilicen Provider.
+Puedes encontrar ejemplos de aplicaciones complejas que usan Provider en el [repositorio oficial de ejemplos de Flutter](https://github.com/flutter/samples). También puedes buscar proyectos de código abierto en GitHub que utilicen Provider.
 
 ¡Ya casi terminamos! Continuemos con los puntos relevantes de este artículo.
 
@@ -547,10 +547,9 @@ Dominar Provider es una habilidad esencial para cualquier desarrollador Flutter 
 
 ## Recursos adicionales
 
-- Documentación oficial de Provider: [enlace a la documentación oficial de Provider]
-- Ejemplos de código en GitHub: [enlace a un repositorio de GitHub con ejemplos avanzados de Provider]
-- Artículos y tutoriales relevantes: [enlaces a otros recursos sobre Provider]
-- Flutter State Management: [enlace a la documentación de Flutter sobre gestión de estado]
+- Documentación oficial de Provider: [pub.dev/packages/provider](https://pub.dev/packages/provider)
+- Ejemplos de código en GitHub: [github.com/flutter/samples](https://github.com/flutter/samples)
+- Flutter State Management: [docs.flutter.dev](https://docs.flutter.dev/data-and-backend/state-mgmt)
 
 ¡Continúa tu aprendizaje y lleva tus habilidades en Flutter al siguiente nivel!
 

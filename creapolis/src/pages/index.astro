@@ -1,7 +1,29 @@
 ---
-// Root index — Astro's i18n routing requires a root index page to generate
-// the `/` → `/es/` redirect. This page never renders.
-return Astro.redirect('/es/');
+// Raíz `/`: redirige según el idioma del navegador (es → /es/, pt → /pt/,
+// resto → /en/). Sin JS, el <noscript> manda a /es/ (idioma por defecto).
 ---
 
-<span hidden>Redirecting…</span>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://creapolis.dev/es/">
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=/es/">
+  </noscript>
+  <script is:inline>
+    (function(){
+      var lang='en';
+      var p=(navigator.language||navigator.userLanguage||'en').toLowerCase();
+      if(p.indexOf('es')===0)lang='es';
+      else if(p.indexOf('pt')===0)lang='pt';
+      location.replace('/'+lang+'/');
+    })();
+  </script>
+  <title>Creapolis</title>
+</head>
+<body>
+  <p>Redirecting to <a href="/es/">Creapolis</a>...</p>
+</body>
+</html>

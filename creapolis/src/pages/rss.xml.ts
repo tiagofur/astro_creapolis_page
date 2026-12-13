@@ -1,9 +1,9 @@
-import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
+import { getPublishedPosts } from '../utils/post';
 
 export async function GET(context: APIContext) {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
 
   // Sort by pubDate descending, take the latest 50
   const sorted = posts
@@ -20,8 +20,7 @@ export async function GET(context: APIContext) {
       pubDate: post.data.pubDate,
       description: post.data.description,
       // Use canonical URL: /es/blog/slug (Spanish is the default locale)
-      // post.id includes .md extension — strip it
-      link: `/es/blog/${post.id.replace(/\.md$/, '')}/`,
+      link: `/es/blog/${post.id}/`,
     })),
     customData: '<language>es</language>',
   });

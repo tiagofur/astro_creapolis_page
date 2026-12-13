@@ -976,10 +976,10 @@ Al dominar estas técnicas, podemos llevar nuestras aplicaciones Flutter al sigu
 
 ## **Recursos adicionales**
 
-- Documentación oficial de Flutter sobre temas: [https://api.flutter.dev/flutter/material/ThemeData-class.html](https://www.google.com/url?sa=E&source=gmail&q=https://api.flutter.dev/flutter/material/ThemeData-class.html)
-- Paquete `flex_color_scheme` en pub.dev: [https://pub.dev/packages/flex\_color\_scheme](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/flex_color_scheme)
-- Paquete `google_fonts` en pub.dev: [https://pub.dev/packages/google\_fonts](https://www.google.com/url?sa=E&source=gmail&q=https://pub.dev/packages/google_fonts)
-- Documentación sobre `MediaQuery`: [https://api.flutter.dev/flutter/widgets/MediaQuery-class.html](https://www.google.com/url?sa=E&source=gmail&q=https://api.flutter.dev/flutter/widgets/MediaQuery-class.html)
+- Documentación oficial de Flutter sobre temas: [https://api.flutter.dev/flutter/material/ThemeData-class.html](https://api.flutter.dev/flutter/material/ThemeData-class.html)
+- Paquete `flex_color_scheme` en pub.dev: [https://pub.dev/packages/flex\_color\_scheme](https://pub.dev/packages/flex_color_scheme)
+- Paquete `google_fonts` en pub.dev: [https://pub.dev/packages/google\_fonts](https://pub.dev/packages/google_fonts)
+- Documentación sobre `MediaQuery`: [https://api.flutter.dev/flutter/widgets/MediaQuery-class.html](https://api.flutter.dev/flutter/widgets/MediaQuery-class.html)
 
 ## **Sugerencias de siguientes pasos:**
 

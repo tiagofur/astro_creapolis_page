@@ -7,8 +7,8 @@ import {
   getLocalizedPath,
   useTranslations,
 } from '../i18n/utils';
-import CubePyramid from './brand/CubePyramid.astro';
 import CmyDots from './brand/CmyDots.astro';
+import CubePyramid from './brand/CubePyramid.astro';
 
 interface Props {
   lang?: Lang;
@@ -37,7 +37,7 @@ const footerProducts = products
   <div class="footer-inner">
     <!-- Brand column -->
     <div class="footer-brand">
-      <a href={getLocalizedPath(lang, '/')} class="footer-brand-link" aria-label="Creapolis home">
+      <a href={getLocalizedPath(lang, '/')} class="footer-brand-link" aria-label={lang === 'en' ? 'Creapolis — home' : lang === 'pt' ? 'Creapolis — início' : 'Creapolis — inicio'}>
         <CubePyramid size={26} variant="cmyk" />
         <span class="footer-brand-name">Creapolis</span>
         <CmyDots size={4} />

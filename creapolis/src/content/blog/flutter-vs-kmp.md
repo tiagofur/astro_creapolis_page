@@ -264,10 +264,10 @@ Te invito a explorar tanto Kotlin Multiplataforma como Flutter, experimentar con
 
 ## Recursos adicionales
 
-- **Documentación oficial de Kotlin Multiplataforma:** [https://kotlinlang.org/docs/multiplatform.html](https://www.google.com/url?sa=E&source=gmail&q=https://kotlinlang.org/docs/multiplatform.html)
-- **Documentación oficial de Flutter:** [https://flutter.dev/docs](https://www.google.com/url?sa=E&source=gmail&q=https://flutter.dev/docs)
-- **Kotlin Multiplatform by Tutorials:** [https://www.raywenderlich.com/books/kotlin-multiplatform-by-tutorials](https://www.google.com/url?sa=E&source=gmail&q=https://www.raywenderlich.com/books/kotlin-multiplatform-by-tutorials)
-- **Flutter Apprentice:** [https://www.raywenderlich.com/books/flutter-apprentice](https://www.google.com/url?sa=E&source=gmail&q=https://www.raywenderlich.com/books/flutter-apprentice)
+- **Documentación oficial de Kotlin Multiplataforma:** [https://kotlinlang.org/docs/multiplatform.html](https://kotlinlang.org/docs/multiplatform.html)
+- **Documentación oficial de Flutter:** [https://flutter.dev/docs](https://flutter.dev/docs)
+- **Kotlin Multiplatform by Tutorials:** [https://www.raywenderlich.com/books/kotlin-multiplatform-by-tutorials](https://www.raywenderlich.com/books/kotlin-multiplatform-by-tutorials)
+- **Flutter Apprentice:** [https://www.raywenderlich.com/books/flutter-apprentice](https://www.raywenderlich.com/books/flutter-apprentice)
 
 ## Sugerencias de siguientes pasos
 

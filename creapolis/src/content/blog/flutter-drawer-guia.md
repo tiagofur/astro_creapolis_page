@@ -1092,7 +1092,7 @@ Para complementar la información de este artículo y continuar tu aprendizaje s
 
 **Paquetes:**
 
-- animated\_drawer [se quitó una URL no válida]: Paquete para crear Drawers con animaciones personalizadas.
+- [animated\_drawer](https://pub.dev/packages/animated_drawer): Paquete para crear Drawers con animaciones personalizadas.
 - [provider](https://pub.dev/packages/provider): Paquete para la gestión de estado en Flutter.
 
 **Tutoriales y artículos:**

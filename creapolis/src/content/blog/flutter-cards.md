@@ -29,8 +29,6 @@ Card(
 );
 ```
 
-![](/assets/blog/2024/10/flutter-card-simple.png)
-
 Este es un ejemplo básico de un `Card` que contiene solo un widget `Text`.
 
 #### 2.2. Atributos Principales del Widget Card
@@ -70,8 +68,6 @@ Card(
 );
 ```
 
-![](/assets/blog/2024/10/flutter-card-image-texto-sobrepuesto.png)
-
 Este ejemplo usa `Stack` para superponer el texto sobre una imagen.
 
 #### 3.2. Imagen con Texto Debajo
@@ -90,8 +86,6 @@ Card(
   ),
 );
 ```
-
-![](/assets/blog/2024/10/flutter-card-image-texto-inferior.png)
 
 Aquí, se organiza el contenido en una `Column`, colocando la imagen en la parte superior y el texto debajo.
 
@@ -128,8 +122,6 @@ Card(
 );
 ```
 
-![](/assets/blog/2024/10/flutter-card-image-button.png)
-
 Usamos `ButtonBar` para alinear los botones de forma ordenada.
 
 #### 4.2. Eventos y Funcionalidad de los Botones
@@ -163,8 +155,6 @@ Card(
 );
 ```
 
-![](/assets/blog/2024/10/flutter-card-raio-customizado.png)
-
 #### 5.2. Sombra y Elevación
 
 ```
@@ -176,8 +166,6 @@ Card(
   ),
 );
 ```
-
-![](/assets/blog/2024/10/flutter-sombre.elevacion.png)
 
 #### 5.3. Colores y Decoraciones
 
@@ -192,8 +180,6 @@ Card(
   ),
 );
 ```
-
-![](/assets/blog/2024/10/flutter-card-fondo-color.png)
 
 #### 5.4. Card con Fondo en Gradiente
 
@@ -220,8 +206,6 @@ Card(
   ),
 );
 ```
-
-![](/assets/blog/2024/10/flutter-card-fondo-degradado.png)
 
 Este enfoque permite un fondo de gradiente suave y personalizado.
 
@@ -265,10 +249,6 @@ class _ExpandableCardState extends State<ExpandableCard> {
   }
 }
 ```
-
-![](/assets/blog/2024/10/flutter-card-expansible-cerrado.png)
-
-![](/assets/blog/2024/10/flutter-card-expansible-abierto.png)
 
 Este widget es un `Card` que se expande para revelar contenido adicional cuando se presiona el icono.
 
