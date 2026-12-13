@@ -64,8 +64,6 @@ Form(
 )
 ```
 
-![](/assets/blog/2024/10/formulario-basico.png)
-
 **Ejemplo de Código:**
 
 Veamos un ejemplo concreto de un formulario simple que recopila el nombre y el correo electrónico del usuario:
@@ -137,8 +135,6 @@ class _MyFormState extends State<MyForm> {
   }
 }
 ```
-
-![](/assets/blog/2024/10/flutter-formulario-basico-2.png)
 
 En este ejemplo:
 
@@ -222,8 +218,6 @@ class _MyFormState extends State<MyForm> {
 }
 ```
 
-![](/assets/blog/2024/10/flutter-Formulario-TextEditingController.png)
-
 **2. `StatefulWidget`**
 
 Cuando necesitamos una gestión de estado más compleja, podemos usar un `StatefulWidget`. Esto nos permite almacenar el estado del formulario en las variables del widget y actualizarlo usando `setState()`.
@@ -280,8 +274,6 @@ class _MyFormState extends State<MyForm> {
   }
 }
 ```
-
-![](/assets/blog/2024/10/flutter-Formulario-statefullwidget.png)
 
 **Ventajas y Desventajas:**
 
@@ -394,10 +386,6 @@ class _MyFormState extends State<MyForm> {
 }
 ```
 
-![](/assets/blog/2024/10/flutter-Formulario-validacion-1.png)
-
-![](/assets/blog/2024/10/flutter-Formulario-validacion-2.png)
-
 En este ejemplo, hemos implementado validaciones para el nombre, el correo electrónico y la contraseña. El botón "Registrarse" solo se activa si todos los campos son válidos.
 
 Recuerda que estas son solo algunas de las muchas validaciones que puedes implementar. La clave es entender las necesidades de tu aplicación y crear validaciones que aseguren la integridad de los datos.
@@ -507,8 +495,6 @@ class MyForm extends StatelessWidget {
 }
 ```
 
-![](/assets/blog/2024/10/flutter-Formulario-provider.png)
-
 En este ejemplo:
 
 - Creamos un modelo `FormularioModel` que extiende `ChangeNotifier` para gestionar el estado del formulario.
@@ -593,8 +579,6 @@ class _DynamicFormState extends State<DynamicForm> {
   }
 }
 ```
-
-![](/assets/blog/2024/10/flutter-Formulario-dinamico.png)
 
 En este ejemplo:
 
@@ -719,8 +703,6 @@ class _MultiStepFormState extends State<MultiStepForm> {
   }
 }
 ```
-
-![](/assets/blog/2024/10/flutter-Formulario-stepper.png)
 
 En este ejemplo:
 

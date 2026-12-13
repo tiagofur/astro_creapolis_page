@@ -44,8 +44,6 @@ Para ilustrar este proceso, imaginemos el ciclo de vida de una mariposa:
 
 **Diagrama del ciclo de vida de un StatefulWidget:**
 
-![](/assets/blog/2024/10/flutter-statefullwidget-ciclo-de-vida-1024x649.png)
-
 Comprender el ciclo de vida de un StatefulWidget nos permite controlar el comportamiento de nuestros widgets en cada etapa, desde su creación hasta su destrucción. En la próxima sección, veremos un ejemplo concreto de cómo crear un StatefulWidget y cómo utilizar `setState()` para actualizar la interfaz de usuario.
 
 ### Construyendo tu Primer StatefulWidget: Una Guía Paso a Paso

@@ -138,8 +138,6 @@ Ya hemos hablado de qué son Git y GitHub y por qué son herramientas tan valios
 
 1. **Visita GitHub.com:** Abre tu navegador web preferido y dirígete a la página principal de GitHub: <https://github.com/>
 
-![](/assets/blog/2025/04/image-1024x523.png)
-
 2. **Busca el Registro:** En la página principal, busca un botón bien visible que diga "**Sign up**" (Registrarse). Suele estar en la esquina superior derecha o destacado en el centro de la página.
 
 3. **Completa el Formulario:** GitHub te guiará a través de un formulario de registro. Generalmente te pedirá:
@@ -181,8 +179,6 @@ Al iniciar sesión en GitHub por primera vez, la interfaz puede parecer un poco 
    - **Explore:** Para descubrir proyectos interesantes.
    - Tu menú de perfil y configuración.
 
-![](/assets/blog/2025/04/image-1-1024x547.png)
-
 ¡No intentes memorizar todo ahora! Lo importante es empezar a reconocer estas áreas. La familiaridad vendrá con el uso.
 
 ### Creando tu Primer Repositorio en GitHub
@@ -199,8 +195,6 @@ Un **repositorio** (o "repo") es simplemente un **proyecto** en GitHub. Es la ca
 - **Repository name (Nombre del repositorio):** ¡Elige un nombre para tu proyecto! Debe ser único dentro de tu cuenta. Usa nombres cortos, descriptivos y, por convención, usa guiones (`-`) en lugar de espacios (ej. `mi-primer-proyecto`, `notas-aprendizaje`, `web-personal`).**Description (Descripción) (Opcional pero recomendado):** Escribe una frase breve que describa de qué trata tu proyecto. Esto ayuda a otros (¡y a tu yo futuro!) a entender su propósito.**Public / Private (Público / Privado):** Aquí decides quién puede ver tu repositorio:
   - **Public:** Cualquiera en internet puede ver tu repositorio, pero solo tú (y quienes invites) pueden hacer cambios. ¡Ideal para mostrar tu trabajo y para proyectos de código abierto!**Private:** Solo tú y las personas a las que des acceso explícito pueden ver y modificar el repositorio. (A día de hoy, 2 de abril de 2025, las cuentas gratuitas de GitHub permiten crear repositorios privados ilimitados).**Recomendación para empezar:** Si estás aprendiendo y quieres usarlo como portafolio, elige **Public**. Si es algo muy personal o sensible, elige **Private**.**Initialize this repository with (Inicializar este repositorio con):** Aquí tienes opciones importantes:
   - **☑️ Add a README file (Añadir un archivo README):** **¡Marca esta casilla!** Un archivo `README.md` es como la portada de tu proyecto. Es un archivo de texto donde puedes escribir una descripción más detallada, instrucciones de uso, etc. Marcar esto crea el repositorio con este archivo ya incluido, lo cual es genial para empezar.**Add .gitignore (Añadir .gitignore) (Opcional avanzado):** Permite especificar qué archivos Git debe ignorar (útil para no subir archivos temporales o secretos). Puedes omitirlo por ahora o elegir una plantilla si sabes qué tecnología usarás (ej. Node, Python). No es crucial para tu primer repo.**Choose a license (Elegir una licencia) (Opcional avanzado):** Define cómo otros pueden usar tu código si es público. Importante para el código abierto, pero puedes añadirla más tarde si lo necesitas.
-
-![](/assets/blog/2025/04/image-2-1024x542.png)
 
 3. **Haz Clic en "Create repository":** Una vez que estés contento/a con las opciones, presiona el botón verde.
 

@@ -106,8 +106,6 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 ```
 
-![](/assets/blog/2024/10/flutter-bottomNavigationBar-basico.png)
-
 #### **Propiedades del BottomNavigationBar**
 
 Algunas propiedades importantes del `BottomNavigationBar` incluyen:
@@ -150,8 +148,6 @@ bottomNavigationBar: BottomNavigationBar(
   onTap: _onItemTapped,
 ),
 ```
-
-![](/assets/blog/2024/10/flutter-bottomNavigationBar-custon.png)
 
 #### **BottomNavigationBar con íconos personalizados**
 
@@ -248,8 +244,6 @@ bottomNavigationBar: BottomNavigationBar(
 ),
 ```
 
-![](/assets/blog/2024/10/flutter-bottomNavigationBar-theme.png)
-
 #### **Usando texto personalizado en los tabs**
 
 Es posible cambiar la fuente, el tamaño o el estilo del texto en las etiquetas de los ítems del `BottomNavigationBar`. Utiliza la propiedad `labelStyle` para personalizar la apariencia del texto:
@@ -279,8 +273,6 @@ bottomNavigationBar: BottomNavigationBar(
   unselectedLabelStyle: TextStyle(color: Colors.grey),
 ),
 ```
-
-![](/assets/blog/2024/10/flutter-bottomNavigationBar-labelStyle.png)
 
 ---
 
@@ -344,10 +336,6 @@ Scaffold(
   ),
 ),
 ```
-
-![](/assets/blog/2024/10/flutter-bottomNavigationBar-drawer-closed.png)
-
-![](/assets/blog/2024/10/flutter-bottomNavigationBar-drawer-open.png)
 
 #### **BottomNavigationBar y `TabBar`**
 

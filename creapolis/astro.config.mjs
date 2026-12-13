@@ -58,6 +58,23 @@ export default defineConfig({
     '/pt/projetos/solennix/guide': '/es/proyectos/solennix/guide', // solo existe en español
     '/pt/projetos/solennix/tips': '/es/proyectos/solennix/tips', // solo existe en español
     '/pt/projetos/solennix/feedback': '/es/proyectos/solennix/feedback', // solo existe en español
+    // Privacidad y changelog solo existen en español
+    '/en/projects/solennix/privacy': '/es/proyectos/solennix/privacy',
+    '/pt/projetos/solennix/privacy': '/es/proyectos/solennix/privacy',
+    '/en/projects/solennix/changelog': '/es/proyectos/solennix/changelog',
+    '/pt/projetos/solennix/changelog': '/es/proyectos/solennix/changelog',
+    '/en/projects/subscription-guardian/privacy': '/es/proyectos/subscription-guardian/privacy',
+    '/pt/projetos/subscription-guardian/privacy': '/es/proyectos/subscription-guardian/privacy',
+    '/en/projects/subscription-guardian/changelog': '/es/proyectos/subscription-guardian/changelog',
+    '/pt/projetos/subscription-guardian/changelog': '/es/proyectos/subscription-guardian/changelog',
+    '/en/projects/pepinillo/privacy': '/es/proyectos/pepinillo/privacy',
+    '/pt/projetos/pepinillo/privacy': '/es/proyectos/pepinillo/privacy',
+    '/en/projects/pepinillo/changelog': '/es/proyectos/pepinillo/changelog',
+    '/pt/projetos/pepinillo/changelog': '/es/proyectos/pepinillo/changelog',
+    '/en/projects/peliculas/privacy': '/es/proyectos/peliculas/privacy',
+    '/pt/projetos/peliculas/privacy': '/es/proyectos/peliculas/privacy',
+    '/en/projects/peliculas/changelog': '/es/proyectos/peliculas/changelog',
+    '/pt/projetos/peliculas/changelog': '/es/proyectos/peliculas/changelog',
   },
   integrations: [
     sitemap({
